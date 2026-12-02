@@ -62,3 +62,16 @@
     enhancements. You can participate in our live stream to ask questions or catch the replay on
     your preferred podcast platform.
   youtube: https://www.youtube.com/watch?v=ZXNRE0Vt_K0
+
+- episode: S5E32
+  title: Discover Spring AI Agent with Sébastien Deleuze
+  date: 2026-12-07T13:00:00-05:00
+  guests: Sébastien Deleuze
+  abstract: >-
+    Join Dan Vega and DaShaun Carter for the latest updates from the Spring Ecosystem.
+    This week, Dan and DaShaun are joined by Sébastien Deleuze to discover
+    Spring AI Agent, a new project from the Spring team. It brings type-safe agents, graph-based
+    orchestration, durable execution and A2A support to Java and Kotlin. Its streaming APIs are
+    designed for Virtual Threads with stream-source. You can join the live stream to ask questions
+    or catch the replay on your favorite podcast platform.
+  youtube: https://www.youtube.com/watch?v=PwSIpTFf5m8
