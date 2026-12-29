@@ -143,61 +143,7 @@ const latestDate = computed(() =>
       </div>
     </section>
 
-    <!-- Subscribe Section -->
-    <section class="py-16 md:py-24 bg-gray-50">
-      <div class="container-wide">
-        <div class="max-w-3xl mx-auto text-center">
-          <h2 class="text-2xl md:text-3xl font-display font-bold text-gray-900 mb-4">
-            Never Miss an Episode
-          </h2>
-          <p class="text-gray-600 mb-8">
-            Subscribe to Spring Office Hours on your favorite podcast platform.
-          </p>
-          <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
-            <a
-              v-for="link in featuredPlatforms"
-              :key="link.name"
-              :href="link.href"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="flex items-center justify-center gap-2 px-4 py-3 bg-white border border-gray-200 rounded-lg hover:border-spring-500 hover:shadow-md transition-all group"
-            >
-              <PlatformIcon :icon="link.icon" class="size-5 text-gray-700 transition-colors group-hover:text-spring-600" />
-              <span class="font-medium text-gray-700 group-hover:text-spring-600 transition-colors text-sm">{{ link.name }}</span>
-            </a>
-          </div>
-          <NuxtLink
-            to="/subscribe"
-            class="inline-flex items-center text-spring-600 hover:text-spring-700 font-medium transition-colors"
-          >
-            View all platforms
-            <svg class="w-4 h-4 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
-            </svg>
-          </NuxtLink>
-        </div>
-      </div>
-    </section>
-
-    <!-- Request Episode CTA -->
-    <section class="py-16 md:py-24">
-      <div class="container-wide">
-        <div class="bg-gradient-to-r from-spring-600 to-spring-700 rounded-2xl p-8 md:p-12 text-center">
-          <h2 class="text-2xl md:text-3xl font-display font-bold text-white mb-4">
-            Have a Topic in Mind?
-          </h2>
-          <p class="text-spring-100 mb-8 max-w-xl mx-auto">
-            We love hearing from our listeners! Submit your episode ideas, questions, or guest
-            suggestions.
-          </p>
-          <NuxtLink
-            to="/potluck"
-            class="btn bg-white text-spring-700 hover:bg-spring-50"
-          >
-            Submit a Question or Idea
-          </NuxtLink>
-        </div>
-      </div>
-    </section>
+    <HomeSubscribe />
+    <HomePotluck :schedule="scheduleData?.schedule ?? []" :now="clock" />
   </div>
 </template>

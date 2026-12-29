@@ -8,6 +8,24 @@ useSeoMeta({
 const route = useRoute()
 const followUpSlug = computed(() => (typeof route.query.episode === 'string' && /^[a-z0-9-]+$/i.test(route.query.episode) ? route.query.episode : ''))
 
+const prompt = computed(() => {
+  if (!followUpSlug.value && route.query.type === 'guest') return {
+    heading: 'Recommend a guest', label: 'Your guest suggestion',
+    hint: 'Who should Dan and DaShaun invite? What would you like to ask them?',
+    submit: 'Recommend guest', thanks: 'Thanks for recommending a guest!',
+  }
+  if (!followUpSlug.value && route.query.type === 'topic') return {
+    heading: 'Suggest a topic', label: 'Your topic idea',
+    hint: 'What would you like us to explore? Tell us why it matters to you.',
+    submit: 'Suggest topic', thanks: 'Thanks for suggesting a topic!',
+  }
+  return {
+    heading: followUpSlug.value ? 'Ask a follow-up' : 'Bring a question', label: 'Your question or idea',
+    hint: 'What are you working on? Where are you getting stuck?',
+    submit: 'Submit question', thanks: 'Thanks for asking!',
+  }
+})
+
 const form = reactive({
   question: '',
   name: '',
@@ -74,25 +92,25 @@ const discussions = computed(() => [
     <div class="container-wide grid items-start gap-10 py-10 lg:grid-cols-[1.35fr_1fr] lg:gap-16 lg:py-14">
       <section id="ask" class="scroll-mt-24 rounded-2xl border border-gray-200 p-5 shadow-sm sm:p-8">
         <div v-if="submitSuccess" role="status">
-          <h2 class="text-2xl font-bold">Thanks for asking!</h2>
+          <h2 class="text-2xl font-bold">{{ prompt.thanks }}</h2>
           <p class="my-4 text-gray-700">
-            We read every question.
+            We read every submission.
             <a v-if="discussionUrl" :href="discussionUrl" target="_blank" rel="noopener noreferrer" class="text-spring-700 underline">
               See yours on GitHub ↗
             </a>
           </p>
-          <button class="btn btn-secondary cursor-pointer" @click="submitSuccess = false">Ask another question</button>
+          <button class="btn btn-secondary cursor-pointer" @click="submitSuccess = false">Send another</button>
         </div>
         <form v-else class="space-y-5" @submit.prevent="handleSubmit">
-          <h2 class="text-2xl font-bold tracking-tight">{{ followUpSlug ? 'Ask a follow-up' : 'Bring a question' }}</h2>
+          <h2 class="text-2xl font-bold tracking-tight">{{ prompt.heading }}</h2>
           <p v-if="followUpSlug" class="rounded-xl bg-spring-50 p-4 text-sm text-spring-900">
             We’ll include a link to <NuxtLink :to="'/episodes/' + followUpSlug" class="font-semibold underline">this episode</NuxtLink>
             with your question.
           </p>
           <div>
-            <label for="question" class="font-semibold">Your question or idea</label>
+            <label for="question" class="font-semibold">{{ prompt.label }}</label>
             <textarea v-model="form.question" id="question" name="question" required minlength="10" maxlength="2000"
-              rows="5" aria-describedby="question-length" placeholder="What are you working on? Where are you getting stuck?"
+              rows="5" aria-describedby="question-length" :placeholder="prompt.hint"
               class="mt-2 block w-full rounded-xl border border-gray-300 p-4 focus:outline-spring-700" />
             <p id="question-length" class="mt-2 flex justify-between text-xs text-gray-600">
               <span>{{ form.question.trim().length < 10 ? 'At least 10 characters' : '' }}</span>
@@ -106,14 +124,14 @@ const discussions = computed(() => [
           </div>
           <input v-model="form.website" type="text" name="website" tabindex="-1" autocomplete="off" class="hidden" aria-hidden="true" />
           <p class="text-sm/6 text-gray-600">
-            Your question and any name you enter will be public on
+            Your submission and any name you enter will be public on
             <a :href="discussionsUrl" target="_blank" rel="noopener noreferrer" class="font-medium text-spring-700 underline">GitHub Discussions</a>.
             Leave out private details. You don’t need a GitHub account.
           </p>
           <p v-if="submitError" role="alert" class="text-red-700">{{ submitError }}</p>
           <button type="submit" :disabled="isSubmitting || form.question.trim().length < 10"
             class="btn w-full cursor-pointer bg-spring-800 font-semibold text-white hover:bg-spring-900 disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto">
-            {{ isSubmitting ? 'Submitting…' : 'Submit question' }}
+            {{ isSubmitting ? 'Submitting…' : prompt.submit }}
           </button>
         </form>
       </section>

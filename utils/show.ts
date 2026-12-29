@@ -37,6 +37,11 @@ export function featuredShow(schedule: ScheduleItem[], now: number) {
     ?? entries.find(({ phase }) => phase === 'upcoming')
 }
 
+// A Potluck may be several shows away, even when the home hero is live.
+export function featuredPotluck(schedule: ScheduleItem[], now: number) {
+  return featuredShow(schedule.filter(show => /\bpotluck\b/i.test(show.title)), now)
+}
+
 export function showWindow(date: string) {
   const start = Date.parse(date)
   if (!date.includes('T') || !Number.isFinite(start)) return
