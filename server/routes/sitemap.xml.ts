@@ -1,3 +1,4 @@
+import { topics } from '../../utils/topics'
 import { fetchAllEpisodes } from '~/server/utils/transistor'
 
 interface SitemapUrl {
@@ -15,6 +16,12 @@ export default defineEventHandler(async (event) => {
   const staticPages: SitemapUrl[] = [
     { url: '/', priority: 1.0, changefreq: 'daily' },
     { url: '/episodes', priority: 0.9, changefreq: 'daily' },
+    { url: '/collections', priority: 0.8, changefreq: 'weekly' },
+    { url: '/topics', priority: 0.8, changefreq: 'weekly' },
+    { url: '/year-in-review', priority: 0.6, changefreq: 'monthly' },
+    ...topics.map(topic => ({ url: '/topics/' + topic.slug, priority: 0.7, changefreq: 'weekly' })),
+    { url: '/guests', priority: 0.8, changefreq: 'weekly' },
+    { url: '/live', priority: 0.9, changefreq: 'daily' },
     { url: '/schedule', priority: 0.7, changefreq: 'weekly' },
     { url: '/potluck', priority: 0.6, changefreq: 'monthly' },
     { url: '/community', priority: 0.5, changefreq: 'monthly' },
@@ -38,7 +45,12 @@ export default defineEventHandler(async (event) => {
     console.error('Failed to fetch episodes for sitemap:', error)
   }
 
-  const allUrls = [...staticPages, ...episodeUrls]
+  const library = await readLibrary()
+  const allUrls: SitemapUrl[] = [
+    ...staticPages, ...episodeUrls,
+    ...library.collections.map(item => ({ url: `/collections/${item.slug}`, priority: 0.7, changefreq: 'weekly' })),
+    ...library.guests.map(item => ({ url: `/guests/${item.slug}`, priority: 0.6, changefreq: 'monthly' })),
+  ]
 
   const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">

@@ -1,6 +1,8 @@
 <script setup lang="ts">
-// Enable page transitions
+import PodcastPlayer from '~/components/PodcastPlayer.vue'
+
 const nuxtApp = useNuxtApp()
+const { state: player } = providePodcastPlayer()
 const isPageLoading = ref(false)
 
 nuxtApp.hook('page:start', () => {
@@ -25,6 +27,7 @@ nuxtApp.hook('page:finish', () => {
     <NuxtLayout>
       <NuxtPage :transition="{ name: 'page', mode: 'out-in' }" />
     </NuxtLayout>
+    <PodcastPlayer v-if="player.track" />
   </div>
 </template>
 

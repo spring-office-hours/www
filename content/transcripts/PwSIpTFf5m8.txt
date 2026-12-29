@@ -1,0 +1,1595 @@
+YouTube transcript
+Video ID: PwSIpTFf5m8
+Language: en
+Captions: auto-generated
+
+[0:09] [music]
+[0:27] [music]
+[0:34] [music]
+[0:39] [music]
+[0:45] [music]
+[1:12] [music]
+[1:44] [music]
+[2:01] Today is Monday, December 3rd, 2026 and
+[2:04] this is Spring Office Hours, season 5,
+[2:06] episode 32, Spring AI Agents with
+[2:09] Sebastian Deluze. My name is Dan Vega,
+[2:12] Spring Developer Advocate at Broadcom,
+[2:13] joined by my good friend and colleague
+[2:15] Dewayne Carter. Dewayne, how's it going?
+[2:18] >> It's another great day to be a Spring
+[2:19] developer. All that's all I got to say.
+[2:21] We got all sorts of new stuff.
+[2:24] I'm still playing with Spring Boot 4.2,
+[2:26] but last week we got something really
+[2:28] special and yeah, I can't I'm excited to
+[2:30] talk about it.
+[2:31] >> I did some videos on it. I said it felt
+[2:33] like Christmas. Felt like I was getting
+[2:34] all these new toys to play with during
+[2:36] the holidays, so. [laughter]
+[2:38] >> All sorts of new toys, all sorts of
+[2:40] refactoring, replacing. I had a bunch of
+[2:42] other things that I was doing with
+[2:43] Spring Spring AI 2.1, a lot of things I
+[2:45] was doing with them in Babel, and now
+[2:47] I'm like, oh, that all that stuff I can
+[2:49] I want it on the new on the new new. So
+[2:51] that's what I've been doing is just
+[2:53] replacing, rebuilding a bunch of old
+[2:55] agents
+[2:56] older not old other there's one that I
+[2:58] I'd only built like a week before, but
+[3:00] I'm still replacing it. What a wonderful
+[3:02] time to be a Spring developer.
+[3:05] >> Yeah, fun times and this is going to be
+[3:07] a fun show. Just a reminder, this is the
+[3:09] Spring Office Hours live stream. We
+[3:12] usually do this every Monday 1:00 to
+[3:14] 2:00. You can find out more about it at
+[3:16] springofficehours.io
+[3:18] and we go ahead and take this and turn
+[3:20] this into a podcast so you can take us
+[3:22] on the run in the car, wherever you
+[3:24] might be. Wherever you get your podcast,
+[3:27] look for Spring Office Hours. Dewayne,
+[3:30] you have
+[3:30] >> you're joining us live
+[3:32] >> important.
+[3:33] >> Yeah, you're joining us live, you got to
+[3:34] say hi. You got to let us know where
+[3:36] you're joining from because my mom and
+[3:37] dad are always watching.
+[3:39] And if you are joining us live and
+[3:40] you've got questions,
+[3:42] here's the deal. When you come to my
+[3:43] house for dinner, if you leave hungry,
+[3:45] that's your fault. If you're here in the
+[3:47] chat and you've got questions and you
+[3:48] don't ask,
+[3:50] that's your fault. Don't leave Spring
+[3:52] Office Hours hungry, please. Stay for a
+[3:54] while. Join the conversation.
+[3:57] >> And we have a a special guest today that
+[3:59] can definitely answer some questions, so
+[4:01] please get those
+[4:02] in.
+[4:03] Um, all right. I think without um
+[4:05] wasting any more time, I'm going to
+[4:07] bring on our special guests here. Please
+[4:09] welcome to the stage Mr. Sebastian
+[4:12] Deluze.
+[4:13] [cheering]
+[4:14] Oh yeah.
+[4:15] >> Hello Dashan.
+[4:16] [laughter]
+[4:17] Lot of people in the room today.
+[4:19] >> Yeah.
+[4:20] >> Studio audience is is
+[4:22] >> Thanks for the warm welcome.
+[4:24] >> Ah, it's good to have you. Um, I guess
+[4:26] where let me you know, I introduced you
+[4:28] but I did not do it justice. So if you
+[4:30] could just tell us a little bit about
+[4:31] yourself and what you're up to these
+[4:33] days
+[4:34] and then we'll get into it.
+[4:35] >> Yeah, sure. Uh, so I'm Sebastian Deluze.
+[4:38] I have been working in the Spring
+[4:39] Framework team for 13 30 years now. Uh,
+[4:43] 13 years I have been basically
+[4:45] introducing Kotlin support, working on
+[4:47] efficiency, GraalVM support, web stuff,
+[4:49] reactive stuff.
+[4:51] And uh yeah, and recently I I have
+[4:53] joined the Spring AI team working with
+[4:55] Christian, Eric, Laya, Sobi, Dimitar.
+[4:58] And basically yeah,
+[5:01] learning and
+[5:03] contributing to this AI space.
+[5:05] And yeah, that has been a fun fun
+[5:07] journey.
+[5:08] >> Yeah, and I know you can't mention
+[5:10] everything. So you left one thing out
+[5:12] which you worked on lately, which is
+[5:13] null safety support across the Spring
+[5:15] ecosystem.
+[5:16] That was that was an awesome feature. I
+[5:18] did a course on Spring Boot 4 lately and
+[5:20] I talked about null safety. And I always
+[5:22] come back to, like, something I heard
+[5:24] you say in a conversation, which was,
+[5:26] like,
+[5:27] "Yeah, it's not like... it's almost like
+[5:30] testing where it, like, kind of gives
+[5:32] you that confidence in the code that you
+[5:35] are shipping to production is not going
+[5:36] to, like, you're not going to get some
+[5:37] null pointer exception at 2:00 a.m. on a
+[5:39] Saturday morning," right?
+[5:40] >> Yeah, exactly.
+[5:41] >> about confidence.
+[5:42] >> It's about confidence and about making
+[5:44] explicit something that was a bit
+[5:46] implicit sometimes documented, sometimes
+[5:49] not not. And
+[5:50] you feel just more safe, and as soon as
+[5:53] you have tasted it, either on Kotlin
+[5:54] side or using JSpecify on Java side, you
+[5:57] you feel more confident and. And you can
+[5:59] use this explicit signal to,
+[6:01] yeah, model the absence of value or not,
+[6:03] and you don't need to use wrappers to do
+[6:05] that. And yeah, I think it's a good
+[6:12] or side, you say, oh, if if we could
+[6:14] have this kind of thing on Java side,
+[6:16] that would be amazing. And so, yeah.
+[6:19] >> Um
+[6:20] All right. [clears throat] Um so, you
+[6:22] have worked on all these different
+[6:23] projects over the years.
+[6:25] You joined the Spring AI team. How has
+[6:28] How has that been going?
+[6:29] >> Uh
+[6:30] I have learned quite a lot of things
+[6:33] [laughter]
+[6:33] that has been like quite quite a
+[6:35] journey. But yeah, I'm I'm very glad
+[6:37] that I have been able to to join
+[6:39] Christian and the team. I have been
+[6:41] yeah, I mean, learning a lot of things,
+[6:43] also bringing some experience that I
+[6:45] have on Spring Framework, Kotlin, and
+[6:47] other topics and
+[6:49] and just participating to the to the
+[6:51] wider team. Uh so, yeah, I I think that
+[6:53] has been uh
+[6:54] quite quite good. And uh I I have been
+[6:56] super happy to
+[6:58] work on this new Spring AI agent thing
+[7:01] because we have been working on that uh
+[7:03] not in secret, but basically we were The
+[7:06] repository was not public. So, usually
+[7:08] we work on open source, but here we
+[7:10] wanted to take the time to work within
+[7:13] the team, also
+[7:15] do this collaboration with JetBrains and
+[7:17] and make it public once we have
+[7:19] something that we are proud of and
+[7:21] reasonably confident about. And of
+[7:23] course, we need to integrate the huge
+[7:24] amount of feedback we get
+[7:26] since last week. But but I think this is
+[7:29] what quite new for us to
+[7:31] do something uh uh
+[7:33] mostly internally and then go out when
+[7:35] we have something that is quite mature
+[7:37] already.
+[7:38] >> Yeah. One thing that hit me is, you
+[7:40] know, when I started to play around with
+[7:42] StreamSource and Spring AI, which we'll
+[7:44] talk about both today, is like I grabbed
+[7:46] [clears throat] the version and it's
+[7:47] 0.8.0
+[7:48] right away. First time I've ever touched
+[7:50] it.
+[7:51] >> Yeah, I I I think we wanted to I mean,
+[7:53] 0.1 felt a bit like uh raw for the what
+[7:57] we provided. Of course, in that one it
+[8:00] it's not 1.0 and and will never be
+[8:03] because basically we plan to integrate
+[8:05] Spring AI agent as part of Spring AI 3.0
+[8:07] in May 2027. So
+[8:09] >> Mhm.
+[8:10] >> it's basically not 1.0 but already quite
+[8:14] quite advanced and so we wanted to
+[8:15] communicate that. So we went with this
+[8:17] creative 0.8 that I think StreamSource
+[8:19] is using as well.
+[8:20] >> Yep.
+[8:20] >> Um and by the way, yeah, I have been
+[8:22] also been involved with Rossen and
+[8:24] Darius on
+[8:25] on StreamSource which is coming through
+[8:28] the need from Spring AI and MCP to
+[8:32] provide some some streaming API uh
+[8:35] leveraging virtual threads etc. So there
+[8:37] was StreamSource, Spring AI agent, some
+[8:40] work on MCP
+[8:42] moving forward together and basically we
+[8:45] went we went live last week basically
+[8:47] for both projects. So that that's cool.
+[8:52] >> Um all right.
+[8:54] So let's start here. Before we get into
+[8:57] some of the agent stuff, I want to talk
+[8:58] about StreamSource.
+[8:59] >> Mhm.
+[9:00] >> Um so for you, what is StreamSource kind
+[9:03] of just at a high level? What is what is
+[9:05] this
+[9:06] Are we calling it a library? What is it
+[9:08] and like what is it what does it
+[9:10] provide?
+[9:10] >> Yeah, so it's so it's a library
+[9:14] that basically provides some types and
+[9:18] API to expose streaming in an imperative
+[9:20] way
+[9:21] uh
+[9:22] and it is designed for virtual threads.
+[9:25] It does not require virtual thread
+[9:26] because we still have a Java 17
+[9:28] baseline. So we have some fallback using
+[9:31] custom executor service with platform
+[9:33] threads in thread pool etc. But
+[9:35] basically it is really designed with
+[9:36] virtual thread in mind. By default, when
+[9:39] you run a task, it run on a virtual
+[9:40] thread by default if you are running on
+[9:42] Java 21 plus. So good scalability good
+[9:45] scalability it provide an an imperative
+[9:47] API that means you
+[9:49] you don't need to learn a new paradigm
+[9:52] like the reactive APIs that are super
+[9:53] powerful, very declarative, a lot of
+[9:55] good things there, but
+[9:56] >> Mhm.
+[9:57] >> it's it's it's basically its own thing.
+[10:00] Uh the debuggability is a bit different.
+[10:02] It has different characteristic why
+[10:04] here.
+[10:05] I think for a lot of features with
+[10:06] virtual thread and structural
+[10:08] concurrency that will be in Java 28 next
+[10:11] year.
+[10:13] We begin to have the building blocks to
+[10:16] build some super scalable powerful
+[10:18] application including for streaming, but
+[10:20] we were missing something. If you read
+[10:22] the JEP from structure concurrency, it
+[10:25] explicitly says
+[10:27] channels is an ongoing for now. We may
+[10:29] bring it later and
+[10:32] we are already I mean Java 28 will be
+[10:35] released in in a few weeks or month.
+[10:38] There is no sign of channels, so if it
+[10:41] comes it won't be available in a LTS
+[10:44] before Java 23.
+[10:46] It it will require to have a baseline at
+[10:49] least Java 23 plus, so
+[10:51] >> Mhm.
+[10:52] >> many years from now. And on AI side and
+[10:54] I guess for over use case as well, we
+[10:57] need we did it now. So basically we
+[11:00] we decided to fill that gap to provide
+[11:04] channel like API
+[11:06] very very tiny, very focused on what we
+[11:09] want. So we have a new source type that
+[11:11] basically you can see source.
+[11:13] It's a generic type. Source is basically
+[11:15] the equivalent of of flux, not really
+[11:18] but it's a way to expose a stream
+[11:21] not with all the operators, but with
+[11:23] some basic capabilities to request and
+[11:25] get a new event, iterate over it was
+[11:28] with a while loop, some reactive streams
+[11:29] interoperability. And it is built by the
+[11:32] Spring team, but it has no dependency on
+[11:34] Spring framework on any project. So
+[11:36] currently there is two dependencies G
+[11:38] specify SLF4J. We have an ongoing PR
+[11:41] that will even remove the SLF4J
+[11:43] mandatory dependency. So we will just
+[11:45] have one dependency G specify and that's
+[11:48] it. And that means that Spring can
+[11:49] leverage it, Spring AI can leverage it,
+[11:51] but also MCP and
+[11:53] I hope over project in the JVM ecosystem
+[11:56] on both Java and Kotlin side we'll be
+[11:58] able to
+[11:59] use it before in a few years we get
+[12:03] maybe an official channel API part of
+[12:05] the JDK.
+[12:06] >> Right.
+[12:07] >> But then it's it's it's quite
+[12:09] in in long time, so
+[12:11] >> That was
+[12:13] yeah that was
+[12:13] >> a big piece for me like in the in the
+[12:15] document in the blog post that came out
+[12:17] it was like this this kind of was the
+[12:19] missing piece for virtual threads,
+[12:21] right? And I completely agreed with
+[12:24] that. And then I started thinking like
+[12:25] well, this was the missing piece.
+[12:27] Virtual threads has been been around for
+[12:29] a while.
+[12:31] Did what what brought this on? Was it
+[12:33] kind of the needs powered by a lot of
+[12:35] the things we're doing in AI was
+[12:38] streaming data from agents was streaming
+[12:40] data from MCP servers? Did this just
+[12:43] bring this more to the forefront and say
+[12:45] like yeah, we really need something to
+[12:47] fill this gap now?
+[12:49] >> Yeah, so first uh it was a missing
+[12:51] piece, but I think a very few people
+[12:54] realized that there was a missing piece.
+[12:56] Like when we discussed with people, they
+[12:57] were coming to us and say why don't you
+[13:00] use virtual thread everywhere? Why I
+[13:02] mean, a lot of people are very happy
+[13:04] about Reactor, but some of people were a
+[13:06] bit frustrated and saying why should I
+[13:07] use Reactor for that?
+[13:09] You don't have a way to do IO based
+[13:12] streaming with virtual
+[13:14] There was a missing piece and even the
+[13:16] structure concurrency Jet mentioned it
+[13:17] explicitly, but
+[13:19] it was not generally understood by the
+[13:21] community that something was missing to
+[13:23] be able to provide an equivalent of what
+[13:25] we have on reactive side.
+[13:27] Um I think [clears throat] the other
+[13:28] need is basically our own um
+[13:33] uh basically goal to provide a kind of
+[13:36] not sure if I mean a consistent
+[13:39] programming model whether we are using
+[13:41] streaming features or not.
+[13:43] We don't necessarily want to introduce a
+[13:45] big gap of knowledge required. Okay, I
+[13:47] need to stream data. Okay, I need to
+[13:49] learn reactive streams, Reactor, Flux,
+[13:51] all operators etc.
+[13:53] For a lot of use cases, I just want to
+[13:55] get my stream, iterate over it.
+[13:57] Structure concurrency will make it
+[13:58] possible to have parallel processing
+[14:00] with nice
+[14:01] semantics, join features etc. So we I
+[14:04] think we want to lower the gap for our
+[14:06] user in term of knowledge. We want on
+[14:09] our side to to maintain a unified stack
+[14:12] that is dealing with both
+[14:14] basically
+[14:15] non-streaming and streaming use cases
+[14:18] and also the ask has been pretty intense
+[14:20] on MCP side. So on MCP side, we are
+[14:23] dealing with the whole JVM ecosystem and
+[14:25] the wider AI community.
+[14:27] And people were asking, okay, but
+[14:30] what do I need to learn Reactor to use
+[14:32] this feature, etc.? I just why can't you
+[14:34] use
+[14:35] Reactor pure reactive streams? And pure
+[14:37] reactive streams
+[14:39] you have a SPI, but you you you don't
+[14:42] have operators. You can't do any
+[14:43] meaningful things. You have
+[14:44] interoperability, but this is basically
+[14:46] all what you get. And so
+[14:49] in order to provide a more yeah, tiny
+[14:52] API surface, require less knowledge also
+[14:55] on MCP side, the ask was pretty huge.
+[14:57] You you can read the
+[15:00] ET discussion that we had on MCP side.
+[15:03] And so a few months I think in February
+[15:05] I created this issue about, okay, we are
+[15:07] going to provide virtual thread API for
+[15:10] MCP.
+[15:11] Just be patient. Here we
+[15:14] I described the big principle and
+[15:16] basically we work
+[15:17] on those things and and and and then
+[15:19] when when when we announce stream
+[15:20] source, we announce it both on Spring
+[15:22] side using it for Spring AI agent. We
+[15:25] are going to talk about that, I guess.
+[15:26] But also on MCP side in the bug tracker
+[15:29] we said, okay,
+[15:30] >> Yeah.
+[15:30] >> We have a tiny library that will fill
+[15:32] that gap, and that will unlock the
+[15:34] possibility to use virtual threads
+[15:37] as a key building block on MCP, and no
+[15:39] specific reactive library will be
+[15:41] needed. But we still provide reactive
+[15:42] API interoperability, meaning that you
+[15:44] can easily convert and adapt source to
+[15:47] Reactor, but also to any other reactive
+[15:49] API.
+[15:50] >> Yeah.
+[15:51] >> which is pretty cool, I think.
+[15:54] >> Cool. Deshaun, I think I cut you off
+[15:56] before. I'm sorry.
+[15:57] >> No, I was just saying my my confidence
+[15:58] was high in the the effort, the amount
+[16:01] of work that you put in to this beam
+[16:02] source and the fact that you're looking
+[16:05] forward. My confidence is high that
+[16:06] we're going to have when it comes
+[16:09] future in the future version of the JVM,
+[16:11] we're going to have an easy migration
+[16:13] path as well.
+[16:14] So that's all I was just looking ahead.
+[16:15] >> Yeah, and I I I I we will be able to
+[16:18] yeah to to collaborate with uh Java
+[16:20] platform team on on on this at least.
+[16:23] That may be of interest for them because
+[16:25] we try to basically pioneer some stuff
+[16:27] and maybe they will provide a different
+[16:28] approach, but at least
+[16:31] I think show that there is a real need
+[16:33] uh explain how we
+[16:35] we we consider filling that gap and uh
+[16:39] and uh yeah and and and this stream
+[16:41] source library uh I think Ross and
+[16:43] shared it in the blog post.
+[16:45] Um we plan to leverage it in Spring
+[16:47] Framework 7.2 in November 2027. So
+[16:50] basically for example to expose server
+[16:52] sent events or stuff like that. So if
+[16:55] you
+[16:56] let's let's fast forward to basically uh
+[16:58] November 2027
+[17:00] you should have like out of the box
+[17:02] capability to yeah expose server sent
+[17:05] events, deal with streaming use case of
+[17:06] MCP, deal with streaming use case of
+[17:09] Spring AI itself, just use Spring MVC
+[17:11] with virtual threads, Tomcat and or
+[17:14] whatever engine you want to use.
+[17:16] And and I think that will be and even
+[17:18] rest client etc. So I think that will be
+[17:20] like an obvious default stack. Of course
+[17:23] WebFlux they supported and Reactor etc.
+[17:25] But then for for people that are
+[17:27] starting using Spring okay use virtual
+[17:30] thread, use Java 25 or 29 plus
+[17:33] >> Yeah.
+[17:34] >> and and and use this kind of virtual
+[17:36] thread based infrastructure and that
+[17:38] apply to web, that apply to AI etc.
+[17:41] >> And you said it once already, but I want
+[17:42] to make sure we reiterate this that this
+[17:45] is a library that you can use in both
+[17:46] Java and Spring apps. You are not
+[17:48] reliant on on Spring and this is a
+[17:52] problem Java developers face as well. So
+[17:54] uh this is awesome to see.
+[17:56] >> Yeah, Java, Kotlin, any any kind of JVM
+[18:00] uh applications. There is no dependency
+[18:02] on anything and that's on purpose and
+[18:05] and to make it that very explicit we use
+[18:07] this io.spring [clears throat]
+[18:08] package and group ID because basically
+[18:10] conceptually all the Spring Framework
+[18:12] means it depend on Spring Framework.
+[18:14] >> Right.
+[18:14] >> And then when people see in their
+[18:16] package or dependencies io.spring I mean
+[18:19] we are using it for various purpose, but
+[18:20] here, the signal is basically built by
+[18:23] the Spring team, but
+[18:25] is designed to be used as an independent
+[18:27] library. And this is one of the first
+[18:29] time we do that because Reactor and
+[18:30] Micrometer, they were separated project
+[18:33] here. That's a bit new.
+[18:34] >> All right. I want to We'll get to one
+[18:36] more question and then we'll get over to
+[18:38] the agent stuff. I don't know how this
+[18:40] works because I've never really dug into
+[18:41] it, but in a Spring AI app right now,
+[18:44] you can You have streaming support. So
+[18:48] you can basically return a flux, you can
+[18:50] call stream on a chat client, and you'll
+[18:53] get streaming support back.
+[18:55] I've never dug into the details, but
+[18:57] from what I understand, we're basically
+[18:59] bringing in WebFlux for that.
+[19:01] But how does that work? Because usually
+[19:03] with WebFlux, like we are It's either
+[19:05] all or nothing, right? You're You're
+[19:07] either you're either in an MVC stack or
+[19:10] you're in a WebFlux stack.
+[19:11] Do you know how that works underneath
+[19:13] the hood?
+[19:13] >> So I'm not an expert of that part, but
+[19:16] basically we are not bringing the whole
+[19:18] WebFlux. We are We are mainly leveraging
+[19:20] Reactor and eventually the the Web
+[19:23] client, etc. But the
+[19:26] It's It's not really on on on a website.
+[19:28] We have ever Spring MVC blocking stack
+[19:31] or basically WebFlux, reactive stack,
+[19:34] and this is two parallel universe in
+[19:36] Spring AI.
+[19:37] And this is why we want to change that.
+[19:40] They were a bit mixed. Like some part of
+[19:42] the PI, most of the PI is blocking, and
+[19:44] some tiny parts were
+[19:46] based on Reactor, exposing flux, maybe a
+[19:49] bit mono. And so basically Reactor is a
+[19:52] mandatory dependency of the Spring AI
+[19:55] stuff, even if basically it choose for a
+[19:57] tiny part. And so here I I think we We
+[20:00] are in a different model where basically
+[20:02] we
+[20:03] We don't want to introduce such
+[20:05] different programming model and
+[20:07] dependency just for the streaming part.
+[20:09] And this is where since we don't have
+[20:11] two different stack, we have
+[20:13] one which is a regular Spring Spring AI
+[20:15] one. We want to unify a bit that and
+[20:18] provide a consistent API. And by
+[20:21] replacing uh
+[20:24] flux in AI API in Spring AI 3.0 in May
+[20:26] 2027.
+[20:28] >> Yeah.
+[20:28] >> Basically, we will be able to just use
+[20:31] source instead of flux and internally
+[20:33] leverage uh
+[20:35] yeah, remove the mandatory dependency on
+[20:36] Reactor and then end user will decide if
+[20:38] they need to use Reactor and want to use
+[20:40] Reactor, perfectly fine. Just adapt from
+[20:42] source to flux and that's perfectly
+[20:44] fine, but it is your choice as a user to
+[20:46] say I want to use Reactive API. On our
+[20:49] side, we will provide a virtual
+[20:51] thread-friendly core
+[20:53] with smaller dependencies, smaller API
+[20:55] surface,
+[20:57] consistent concept, no new things to
+[20:59] learn.
+[21:01] And and and so that I think that makes
+[21:02] sense and this is a big difference
+[21:04] compared to the web part.
+[21:05] >> For sure. Okay, so that was like one
+[21:08] half of the fun last week was was kind
+[21:10] of diving into Stream Source.
+[21:13] Um and then uh later in the week we got
+[21:15] Spring AI Agent.
+[21:18] And so let's just talk about this kind
+[21:20] of again at a high level. What is it?
+[21:22] What problem does it solve? The other
+[21:24] thing is like you know, Deshan and I
+[21:25] have have talked about this in the past.
+[21:28] The term agent gets thrown around a lot.
+[21:29] So
+[21:31] you ask 10 10 people what an agent means
+[21:33] to them, there's kind of 10 different
+[21:35] meanings of it.
+[21:36] >> Yeah.
+[21:37] Yeah, so
+[21:39] yeah, we have been introducing and
+[21:40] announcing the Spring AI Agent project.
+[21:43] So
+[21:44] to to me an an agent is basically
+[21:48] uh model provided by LLM provider or
+[21:51] something locally and and harness and
+[21:53] this is basically basically is the
+[21:54] combination of both that allow to
+[21:57] to do stuff that processing over stuff.
+[22:00] And and if we I think the first goal of
+[22:03] Spring AI Agent is to provide agentic
+[22:06] foundation that are as neutral as pure
+[22:09] as possible. So because we want to
+[22:13] allow people to either build their
+[22:15] agents with some foundation we provide,
+[22:17] but also integrate existing agents,
+[22:19] remote agents, coding agents, whatever
+[22:21] agents. And so I think our first key
+[22:24] goal without going too much into the
+[22:26] detail of the advanced feature was
+[22:28] let's provide a a type safe
+[22:31] agent abstraction. So the edge agent IO
+[22:34] type. So I is the type of the input. O
+[22:38] is the type of the output and we are
+[22:39] basically
+[22:41] running some processing that will will
+[22:43] do do stuff [snorts] using some LLMs.
+[22:46] This is basically the gist of it.
+[22:48] And and we want to provide some
+[22:50] contracts and foundations that are
+[22:52] usable for any kind of agent. So that's
+[22:55] a bit ambitious and of course we may
+[22:56] have missed a few things but
+[22:58] I think we are reasonably about happy
+[23:00] about how that goes.
+[23:02] That means we are of course we are
+[23:05] starting by providing
+[23:07] a way to expose existing chat client
+[23:09] which is the way current spring AI
+[23:11] developers are building agents. Chat
+[23:13] clients
+[23:14] even without the agentic abstraction is
+[23:16] already a way to build agents but
+[23:18] here we are providing a way again to
+[23:20] expose and orchestrate and compose all
+[23:22] agents together. So
+[23:25] we are providing a chat client agent
+[23:26] that allow to expose chat client as an
+[23:29] agent. And
+[23:30] I think that's important. We can also
+[23:32] use
+[23:33] any agent as a tool meaning that if you
+[23:36] have an agent IO implementation you can
+[23:39] use it on a tool as a tool in a chat
+[23:41] client. So you are just specifying the
+[23:43] agent, expose it as a tool callback and
+[23:45] you can call it and
+[23:47] so I think you have interoperability on
+[23:49] on on both side.
+[23:51] And we have been providing some over
+[23:53] implementation of agent IO.
+[23:57] The first one is the
+[24:01] the model graph agent which is basically
+[24:03] an alternative to chat client
+[24:05] that allow to build an agent
+[24:07] as a graph
+[24:09] that will also deal with some model
+[24:12] from an LLM provider and some tools etc.
+[24:14] But instead of having
+[24:16] a simple
+[24:18] basically tool callback loop which
+[24:21] allows to do crazy extraordinary things.
+[24:23] I mean it's not this simple design is
+[24:25] the beauty of chat client. We are very
+[24:27] proud of it. We plan to keep it and
+[24:29] that's perfectly fine.
+[24:30] Our goal is is certainly not to impose
+[24:33] graph for every use cases. So Chat
+[24:34] Cayant
+[24:36] is having this simple uh tool callback
+[24:39] loop and and and can do a lot of things
+[24:41] and we provide first class integration
+[24:43] for it, but we also provide this model
+[24:45] graph agent which basically allow to
+[24:47] create an agent using some predefined
+[24:50] nodes
+[24:52] and capabilities and subgraph that we
+[24:54] provide. So for example, you can get the
+[24:56] equivalent of what Chat Cayant provides
+[24:58] this tool callback loop
+[25:00] with some
+[25:01] subgraph that basically provides
+[25:05] let's call the model and do this loop uh
+[25:07] uh in a reusable way. You have some
+[25:09] custom nodes where you can basically do
+[25:12] some human in the loop interruption. You
+[25:14] can integrate over agents as a node. You
+[25:17] can integrate any subgraph as a node.
+[25:20] And so you have a very good
+[25:22] composability where basically you can
+[25:25] build stuff uh
+[25:27] that are a bit uh
+[25:29] Yeah, it's basically an extension of the
+[25:32] tool callback which is a super simple
+[25:34] graph based workflow. Here you can build
+[25:36] any kind of graph based workflow
+[25:38] and and you are free to compose it as
+[25:41] you as you want. So this is the
+[25:42] alternative way of building agent. And
+[25:45] then you have the composability with
+[25:46] graph agent which is basically just
+[25:48] there is no dedicated model and tools.
+[25:50] You just
+[25:52] create a graph of agents and nodes etc
+[25:55] etc
+[25:55] uh but no direct models and tools here.
+[25:59] And we have also some external support
+[26:00] for eight way which is basically
+[26:02] designed to integrate remote agents and
+[26:05] expose it with the agent IO. And since
+[26:07] since we graph agent you can basically
+[26:09] compose
+[26:10] a graph based workflow with any agent as
+[26:13] a node.
+[26:14] You can basically do what you want.
+[26:17] >> Um you mentioned at the beginning of the
+[26:19] show and in the blog post as well that
+[26:22] um part of the the reason for kind of
+[26:25] doing this behind the scenes at first
+[26:27] was you had a deep collaboration with
+[26:29] the folks at JetBrains. Can you just
+[26:31] talk about that?
+[26:32] >> Yeah, sure. Um,
+[26:34] so basically, when we begin to walk on
+[26:38] the agentic design, etcetera, of course
+[26:39] we had a look to what others are doing
+[26:42] and, and not just in the JVM ecosystem
+[26:44] but.
+[26:45] and
+[26:47] it was surprising, because when I saw
+[26:50] Ktor design,
+[26:52] oh damn,
+[26:53] it it looked like so close to what I
+[26:55] would do [laughter] even with that. Of
+[26:57] course there is things that we we we can
+[26:59] do and we did differently and we can
+[27:01] improve and
+[27:02] and we don't but
+[27:04] it was very close. So
+[27:07] I think it it it started by just
+[27:09] a causal discussion between
+[27:12] I think
+[27:13] was it at Spring I/O or Kotlin Conf? I
+[27:15] don't remember but one conference with
+[27:16] with a Ktor lead and we discussed about
+[27:19] the Ktor was providing basically some
+[27:21] Spring AI integration and was providing
+[27:23] some agentic layer, graph based etcetera
+[27:26] on top of Spring AI.
+[27:28] And basically yeah I think that was at
+[27:29] Spring I/O last year and I said yeah but
+[27:33] we are going to announce some agentic
+[27:35] support that we will provide end of the
+[27:36] year or next year. And so basically we
+[27:39] begin to to
+[27:41] to discuss with JetBrains and the Ktor
+[27:43] team etcetera and at some point
+[27:45] realizing that there is a collaboration
+[27:46] opportunity.
+[27:48] And it it it went pretty far because
+[27:50] JetBrains just announced that basically
+[27:52] they are considering Spring AI agent as
+[27:55] the successor of Ktor.
+[27:56] And that they are
+[27:58] in practice stopping active development
+[28:00] on Ktor and recommending
+[28:02] Ktor users to use
+[28:04] Spring AI agent. So of course we are
+[28:07] going to provide and we already provide
+[28:08] some quite good Kotlin support. We will
+[28:11] basically provide
+[28:12] increase
+[28:14] we want that Kotlin developers feel at
+[28:16] home with Spring AI generally.
+[28:19] And so we have been putting a lot of
+[28:21] effort in Spring AI agent providing
+[28:23] Kotlin DSL extensions and in Spring AI
+[28:26] 3.0 will provide every code snippets
+[28:28] will be available both in Java and
+[28:30] Kotlin.
+[28:31] And like what we did in Spring
+[28:32] Framework, Spring Spring Boot, etc. So,
+[28:35] and Cook was providing some Java support
+[28:37] as well, but it came as a second
+[28:39] thought, basically.
+[28:41] Here we are developing Spring AI in
+[28:43] Java. There is no, I mean, it's it's a
+[28:47] really a new project where we took some
+[28:48] inspiration of some concepts, but a lot
+[28:51] of things are implemented very
+[28:52] differently and but the type safety and
+[28:55] the graph-based approach are the two big
+[28:59] and maybe the feature mechanism also,
+[29:01] the three big mechanism that we really
+[29:03] took inspiration on Cook and I'm I'm
+[29:06] glad they were
+[29:09] Yeah, I mean, it's it's pretty brave to
+[29:10] do this kind of big move
+[29:12] and as a Cook user, I understand that
+[29:14] could be a bit disturbing etc. But
+[29:17] I I think what we what we
+[29:19] we are already providing and will
+[29:20] provide with Spring AI 3.0 is is quite
+[29:23] an improvement for the graph-based
+[29:25] support etc. if you are working on the
+[29:27] JVM, of course. We continue in
+[29:29] multi-platform support, but
+[29:31] >> Yeah. The question that was in my head
+[29:33] is like, oh, JetBrains collaboration,
+[29:35] what about Cook? And yeah, this is the
+[29:37] first time I'm hearing that, hey, this
+[29:38] is kind of the the evolution of
+[29:40] >> In my announcement, I have linked the
+[29:42] JetBrains blog post and they have made
+[29:44] made it explicit that basically they are
+[29:47] Of course, they will maintain it until
+[29:48] we release Spring AI 3.0, the time that
+[29:51] basically those things get GA etc.
+[29:54] But yeah, I mean, they wanted to make it
+[29:57] clear to their community and be fully
+[29:58] transparent that basically they they
+[30:00] consider Spring AI agent as the
+[30:02] successor. So JetBrains is going to
+[30:04] contribute
+[30:06] some Kotlin support and improvement to
+[30:07] Spring AI, documentation, extensions
+[30:10] etc.
+[30:10] We continue to collaborate with them,
+[30:12] but in practice, the Spring AI team is
+[30:14] basically yeah, driving that and and and
+[30:17] basically that will supersede Cook for
+[30:20] for JVM users. So yeah, quite quite a
+[30:22] big responsibility. This is also why we
+[30:23] have worked so hard
+[30:25] with with Eric, with Christian, with
+[30:26] Elia and the rest of the team. Okay, we
+[30:28] need to provide something that needs to
+[30:31] be considered at launch as a successor
+[30:33] for that and that that's quite a big
+[30:35] responsibility. So
+[30:36] we we we took it pretty seriously.
+[30:39] >> Uh, this is this is great. Like, we have
+[30:41] it. We we we've played with it. Uh, in
+[30:44] my head, and maybe I'm enterprise brain
+[30:45] right now, uh, one of the things that
+[30:47] I've seen as a problem, uh, for doing AI
+[30:51] in production, right? Not just the stuff
+[30:53] that I do on my laptop, uh, you know, to
+[30:55] help me generate and and maintain code,
+[30:57] but the stuff that I want happening in
+[30:59] production. We have the the chatbots,
+[31:01] but there's kind of newer, bigger,
+[31:04] better things that we want to do in
+[31:05] production. Uh, yet, nobody wants to
+[31:07] deploy, uh, a a Claude or a a copilot
+[31:13] into a bucket in in
+[31:15] into production. Nobody wants to do
+[31:16] that.
+[31:17] This, what I have now with this Spring
+[31:20] AI agent, is I have something that I can
+[31:22] trust. We we saw the DataDog report last
+[31:25] week. 70 something 78% of the workloads
+[31:29] that DataDog reported on had Spring or
+[31:32] Spring Boot as the framework that it
+[31:33] relied on. This means something, right?
+[31:36] So now I have this
+[31:37] massive ecosystem.
+[31:39] I have this new wave of applications
+[31:41] that are going to go to production, and
+[31:43] now I have a framework that I can trust
+[31:45] coming you know, it'll be GA in in May
+[31:48] that I can now do these things without
+[31:50] having to deploy a uh third-party agent
+[31:53] that I have no control over, that's not
+[31:55] open source, to production to get these
+[31:56] things done. I still have the option if
+[31:58] I want to. You've given us all the hooks
+[32:00] with A2A etcetera,
+[32:02] but I don't have I have a path. And
+[32:04] since Thursday, that's what's really
+[32:06] been exciting me about this
+[32:09] framework, about this addition.
+[32:11] >> And and I think that's an important
+[32:12] point because we want to
+[32:15] yeah, make it allow to also enable
+[32:19] enterprise grade feature on all your
+[32:22] agent implementation. I mean, the beauty
+[32:23] of that model is that since agents are
+[32:25] composable, via graph, since we want to
+[32:28] provide integration, so we currently
+[32:30] provide chat client support, uh, model
+[32:33] graph agent, graph agent as the
+[32:35] orchestrator, A2A, maybe later, not
+[32:38] sure, ACP support for integrating
+[32:41] existing agents. Maybe who knows
+[32:44] on Babel. I mean, I'm not sure we will
+[32:46] provide it ourselves, but it would be
+[32:48] great if on Babel will provide
+[32:50] basically agent IO implementation to be
+[32:52] able to easily integrate that in graph
+[32:54] agent and collaborate with what project.
+[32:55] So
+[32:56] I I think when you get that powerful
+[32:58] abstraction and that you can enable
+[33:01] for example durability features, so the
+[33:03] the capability to recover
+[33:06] like with Cloud Code when or similar
+[33:08] harness that you are using locally, you
+[33:09] go back to your session and you get the
+[33:11] story of your conversation. I want to
+[33:13] have that and that still makes sense
+[33:15] with enterprise application as well. If
+[33:17] I get a crash and I want to basically
+[33:19] restart my processing without restarting
+[33:21] from
+[33:22] redoing everything in another
+[33:25] AWS zone,
+[33:27] I want to be able to do it.
+[33:29] If I want to resume after human
+[33:31] interaction that is required to provide
+[33:33] additional detail
+[33:35] like when Cloud Code or others are
+[33:37] asking, okay, should I choose that or
+[33:39] that for your new features etc.
+[33:41] We need to be able to resume the
+[33:43] processing and when we are able to do
+[33:45] that with a very simple
+[33:48] let's say chat client based agent
+[33:51] but as well as a very complex graph
+[33:53] agent composed by A2 agent, chat client
+[33:56] agent,
+[33:57] maybe later ACP on Babel, whatever based
+[33:59] agent. I think this is
+[34:02] quite
+[34:03] very powerful model that will allow to
+[34:07] build easily agentic application that
+[34:10] are not possible today in a reasonable
+[34:12] amount of time.
+[34:13] >> I want to add one more piece where my my
+[34:15] head is at. As I'm going in and
+[34:17] refactoring and redoing all this work,
+[34:19] one of the things that I realized is:
+[34:21] if I've got workloads that are already
+[34:23] running in production, they're already
+[34:24] using Spring, and I want to give some
+[34:27] small node part of my graph some
+[34:29] additional capabilities,
+[34:31] I don't have to reach for MCP right now
+[34:33] because it's a Spring app already. If I
+[34:35] want to make it available to the rest of
+[34:37] this graph,
+[34:38] I can go directly to the source for that
+[34:41] node, for that part of my graph, I can I
+[34:43] can add a bean for the database, go get
+[34:45] the information that you want. It
+[34:46] doesn't have to be MCP. And this is also
+[34:49] a
+[34:50] for me a really big exciting change
+[34:52] because all the other pieces are
+[34:54] available.
+[34:55] >> You you can easily, so you, the node of
+[34:58] your graph either in a model graph
+[35:00] agent, uh, uh,
+[35:01] uh, or in a graph agent orchestrator
+[35:04] kind of thing
+[35:05] you can basically decide if some nodes
+[35:08] are indeed like
+[35:10] using some models, but also some purely
+[35:12] deterministic operation using any kind
+[35:14] of spring beans that you will be able to
+[35:17] inject here, or some special building
+[35:19] blocks like, okay, interrupt nodes that
+[35:22] will basically
+[35:23] get the human input. Uh so yeah I think
+[35:26] that's a pretty pretty powerful model
+[35:28] and since you can expose agent as a node
+[35:32] or as a tool, you have the choice to
+[35:35] yeah model that like you want. We have
+[35:37] also pretty powerful mechanism of
+[35:40] um
+[35:41] uh so across the graph you can basically
+[35:44] you will have an execution context that
+[35:46] stores the conversation that will be
+[35:48] updated by the various sub agents etc.
+[35:50] And I think what we did,
+[35:52] uh,
+[35:53] in a pretty good way in term of design,
+[35:55] is that we have an execution context
+[35:57] propagation mechanism that provides some
+[35:59] built-in implementation. Like, by
+[36:01] default, you will just
+[36:03] if you have a sub agent, it will just
+[36:04] contribute the output get
+[36:07] taking in account the previous
+[36:09] conversation as a kind of the input. But
+[36:11] you can also decide to, "Oh, I want to
+[36:14] execute it in totally black box mode,"
+[36:16] like when you do a review with code and
+[36:18] you don't want to be polluted by the
+[36:19] wider context. And you can customize uh
+[36:23] those things as well. So you have a way
+[36:25] to say I start from black box but I want
+[36:27] to add an attribute and customize that
+[36:29] etc.
+[36:30] So I I think this fine grain control
+[36:32] about how the conversation flows into
+[36:35] this composed system of sub agent is is
+[36:38] something that
+[36:39] I think is pretty cool.
+[36:41] >> You touched on another really powerful
+[36:43] topic for me. Uh is we're doing
+[36:46] maintenance, upgrading, all this other
+[36:48] work. Uh when I'm using my uh cloud
+[36:50] subscription or my anti-gravity
+[36:51] subscription, uh that subscription has a
+[36:53] bunch of
+[36:54] uh additional information. It has a
+[36:56] session. It it knows all the 20 other
+[36:58] conversations that I had the last week.
+[37:01] Sometimes that can pollute my results.
+[37:04] Sometimes when I'm trying to do a
+[37:05] comparison,
+[37:06] my session and everything that's
+[37:08] provided with that harness,
+[37:10] it pollutes my my results.
+[37:12] >> Yeah, you need to be in control. You
+[37:13] need to be in control.
+[37:14] >> And this is again, these are just really
+[37:17] exciting pieces that have come up
+[37:19] since last Thursday that I'm finding I
+[37:21] now have ways to do this really easily.
+[37:24] [clears throat]
+[37:24] And I have a lot more confidence
+[37:26] in these bigger graphs that I'm
+[37:28] building. I'm I'm I'm uh a kid in a toy
+[37:31] store. Like I am having so much fun
+[37:34] connecting dots, replacing a bunch of
+[37:36] stuff, and I'm I'm literally trying to
+[37:38] pull the the human out of the loop
+[37:39] because I can build these things where,
+[37:40] hey, do this part of the loop five
+[37:43] times. I want three reviewers to give it
+[37:45] a score of of 70 or better. Do that loop
+[37:47] five times, and if you can't get to the
+[37:48] 70 or better, then pull me in.
+[37:51] But I want to stay out of it as much as
+[37:52] possible, and now I have all the pieces
+[37:55] to make that happen.
+[37:56] >> Yeah, and the the fact you can model
+[37:57] that in the declarative way uh I mean,
+[37:59] first, if you need to realize that kind
+[38:02] of processing chain, I think that's very
+[38:03] visual.
+[38:04] It's the the the declarative nature,
+[38:07] this is what allows us to implement some
+[38:09] very advanced durability features in a
+[38:12] generic way. Without that, we would not
+[38:13] be able. So if we if we will write our
+[38:16] workflow as code, we would miss some
+[38:20] things that allow us to to do this kind
+[38:22] of thing.
+[38:23] Uh of course, the extensive is very
+[38:24] important, so I have not talked about
+[38:26] that in detail, but basically, as a
+[38:28] user, you will enable features that are
+[38:30] composed by
+[38:31] hooks, listeners, interceptors, and the
+[38:33] combination of that allow to all the
+[38:35] durability features. For example, they
+[38:36] are built as pure extensions. So
+[38:38] basically, we are hoping that with this
+[38:41] powerful extension mechanism, the
+[38:43] ecosystem, Spring AI ecosystem and the
+[38:45] wider JVM ecosystem will build some
+[38:46] powerful features that does not require
+[38:49] us, Spring AI maintainers, to maintain
+[38:50] the core. So it's we're selfish because
+[38:53] we want to have less work, but it's also
+[38:55] empowering the ecosystem to build very
+[38:57] powerful features without Oh, Spring
+[38:59] team, I need this new feature, etc. The
+[39:02] the feature mechanism should allow a
+[39:05] very high level of extensibility and we
+[39:07] are eating our own dog food by
+[39:10] implementing advanced feature with that
+[39:11] mechanism.
+[39:13] >> Um one thing we've kind of touched on a
+[39:15] lot here is this word graph. And for
+[39:18] those not familiar with kind of other
+[39:21] um agentic or agent building like
+[39:24] frameworks out there,
+[39:26] when what is a graph? When would I reach
+[39:28] for it? And maybe when do I just use
+[39:29] like a chat client with tools, right?
+[39:32] >> Yeah, so if if basically you just you
+[39:35] just need your uh your model being in
+[39:37] control invoking tools and so you don't
+[39:40] need specific morphings and basically
+[39:42] you just need to have a kind of the
+[39:45] advisor mechanism that is basically an
+[39:46] interceptor. Uh
+[39:49] you are you are you are fine using uh
+[39:51] you using chat client which is basically
+[39:54] a very simple graph. Okay, you
+[39:55] conceptually chat client you have
+[39:57] basically
+[39:58] a model that will basically have an
+[40:00] edges that talk to the tools and then
+[40:03] the tools give the the feedback to the
+[40:05] model and then you have this agentic
+[40:07] loop which is a very simple graph with
+[40:10] two nodes, two edges. I simplify.
+[40:12] Uh but that that's basically it. And if
+[40:14] you but if you want to have a more uh
+[40:18] yeah, a more fine grain uh
+[40:21] basically modeling of that with
+[40:22] basically different shape of nodes and
+[40:25] edges and maybe
+[40:26] parallel processing is another feature
+[40:28] that is interesting. Basically you can
+[40:30] basically start
+[40:32] you have a kind of branch where you do
+[40:34] some nodes that are executed in
+[40:36] parallel. Agent can be nodes. So
+[40:37] basically you can execute multiple
+[40:39] agents in parallel, join and decide if
+[40:42] you have timeouts, etc.
+[40:43] As soon as you enter this more fine
+[40:45] grain modeling of of your uh
+[40:48] of your agent which is a mix of
+[40:51] LLM processing and deterministic
+[40:55] code that you are building.
+[40:57] I I think basically the
+[40:59] graph is interesting. And the other use
+[41:01] case is basically just if you want to
+[41:03] orchestrate multiple agents
+[41:05] >> Yeah.
+[41:06] >> being potentially multiple chat client
+[41:08] agents.
+[41:09] Basically here graph agent is here to
+[41:12] use together multiple sub agents. So if
+[41:14] you need sub agents here, you are using
+[41:17] graph agent to basically
+[41:20] combine your agents
+[41:22] and you expose it as a as a single one.
+[41:24] The beauty of the agent contract is that
+[41:27] as a user of agents
+[41:29] I basically know its description.
+[41:32] I know that I can run it. I know it as
+[41:34] an input of a specific type,
+[41:37] an output of a specific type.
+[41:38] >> Mm.
+[41:39] >> And that's it. And I don't care if
+[41:41] that's a simple chat client agent or if
+[41:44] that's a crazy complex nested sub agent
+[41:47] thing involving
+[41:49] So we are really hiding that complexity
+[41:52] and we are allowing to enable features
+[41:55] that is as simple as basically enable
+[41:57] enable durability. And I don't care how
+[42:00] complex my agent is. So yeah.
+[42:02] >> Love that.
+[42:03] >> And in Spring AI 3.0 what we plan to do
+[42:05] and we are currently discussing that
+[42:06] with Christian and with Eric and the
+[42:08] wider team,
+[42:09] we are going to
+[42:12] basically merge Spring AI agent into
+[42:16] Spring AI main repository. Of course we
+[42:18] will maybe extract a few thing, move a
+[42:21] few thing etc.
+[42:22] But that will be also the opportunity to
+[42:24] basically also combine the power of chat
+[42:26] clients and
+[42:28] the agent foundation in a more unified
+[42:31] way. But we are still discussing
+[42:33] the details of course, so I can't share
+[42:34] anything. But conceptually that's what
+[42:37] we are going to
+[42:39] to to do.
+[42:40] >> Awesome. Love that.
+[42:42] >> I like there's a couple of good
+[42:43] questions here in the chat I'm going to
+[42:45] bring up.
+[42:46] Charles says can graphs be dynamically
+[42:49] constructed or modified at runtime? We
+[42:52] have a second question I think is
+[42:54] related, it says can an agent create and
+[42:57] execute its own subgraphs?
+[43:00] >> Uh so with for now uh we are focusing on
+[43:05] basically you build your your graph at
+[43:07] at build time and basically you are
+[43:09] executing uh a subgraph. We do not
+[43:12] support like dynamic planners that will
+[43:15] create their own graph at runtime. Uh
+[43:18] nothing really prevent it uh but
+[43:21] basically because
+[43:23] yeah some APIs can allow that but right
+[43:26] now this is not supported but we are
+[43:28] aware that some people are
+[43:31] interested about about about that. Uh
+[43:34] that said uh like I said I mean if you
+[43:37] want to use stuff like
+[43:39] and I guess could make sense that they
+[43:41] provide some kind of agent IO
+[43:44] uh exposing as a kind of agent IO. You
+[43:46] could integrate that in in some graph
+[43:48] agent but yeah building the graph
+[43:50] dynamically
+[43:52] uh of course this is an interesting uh
+[43:55] area but we are not yet covering it. Uh
+[43:58] so basically you will build it with your
+[44:01] cloud code or
+[44:03] basically you will build it potentially
+[44:05] with another agent but
+[44:07] as a developer right now and maybe later
+[44:10] we will uh
+[44:11] do something more dynamic. Potentially
+[44:13] an area where we could do something more
+[44:15] dynamic is potentially is uh
+[44:18] yeah sandboxing of tool calls
+[44:20] but this is a topic for another
+[44:23] discussion.
+[44:24] >> Yeah and I think of that both of those
+[44:26] questions as kind of two two sides of of
+[44:30] what we do with these agentic loops.
+[44:32] There's one side where hey uh I'm in my
+[44:35] chat client and for this task I want you
+[44:38] to do this graph and I want to be able
+[44:40] to describe it dynamically. If I've got
+[44:41] a collection of agents uh, maybe as
+[44:44] again in my examples here as like uh
+[44:47] slash, tools maybe I can do that. But on
+[44:51] the other side of things that I'm going
+[44:52] to run in production, this idea of being
+[44:54] able to dynamically change uh, that,
+[44:57] it it, had takes on a different form.
+[44:59] But I still think of, "Oh, if I've got
+[45:01] some properties defined uh for that
+[45:04] loop, for whatever's happening in that
+[45:06] thing," uh, I still feel like I've got a
+[45:09] a path to do that today if I needed to
+[45:12] to make a change.
+[45:12] >> I I think the at this in current scope,
+[45:15] the graph is here to model your uh
+[45:18] the invariant of your business rules
+[45:20] etc. and here to provide the structure
+[45:23] and
+[45:23] we already have very dynamic aspect with
+[45:26] basically the LLM side. So basically
+[45:28] here we say, okay, let's let's push
+[45:30] those invariant as a graph.
+[45:31] Uh but that said you you can use
+[45:34] potentially very dynamic tools that will
+[45:36] do very dynamic stuff
+[45:38] uh but we are also in Java world. So
+[45:40] basically we are in the compiled
+[45:41] language where we need to deploy things
+[45:43] in production. So
+[45:45] yeah uh
+[45:46] >> I don't know where Charles is coming
+[45:47] from. You know, having looked at some
+[45:49] other languages and other frameworks,
+[45:50] I'm wondering like are you trying to do
+[45:51] a a compare and contrast with some
+[45:53] features in another? But great
+[45:55] questions.
+[45:56] >> I mean for example Cook supports some
+[45:57] some dynamic planners uh that allow to
+[46:01] do stuff like that. We have chosen for
+[46:02] now to not focus on that because we
+[46:04] wanted to get the foundation right and
+[46:06] we uh
+[46:08] and and maybe we will explore uh
+[46:10] those things, but right now it it's not
+[46:13] part of the initial scope. Um
+[46:14] >> The thing that I always say at this
+[46:16] point is your feedback is welcome, pull
+[46:19] requests are welcome. Take it for a spin
+[46:21] and let us know what's missing.
+[46:23] >> nuance important for this kind of topic,
+[46:25] I would say issue is welcome because
+[46:26] before basically going too fast into
+[46:30] yeah, so we prefer discussed IDs and
+[46:32] concept as issues and especially for
+[46:34] this kind of of of of of things, but
+[46:36] yeah. Definitely we we are welcoming uh
+[46:40] create an issue that way we can discuss
+[46:42] share share your use case with us. Uh
+[46:45] also yeah, so
+[46:47] we are really looking this kind of
+[46:48] feedbacks. More more as a discussion on
+[46:50] the principle and concepts rather than
+[46:52] directly peers because we have also
+[46:53] coding agents, so we can implement stuff
+[46:55] quickly. The difficulty is to find the
+[46:57] right direction to do the choices and we
+[46:59] implement that, we don't support that,
+[47:00] etc.
+[47:02] >> Yeah, speaking of
+[47:03] >> question in the comment. Go ahead.
+[47:04] >> Speak speaking of checkpoints, Charles
+[47:06] is going to bring up something that I
+[47:07] actually wanted to bring up too.
+[47:09] Right now, the way checkpoints kind of
+[47:12] work is they go into memory or a file.
+[47:16] So if I pause I did this in an example
+[47:19] that I built last week, if I pause for a
+[47:21] human in the loop
+[47:23] and I wanted to store that checkpoints
+[47:26] checkpoints somewhere else, is are we
+[47:28] thinking like JDBC, Redis, something in
+[47:31] the future with that? Do we have plans
+[47:33] for other checkpoints or those currently
+[47:36] the two that we're going to support?
+[47:38] >> Yeah, so I think this part will evolve
+[47:40] and we have already some
+[47:42] PR that already created to evolve that
+[47:44] vision. So
+[47:46] I I think there is
+[47:48] of course the checkpointing can be done
+[47:51] currently either in memory or as a file,
+[47:55] but we we we are we are exploring with
+[47:59] Christian and Eric basically the
+[48:01] capability to basically
+[48:03] leverage Spring AI session to
+[48:06] potentially store the state
+[48:08] >> that one.
+[48:09] >> which is to that one and currently to
+[48:11] that one, Spring AI session is
+[48:14] mainly storing
+[48:16] the conversation. So it's more related
+[48:18] to the session feature that is basically
+[48:21] let's restore
+[48:22] let's restore the conversation that was
+[48:24] last successful after a successful turn,
+[48:26] etc. And I restore the conversation. And
+[48:29] this is already supported and here we
+[48:30] provide by default
+[48:33] Spring AI session interoperability to
+[48:35] store the conversation. Checkpointing,
+[48:38] we needs to store more fine-grained
+[48:40] events. We need to store we need to
+[48:43] store where basically we are in the
+[48:45] graph and what were the successful
+[48:47] input, outputs, etc. that are
+[48:48] serialized. So here the scope and the
+[48:51] granularity is a bit different.
+[48:53] And but we are exploring potentially in
+[48:57] Spring AI 3.0 time frame in a GA form
+[48:59] and maybe earlier.
+[49:01] Expanding a bit the scope of Spring AI
+[49:03] session to in addition to the session
+[49:06] memory
+[49:07] store basically what is needed for the
+[49:09] checkpointing and that way you could
+[49:11] potentially use what Spring AI session
+[49:13] support, databases, maybe yeah, I mean
+[49:17] JDBC databases, SQL databases, but also
+[49:19] maybe
+[49:20] I'm not sure.
+[49:22] Redis, Neo4j, whatever persistence
+[49:24] solution. So we are definitively
+[49:27] exploring that, but we we want to take
+[49:29] the time. So this is why we need a bit
+[49:31] bit more time before 3.0 GA to support
+[49:33] that. But yeah, extending, I mean giving
+[49:35] more opportunities to provide something
+[49:37] out of the box is definitively something
+[49:39] that we explore. But right now nothing
+[49:41] prevents you
+[49:42] to basically provide your own
+[49:46] implementation of the checkpointer and
+[49:48] in addition to the memory and the file
+[49:50] one implement your own. It's a contract.
+[49:52] It's an SPI that you can implement. So
+[49:54] feel free to play with it and provide us
+[49:56] feedback.
+[49:58] >> Awesome.
+[49:59] [clears throat]
+[50:00] >> Um
+[50:00] >> last question is is memory portable
+[50:02] between different model providers? And
+[50:04] then he just says yes, I'm I'm Java in
+[50:06] Spring Boot.
+[50:07] >> Um you I mean
+[50:09] you store a conversation from one
+[50:11] provider and you want to restore it on
+[50:13] another once. I mean
+[50:16] I'm not I'm not sure to be honest.
+[50:19] >> There that is more of there are a bunch
+[50:21] of products out in the community right
+[50:23] now, not specifically to Java or Spring
+[50:25] that are tackling this problem. So I
+[50:27] don't think that
+[50:28] >> session on another provider.
+[50:30] >> like yeah, like hey, I see this problem
+[50:33] a lot with people. Okay, I have this
+[50:34] like $100 sub with Cloud Code and I want
+[50:37] to move over to like Codex, but I want
+[50:39] to take all my history with me and I
+[50:41] want it to have it move between those
+[50:43] sessions. There are a lot of products
+[50:45] out there that are that are trying to
+[50:46] solve this.
+[50:47] >> I think it should be possible. At least
+[50:49] we are not very far from it. I mean the
+[50:52] I mean
+[50:53] it's it 's yeah, to to be to be
+[50:55] explored, but I I think we we try to be
+[50:57] as flexible and neutral as possible.
+[51:01] >> Yeah.
+[51:01] >> So yeah, I I suppose it
+[51:03] it it should work ish, but yeah, we have
+[51:06] not yet fully tested that. But yeah, the
+[51:08] principle should should should be
+[51:11] achievable. Yeah.
+[51:12] >> Now, a lot of the stuff we talked about
+[51:14] with StreamSource,
+[51:16] we hear like Spring AI agents going to
+[51:18] make its way into Spring AI 3.0. Where
+[51:21] are you with some of the stream source
+[51:23] of it? Like is it in anything yet? Is it
+[51:25] in AI agent? Is it Have you tested it
+[51:28] out in Spring AI at all? Where are we
+[51:31] with that stuff?
+[51:32] >> currently Spring AI agent is leveraging
+[51:34] StreamSource to expose So basically you
+[51:37] have two way to start an agent with
+[51:38] Spring AI agent. Either you are calling
+[51:40] that result basically and this is a a
+[51:43] synchronous invocation and you are
+[51:45] waiting for the output to be ready and
+[51:47] that can take some time and
+[51:49] if some stuff happen you get some
+[51:50] exception and be able to resume. But you
+[51:52] have also an asynchronous way which is
+[51:54] probably the most
+[51:56] first class way to invoke it where you
+[51:58] call dot run. It will return an agent
+[52:01] run object and then from here you can
+[52:03] decide what you do. You can basically
+[52:05] consume a stream of events that is the
+[52:07] lowest level
+[52:09] granularity that you will be able to to
+[52:11] consume. You can get a stream of of of
+[52:15] messages and both are exposed with
+[52:17] source
+[52:18] return value. But you can also decide
+[52:20] middle processing to just okay, I got
+[52:23] the information I wanted so I can just
+[52:25] wait the output and and basically ask
+[52:27] the result or or the output in a
+[52:29] blocking way. So
+[52:31] it it's a kind of observational channel
+[52:34] that will allow you to track
+[52:38] in a fine grain manner the execution of
+[52:39] your agent, potentially update your UI
+[52:43] in order to implement some some yeah,
+[52:45] nice web UI to track that. So I think
+[52:48] that's
+[52:49] that's the main main use case. We are
+[52:51] not necessarily dealing with streaming
+[52:53] within the graph
+[52:55] which
+[52:56] is even more advanced, but we are we are
+[52:58] not playing that game. We we are mostly
+[53:00] providing a way to
+[53:02] observe the execution of the agent as a
+[53:05] stream of events or messages.
+[53:08] >> Cool.
+[53:10] Um
+[53:12] Let me just see in
+[53:14] No, not going to read that one.
+[53:16] [laughter]
+[53:17] Um all right. So we're almost at time. I
+[53:20] think one more question I have is
+[53:23] we're at 0.8.0 Spring AI 3.0 is aimed
+[53:28] for May of 2027.
+[53:31] >> Mhm.
+[53:32] >> We I heard you got a lot of feedback
+[53:33] last week when this came out, which is
+[53:35] good.
+[53:36] >> We are still processing them.
+[53:38] >> Yep. What do you want What do you want
+[53:40] folks testing? What What are you looking
+[53:41] for feedback on? Anything specific?
+[53:45] >> I mean, what we got, uh,
+[53:48] I mean, the continuation of,
+[53:50] of what we got is, is, is what we really
+[53:52] need, like
+[53:53] concrete use case for from enterprises;
+[53:57] feedback on what we got right, feedback
+[53:59] on, "Oh, when I'm using this combination
+[54:01] of nested agent with MCP with this
+[54:04] provider, uh, terrible things happen,
+[54:06] you need to," and [laughter] because,
+[54:08] yeah, the model we provide is super
+[54:10] powerful and, and so, of course, we have
+[54:12] not been able to test all the
+[54:14] combination, and so.
+[54:15] >> Yeah.
+[54:16] >> Just, just getting this kind of
+[54:17] feedbacks on what we got right, what is
+[54:20] missing, uh, to allow us to iterate to
+[54:23] provide, uh, a better Spring AI 3.0 will
+[54:26] be much, much welcome. And we don't
+[54:28] promise to implement all features
+[54:30] immediately, but just helping us to
+[54:32] shape the road map and, and just,
+[54:35] yeah, uh,
+[54:36] basically be robust enough to be used in
+[54:38] real production use case is really what
+[54:40] we, what we mean. Also feedback on
+[54:43] stream source API is very important
+[54:45] because in Spring AI 3.0 we don't plan
+[54:48] to just use it for the agentic part. We
+[54:51] plan to basically remove the reactor
+[54:53] dependency and use it everywhere. So
+[54:55] basically you will not require basically
+[54:58] stream source will be at the core of
+[54:59] Spring AI 3.0 for agentic and
+[55:02] non-agentic use case. So the feedback
+[55:04] that you can provide on the agent run
+[55:07] dot events or messages and
+[55:10] it's useful for the agentic stuff but
+[55:13] also for the wider Spring AI 3.0 that
+[55:16] will have a virtual thread friendly core
+[55:18] and this is quite a big move so any any
+[55:20] feedback on that would be appreciated.
+[55:22] >> Awesome. Hey Korby.
+[55:25] >> Hey Korby. Yeah, and thanks to Korby who
+[55:27] basically we, are we are collaborating
+[55:29] with Korby on experimenting and, uh,
+[55:31] integrating existing agent via ACP, uh,
+[55:35] uh,
+[55:35] and expose them as an agent. And, and
+[55:37] Korby, uh,
+[55:39] was reactive enough to publish a new
+[55:41] version of a community project that we
+[55:43] have, uh, harness client leveraging
+[55:45] that. So, quite, quite an healthy
+[55:47] collaboration with Korby. Thanks.
+[55:48] >> Cool.
+[55:50] All right. Anything else from you Jean?
+[55:53] Are you are you
+[55:53] >> just excited, right?
+[55:55] We got to see a demo from uh Korby using
+[55:58] that sock that ACP harness client. We
+[56:00] got to see one of those and it's just
+[56:02] amazing. He did a real nice presentation
+[56:04] around it but that that vision that
+[56:07] exists
+[56:08] I'm really excited. I you know we work
+[56:10] with customers all the time and we've
+[56:12] seen the roadblocks. This is really it
+[56:15] to me it feels like a real game changer
+[56:16] for Spring
+[56:18] and
+[56:19] there's a lot of developers out there
+[56:20] that want to do
+[56:23] agentic things in production and I feel
+[56:25] like this is the the front door to a lot
+[56:28] of those workloads and and goals that
+[56:30] these teams have so I'm just super
+[56:32] excited for me to get to go and and play
+[56:34] with it but but even more excited for
+[56:36] the developers that we work with that
+[56:38] now get their hands on this thing that
+[56:39] will have a path to production unlike a
+[56:43] lot of the other tools that they're
+[56:43] using today.
+[56:44] >> And this is the biggest reward for us is
+[56:45] to see what customers and users of open
+[56:48] source project are building using this
+[56:50] foundation. I mean this is what
+[56:52] is amazing for us is to see these kind
+[56:53] of things.
+[56:55] >> Cool. Well, I will make sure to put all
+[56:57] of the links in the show notes.
+[56:58] Sebastian, if you want to be found on
+[57:00] the internet, where can folks find you?
+[57:02] >> Seb. dolus.fr and you get all on my
+[57:05] social media accounts etc.
+[57:07] >> Oh, there you go. I'll get that in the
+[57:08] show notes as
+[57:09] Sebastian, I know you've been real busy
+[57:11] lately. Thank you for taking some time
+[57:13] out of your schedule to chat with us. We
+[57:15] really appreciate it. And again,
+[57:17] everybody go out there and test these
+[57:18] things and make sure you provide some
+[57:20] feedback. That's how these projects
+[57:22] grow, so continue to do that.
+[57:25] Thanks again, Sebastian. Thanks everyone
+[57:26] for joining in. We'll see you in the
+[57:27] next one.
+[57:29] >> Thank you.
+[57:29] >> Thanks, Dan. Thanks,

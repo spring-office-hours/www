@@ -3,18 +3,20 @@ interface Episode {
   id: string
   slug: string
   title: string
-  shortTitle?: string
+  shortTitle: string
   number: number
   season: number
   summary: string
   publishedAt?: string
   formattedDate: string
-  duration?: number
+  mediaUrl: string
+  duration: number
   durationFormatted: string
 }
 
 const props = defineProps<{
   episode: Episode
+  guests?: { name: string; slug: string; github?: string }[]
   featured?: boolean
 }>()
 
@@ -44,7 +46,7 @@ const length = computed(() =>
       <!-- Meta -->
       <div class="flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-gray-500 mb-3">
         <span class="bg-spring-100 text-spring-700 px-2 py-0.5 rounded font-medium">
-          S{{ episode.season }}E{{ episode.number }}
+          {{ episodeLabel(episode) }}
         </span>
         <time :datetime="episode.publishedAt" class="whitespace-nowrap">{{ shortDate }}</time>
         <span class="whitespace-nowrap">
@@ -69,16 +71,14 @@ const length = computed(() =>
         {{ episode.summary }}
       </p>
 
+      <EpisodeGuests v-if="guests?.length" :guests="guests" class="mb-4" />
+
       <!-- Actions -->
-      <div class="flex items-center gap-4">
-        <NuxtLink
-          :to="`/episodes/${episode.slug}`"
-          class="inline-flex items-center gap-2 text-spring-600 font-medium text-sm hover:text-spring-700 transition-colors"
-        >
-          <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M8 5v14l11-7z" />
-          </svg>
-          Listen Now
+      <div class="flex flex-wrap items-center gap-4">
+        <EpisodeAudio :episode="episode" compact />
+        <SaveEpisode :episode="episode" />
+        <NuxtLink :to="'/episodes/' + episode.slug" class="text-sm font-medium text-gray-600 hover:underline">
+          Show notes →
         </NuxtLink>
       </div>
     </div>

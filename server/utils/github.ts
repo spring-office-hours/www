@@ -21,6 +21,9 @@ export interface PotluckQuestion {
 function discussionsConfig(event: H3Event) {
   const config = useRuntimeConfig(event)
   const [owner, name] = config.public.githubDiscussionsRepo.split('/')
+  if (!owner || !name) {
+    throw createError({ statusCode: 500, message: 'Invalid GitHub Discussions repository' })
+  }
   return {
     token: config.githubToken as string | undefined,
     owner,
@@ -36,7 +39,7 @@ async function graphql<T>(token: string, query: string, variables: Record<string
     headers: { Authorization: `Bearer ${token}`, 'User-Agent': 'springofficehours.io' },
     body: { query, variables },
   })
-  if (response.errors?.length) {
+  if (response.errors?.[0]) {
     throw createError({ statusCode: 502, message: response.errors[0].message })
   }
   return response.data

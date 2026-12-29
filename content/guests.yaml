@@ -1,0 +1,333 @@
+# Use the season and number in /api/episodes (a few titles differ).
+# List newest first. The slug is the profile URL. GitHub supplies an optional
+# avatar and profile link. Use "link" for another public profile or website.
+# Videos outside the podcast feed can be linked under "videos".
+- slug: sergi-almar
+  name: Sergi Almar
+  github: salmar
+  bio: Sergi founded Spring I/O. He takes listeners behind the scenes of the Barcelona conference.
+  episodes: [S4E12, S3E18]
+- slug: anton-arhipov
+  name: Anton Arhipov
+  github: antonarhipov
+  link: https://www.linkedin.com/in/antonarhipov/
+  bio: Anton works on developer tools at JetBrains and shares tips for Java developers using IntelliJ IDEA.
+  episodes: [S5E30]
+- slug: ryan-baxter
+  name: Ryan Baxter
+  github: ryanjbaxter
+  bio: Ryan works on Spring Cloud. He and Spencer Gibb discuss what changes for teams building distributed systems.
+  episodes: [S4E11]
+- slug: chris-bono
+  name: Chris Bono
+  github: onobc
+  bio: Chris works on the Spring team and joined the show to explain streaming data with Spring Cloud.
+  episodes: [S3E32]
+- slug: bruno-borges
+  name: Bruno Borges
+  github: brunoborges
+  link: https://www.linkedin.com/in/brunocborges/
+  bio: Bruno brings a Java developer’s perspective to GitHub Copilot, from the command line to the Java SDK.
+  episodes: [S5E07]
+- slug: ina-bumstein
+  name: Ina Bumstein
+  # Portrait source https://www.cgi.com/sites/default/files/styles/profile_thumbnail/public/ina-bumstein.jpg.webp?itok=uiYKIkGS
+  avatar: /images/guests/ina-bumstein.webp
+  article:
+    title: Conferences. How and Why
+    url: https://javapro.io/2026/03/04/conferences-how-and-why/
+  link: https://speakerdeck.com/inabumst
+  bio: Ina builds Java applications and writes about developer conferences. She joined DaShaun to share her experience at Spring I/O in Barcelona.
+  episodes: [S3E13]
+- slug: sharat-chander
+  name: Sharat Chander
+  # Portrait source https://nhc4a36s3ar6vejnh3m4ta27ea.apigateway.us-phoenix-1.oci.customer-oci.com/cdn/o/javaone-2026-headshots/sharat-chander--GqVXd95EqbRVbq1Qwi6c1ed1ZFU1kaJLpfGhPDOQzRQ.jpg
+  avatar: /images/guests/sharat-chander.jpg
+  link: https://blogs.oracle.com/authors/sharat-chander/
+  bio: Sharat joined the show to share what he learned leading Java developer relations at Oracle and how the community shapes Java.
+  episodes: [S4E05]
+- slug: brian-clozel
+  name: Brian Clozel
+  github: bclozel
+  bio: Brian is a Spring engineer who has joined the show to explain GraphQL and OpenTelemetry in Spring Boot.
+  episodes: [S4E34, S3E37]
+- slug: josh-cummings
+  name: Josh Cummings
+  github: jzheaux
+  link: https://bsky.app/profile/jzheaux.bsky.social
+  bio: Josh works on Spring Security and shows how multi-factor authentication fits into a Spring application.
+  episodes: [S4E31]
+- slug: anthony-dahanne
+  name: Anthony Dahanne
+  github: anthonydahanne
+  bio: Anthony organizes the Montreal Java User Group and explains how buildpacks turn applications into container images.
+  episodes: [S3E31]
+- slug: wim-deblauwe
+  name: Wim Deblauwe
+  github: wimdeblauwe
+  bio: Wim wrote Modern Frontends with HTMX. He discusses building interactive pages with Spring Boot and server-rendered HTML.
+  episodes: [S3E15]
+- slug: raphael-de-lio
+  name: Raphael De Lio
+  github: raphaeldelio
+  link: https://www.linkedin.com/in/raphaeldelio/
+  bio: Raphael is a Redis developer advocate who explores how Spring applications can use Redis beyond caching.
+  episodes: [S4E19]
+- slug: sebastien-deleuze
+  name: Sébastien Deleuze
+  github: sdeleuze
+  bio: Sébastien works on the Spring team and explores how to build type-safe agents with Java and Kotlin.
+  episodes: [S5E32]
+- slug: taylor-desseyn
+  name: Taylor Desseyn
+  x: tdesseyn
+  # Portrait source https://ugc.production.linktr.ee/68348c4f-a12f-493f-b675-f9f1077b282b_Screenshot-2024-07-02-at-9.41.03-AM.png?io=true&size=avatar-v3_0
+  avatar: /images/guests/taylor-desseyn.jpg
+  link: https://www.linkedin.com/in/taylordesseyn/
+  bio: Taylor founded Dads in Tech and brings a recruiter’s perspective to the software engineering interview process.
+  episodes: [S4E15]
+- slug: nelson-djalo
+  name: Nelson Djalo
+  github: amigoscode
+  # Portrait source https://amigoscode.com/assets/academy/nelson.webp
+  avatar: /images/guests/nelson-djalo.webp
+  link: https://www.linkedin.com/in/nelsonamigoscode/
+  bio: Nelson founded Amigoscode. He shares what teaching developers has taught him about learning Spring.
+  episodes: [S3E35]
+- slug: dan-dobrin
+  name: Dan Dobrin
+  github: ddobrin
+  link: https://www.linkedin.com/in/dan-dobrin/
+  bio: Dan is an application architect who explores how to take Spring AI applications using Google Gemini from demo to production.
+  episodes: [S4E17, S3E16]
+- slug: oliver-drotbohm
+  name: Oliver Drotbohm
+  github: odrotbohm
+  bio: Oliver leads Spring Modulith. He explains how to define and test module boundaries inside a Spring Boot application.
+  episodes: [S2E18]
+- slug: corneil-du-plessis
+  name: Corneil du Plessis
+  github: corneil
+  bio: Corneil is a Spring Cloud engineer who introduces Spring Cloud Data Flow and its role in data processing.
+  episodes: [S3E34]
+- slug: pasha-finkelshteyn
+  name: Pasha Finkelshteyn
+  github: asm0dey
+  link: https://www.linkedin.com/in/asm0dey/
+  bio: Pasha is a developer advocate who joined the show to discuss the JDK and Kotlin.
+  episodes: [S3E23]
+- slug: daniel-garnier-moiroux
+  name: Daniel Garnier-Moiroux
+  github: Kehrlann
+  link: https://www.linkedin.com/in/garniermoiroux/
+  bio: Daniel is a Spring Security engineer and the author of Testing Spring Boot Applications. His visits cover security architecture, MCP and testing.
+  episodes: [S5E11, S4E28, S3E17]
+  videos:
+    - { title: Spring Security, id: ddQHOzS72pY }
+- slug: spencer-gibb
+  name: Spencer Gibb
+  github: spencergibb
+  bio: Spencer works on Spring Cloud and walks through how Spring Cloud Gateway handles requests in distributed applications.
+  episodes: [S4E11, S2E09, S2E08]
+- slug: arun-gupta
+  name: Arun Gupta
+  github: arun-gupta
+  link: https://www.linkedin.com/in/arunpgupta/
+  bio: Arun is a Java developer advocate who shares the communication skills that help engineers build lasting careers.
+  episodes: [S5E12]
+- slug: felipe-gutierrez
+  name: Felipe Gutierrez
+  github: felipeg48
+  link: https://www.linkedin.com/in/felipeg48/
+  bio: Felipe wrote Pro Spring Boot 3 and co-authored Pro Spring Boot 4 with DaShaun Carter.
+  episodes: [S5E21, S3E26]
+- slug: juergen-hoeller
+  name: Juergen Hoeller
+  github: jhoeller
+  bio: Juergen co-founded the Spring Framework. He joins Dan and DaShaun to discuss the design of Spring Framework 7.
+  episodes: [S5E06]
+- slug: cora-iberkleid
+  name: Cora Iberkleid
+  github: ciberkleid
+  bio: Cora is a developer advocate who explains how Spring Modulith helps teams organize a growing codebase.
+  episodes: [S4E06]
+- slug: jonatan-ivanov
+  name: Jonatan Ivanov
+  github: jonatan-ivanov
+  bio: Jonatan works on Micrometer. He and Tommy Ludwig share ways to understand what a JVM application is doing in production.
+  episodes: [S3E19]
+- slug: billy-korando
+  name: Billy Korando
+  github: wkorando
+  link: https://www.linkedin.com/in/billy-korando-129b8197/
+  bio: Billy is a Java developer advocate and Kansas City JUG organizer. He returns for JDK release parties to walk through new Java features.
+  episodes: [S5E23, S5E10, S4E27, S4E07, S3E30]
+- slug: ken-kousen
+  name: Ken Kousen
+  github: kousen
+  bio: Ken is a teacher and Java Champion who shares practical ways to learn Spring.
+  episodes: [S2E12]
+- slug: guillaume-laforge
+  name: Guillaume Laforge
+  github: glaforge
+  bio: Guillaume co-founded Apache Groovy and joined the show to connect the dots between Groovy, Google Cloud and Gemini.
+  episodes: [S4E26]
+- slug: lawrence-lockhart
+  name: Lawrence Lockhart
+  github: lawrencedcodes
+  bio: Lawrence is a developer advocate who talks through building web applications with Vaadin and Hilla.
+  episodes: [S2E23]
+- slug: josh-long
+  name: Josh Long
+  github: joshlong
+  bio: Josh is a Spring developer advocate. His conversations range from SpringOne to AI tools and the future of software development.
+  episodes: [S5E29, S5E25, S4E23]
+- slug: tommy-ludwig
+  name: Tommy Ludwig
+  github: shakuzen
+  bio: Tommy works on Micrometer and joined Jonatan Ivanov to discuss observability in JVM applications.
+  episodes: [S3E19]
+- slug: olga-maciaszek-sharma
+  name: Olga Maciaszek-Sharma
+  github: OlgaMaciaszek
+  bio: Olga is a Spring engineer who joined Rossen Stoyanchev to explain how to define HTTP clients with Java interfaces.
+  episodes: [S2E22]
+- slug: simon-martinelli
+  name: Simon Martinelli
+  github: simasch
+  link: https://www.linkedin.com/in/simonmartinelli/
+  bio: Simon is a Java Champion who discusses writing specifications to guide software development.
+  episodes: [S5E14]
+- slug: eddu-melendez
+  name: Eddú Meléndez
+  github: eddumelendez
+  link: https://bsky.app/profile/eddumelendez.bsky.social
+  bio: Eddú works on Testcontainers at Docker and demonstrates how Docker Model Runner fits into application testing.
+  episodes: [S4E10]
+- slug: mark-nelson
+  name: Mark Nelson
+  github: markxnelson
+  bio: Mark joined Anders Swanson from Oracle to introduce Spring Cloud Oracle.
+  episodes: [S3E33]
+- slug: corby-page
+  name: Corby Page
+  github: cpage-pivotal
+  bio: Corby joined DaShaun and Josh Long to introduce the Spring AI ACP Harness Client and the Agent Client Protocol.
+  episodes: [S5E29]
+- slug: pratik-patel
+  name: Pratik Patel
+  github: prpatel
+  link: https://www.linkedin.com/in/prpatel
+  bio: Pratik is a Java Champion who explains how to find and run open models from Hugging Face in Java.
+  episodes: [S5E27]
+- slug: mark-pollack
+  name: Mark Pollack
+  github: markpollack
+  link: https://www.linkedin.com/in/marklpollack/
+  bio: Mark leads Spring AI. He discusses the project’s early development and the road to its first general availability release.
+  episodes: [S4E14, S3E36, S2E14]
+- slug: siva-prasad-reddy
+  name: K. Siva Prasad Reddy
+  github: sivaprasadreddy
+  bio: Siva is a Java developer advocate who shares IntelliJ IDEA shortcuts and workflows for Spring developers.
+  episodes: [S3E42]
+- slug: glenn-renfro
+  name: Glenn Renfro
+  github: cppwfs
+  bio: Glenn is a Spring team member who previews talks and community events at Devnexus and SpringOne.
+  episodes: [S5E08, S4E24]
+- slug: philip-riecks
+  name: Philip Riecks
+  github: rieckpil
+  bio: Philip teaches Java developers how to test Spring Boot applications and choose the right testing tools.
+  episodes: [S3E06]
+- slug: steve-riesenberg
+  name: Steve Riesenberg
+  github: sjohnr
+  bio: Steve works on Spring Security and shares recipes for common application security problems.
+  episodes: [S4E02]
+- slug: thomas-schuehly
+  name: Thomas Schühly
+  github: tschuehly
+  link: https://dev.to/tschuehly
+  x: tschuehly
+  bio: Thomas joined DaShaun to explore frontend options for Spring Boot applications.
+  episodes: [S2E11]
+- slug: nate-schutta
+  name: Nate Schutta
+  github: ntschutta
+  link: https://ntschutta.io/
+  bio: Nate is an architect, speaker and author who has discussed microservices and the fundamentals of software engineering on the show.
+  episodes: [S4E33, S2E05]
+- slug: oleg-selajev
+  name: Oleg Šelajev
+  github: shelajev
+  bio: Oleg is a Testcontainers advocate who shares practical ways to run integration tests with real dependencies.
+  episodes: [S3E38]
+- slug: rossen-stoyanchev
+  name: Rossen Stoyanchev
+  github: rstoyanchev
+  bio: Rossen is a Spring engineer whose appearances cover HTTP interfaces and Spring for GraphQL.
+  episodes: [S3E37, S2E22]
+- slug: anders-swanson
+  name: Anders Swanson
+  github: anders-swanson
+  bio: Anders joined Mark Nelson from Oracle to discuss how Spring Cloud connects to Oracle services.
+  episodes: [S3E33]
+- slug: dave-syer
+  name: Dave Syer
+  github: dsyer
+  bio: Dave is a Spring team member who introduces Spring gRPC and how to use it with Spring Boot.
+  episodes: [S4E16]
+- slug: danny-thompson
+  name: Danny Thompson
+  github: TheDThompsonDev
+  link: https://www.dthompsondev.com/
+  bio: Danny co-hosts The Programming Podcast and joined the show to discuss how developers can use AI in their daily work.
+  episodes: [S5E20]
+- slug: greg-turnquist
+  name: Greg Turnquist
+  github: gregturn
+  link: https://www.procoder.io/
+  bio: Greg is a former Spring Data JPA lead who shares lesser-known ways to use JDBC, retries and transactions together.
+  episodes: [S3E40]
+  videos:
+    - { title: Guest host Greg Turnquist, id: rjdiGdRHryU }
+- slug: christian-tzolov
+  name: Christian Tzolov
+  github: tzolov
+  link: https://www.linkedin.com/in/tzolov/
+  bio: Christian works on Spring AI and explains agentic patterns and the ideas behind Spring AI 1.0.
+  episodes: [S5E04, S4E14]
+- slug: james-ward
+  name: James Ward
+  github: jamesward
+  link: https://www.linkedin.com/in/jamesward/
+  bio: James is a developer advocate whose conversations cover Java, Spring and running MCP-based agents on AWS.
+  episodes: [S5E05, S4E09]
+- slug: craig-walls
+  name: Craig Walls
+  github: habuma
+  bio: Craig wrote Spring in Action and Spring Boot in Action. He brings working examples to his conversations about Spring AI.
+  episodes: [S4E18, S3E07]
+- slug: phil-webb
+  name: Phil Webb
+  github: philwebb
+  bio: Phil co-created Spring Boot. He returns for release parties to explain what changed, why it changed and how to upgrade.
+  episodes: [S5E31, S5E17, S4E13, S3E39]
+- slug: rob-winch
+  name: Rob Winch
+  github: rwinch
+  link: https://bsky.app/profile/rwinch.github.io
+  bio: Rob leads Spring Security and shares how the project’s features help developers secure their applications.
+  episodes: [S3E43]
+- slug: ted-young
+  name: Ted M. Young
+  github: jitterted
+  link: https://ted.dev/about/
+  # Portrait source https://ted.dev/assets/Ted%20M.%20Young%20-%20looking%20left%20-%20hi-res%20portrait%20cropped.jpeg
+  avatar: /images/guests/ted-young.jpeg
+  bio: Ted is a Java trainer and coding coach. He joined Dan to discuss organizing Spring Boot applications and testing Java code.
+  episodes: [S2E16]
+  videos:
+    - { title: Testing with Ted, id: 1Z_uLMstE6Y }

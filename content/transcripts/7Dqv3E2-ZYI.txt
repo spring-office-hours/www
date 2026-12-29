@@ -1,0 +1,1867 @@
+YouTube transcript
+Video ID: 7Dqv3E2-ZYI
+Language: en
+Captions: auto-generated
+
+[0:00] Music
+[0:03] [music]
+[0:14] [music]
+[0:20] [music]
+[1:02] [music]
+[1:54] [music]
+[2:00] [music]
+[2:12] >> Today is Monday, December 14th, 2026 and
+[2:16] this is Spring Office Hours season 5
+[2:17] episode 33, 2026 year in review and
+[2:21] developer gift guide. My name is Dan
+[2:23] Vega, Spring developer advocate at
+[2:25] Broadcom, joined by my good friend and
+[2:26] colleague, Deshawn Carter. Deshawn,
+[2:29] how's it going?
+[2:30] >> Absolutely fantastic. Another good day
+[2:33] to be a Spring developer and yeah,
+[2:36] things are good. It's it's the holidays
+[2:38] and I'm just happy. I'm in a good mood.
+[2:42] >> Yeah, me too. Um I'm in a I'm probably
+[2:45] in a little bit of a better mood than
+[2:46] you this morning because
+[2:48] >> Oh, really?
+[2:49] >> because of football.
+[2:51] >> Ah, yeah, yeah, football. Uh it had a
+[2:53] thing. Uh
+[2:54] >> Ah, and I don't get it because we killed
+[2:56] the Bengals and then you couldn't beat
+[2:58] them. If you would have beat them, then
+[2:59] we would have been in first place, so.
+[3:01] >> Hey, hey, I'm sorry. Sorry we couldn't
+[3:03] make that happen for you.
+[3:05] >> I thought Casey, Cleveland, we're
+[3:06] friends, man. Come on.
+[3:08] >> I I yeah, we clearly we are. [laughter]
+[3:10] Clearly.
+[3:12] There's a connection. We just we
+[3:13] [clears throat] just couldn't make it
+[3:14] happen.
+[3:14] >> I'm just messing with you. I'm not used
+[3:16] to my team winning, Deshawn. This is a
+[3:17] new thing for me, all right?
+[3:18] >> I didn't uh I'll be honest, I didn't
+[3:19] watch a whole lot of football. Yesterday
+[3:21] was uh uh
+[3:22] >> No.
+[3:22] >> quite a mess. I listened to it, uh but I
+[3:25] didn't get to watch a whole lot of
+[3:25] football.
+[3:26] >> It is the last full week before
+[3:27] Christmas and it is a busy time of year,
+[3:31] my friend.
+[3:32] >> Can I tell you a story? Can I tell you
+[3:33] what happened?
+[3:33] >> Yeah, of course.
+[3:34] >> Um I was up later than I should have
+[3:36] been working on stuff for for what's
+[3:39] going on this week. Uh and Saturday
+[3:41] night, I was up. I was staying up and at
+[3:43] 4:00 in the morning
+[3:46] something went awry. Things weren't
+[3:48] working. My agents just stopped. Red
+[3:50] lights everywhere. And I was like, oh
+[3:52] no, what have I done?
+[3:54] What have I done? Did I did I break
+[3:55] something? Nothing's working. What have
+[3:57] I done? Turns out one of my machines, uh
+[4:00] I had this timer that said, hey, if
+[4:02] you're not going to do update, I'm going
+[4:03] to do it for you. You get you get five
+[4:05] days. I'm going to do it. Anyways,
+[4:06] that's what happened. At 4:00 in the
+[4:07] morning, this one machine just said,
+[4:09] hey, I'm I'm installing these updates.
+[4:10] I'm not going to let you wait any
+[4:11] longer. [laughter] So that happened.
+[4:13] Then a few hours later, 8:00, right at
+[4:16] the 8 o'clock hour, uh I start nothing's
+[4:19] working. Nothing's working. Not just
+[4:21] once or nothing's working. I was like,
+[4:23] what is going on?
+[4:25] I was starting to get nervous, but I was
+[4:27] without sleep, so it was just really
+[4:29] awkward. And I knew I was like, maybe
+[4:30] I'm just being paranoid, but nothing
+[4:31] worked. My kids were waking up and not
+[4:34] even like the TV's working. Whole
+[4:35] internet's blanked. But it wasn't enough
+[4:38] to where it would flip over. It was
+[4:41] eight millisecond latency. So nothing
+[4:43] worked for eight second, not
+[4:44] millisecond, eight second latency. So
+[4:46] nothing was working. But my my flip to
+[4:48] do the failover didn't work. It didn't
+[4:50] trigger because it could still hit the
+[4:53] address it said. So anyways, I'm
+[4:54] >> Did Did you clean your room? Was that
+[4:56] the issue?
+[4:57] >> That is not the issue. [laughter] Um but
+[4:59] what I've been doing is I have all these
+[5:02] agents running and I'm running now more
+[5:05] models than ever. I'm running a bunch of
+[5:06] stuff and literally at 8 o'clock in the
+[5:09] morning, I began to flood my uh my
+[5:13] gateway's
+[5:14] NAT table.
+[5:15] >> Yeah.
+[5:16] >> I didn't realize that. I'm panicking.
+[5:18] I'm doing flipping all the switches,
+[5:19] going to the back over. The backup works
+[5:21] just fine. How come this doesn't work?
+[5:22] But as soon as I flip back to like the
+[5:24] regular internet, nothing worked.
+[5:27] So I was like, what is going on here?
+[5:28] Well, the the root cause was I had
+[5:30] double NAT happening on one of these and
+[5:33] with my at that [clears throat] point,
+[5:35] hundreds of agents running that what
+[5:39] they were doing was filling up the the
+[5:41] NAT table in this little gateway. So I
+[5:43] had some work to do. But we also were
+[5:46] watching football.
+[5:46] >> Yep.
+[5:47] >> So I went to church, came back and
+[5:49] immediately went to work. Like people
+[5:50] are coming over to watch football and
+[5:52] the internet's not working.
+[5:53] So
+[5:53] >> Uh-oh.
+[5:54] >> so for the first half of the game, I was
+[5:56] literally just trying to get the
+[5:57] internet to work. They were watching it
+[5:58] on uh my father-in-law's phone was
+[6:01] connected to the TV. That's how they
+[6:02] were watching.
+[6:03] >> Plus, I don't know what's worse, not
+[6:05] being to show football games or
+[6:06] Deshawn.com being down. I mean
+[6:08] >> Or exactly. [laughter] Exactly.
+[6:11] So, here we are. That That was a It was
+[6:13] a It was a crazy weekend, but I've never
+[6:15] had so many uh things going on. I've
+[6:18] never ran into an issue uh of uh double
+[6:21] NAT being uh an issue. But getting
+[6:24] through that, I got
+[6:25] >> Well, now you know. Yeah, now you know.
+[6:27] >> My My whole My whole system is faster.
+[6:29] So, yeah, I can't wait to see what's
+[6:30] next.
+[6:31] >> Nice. All right, just a reminder, this
+[6:33] is Spring Office Hours. If you want to
+[6:35] find out more, you can head over to
+[6:36] springofficehours.io.
+[6:37] This is our last year, our last um
+[6:40] episode of the season. Uh but if you
+[6:43] want to check out the archives,
+[6:44] including some of the ones that we'll go
+[6:45] through today, springofficehours.io is a
+[6:48] good place to look. And we take this
+[6:49] live stream that we do usually every
+[6:51] Monday from 1:00 to 2:00 and turn it
+[6:54] into a podcast. So you can get it
+[6:55] wherever you get your podcasts and take
+[6:57] us on the run or in the car, in the
+[7:00] bathtub maybe. I don't know. Wherever
+[7:02] you want to take us.
+[7:03] >> Absolutely. [laughter]
+[7:04] And if you are here live, well, let me
+[7:06] set that up. When you come to my house
+[7:08] for dinner or for a football game, if
+[7:10] you leave hungry, that's your fault.
+[7:13] If you're here live, let us know where
+[7:15] you're you're joining from. Hello from
+[7:17] Somalia. Thank you for joining. Let us
+[7:19] know where you're joining from because
+[7:20] my mom and dad are always watching and
+[7:22] they love this.
+[7:22] >> Hi mom and dad.
+[7:25] Sorry Sorry for the football game
+[7:26] interruptions, mom and dad. [laughter]
+[7:29] >> Don't leave hungry. It is We're Yeah,
+[7:32] we're wrapping up with season five.
+[7:34] >> I can't believe that. We're heading into
+[7:36] season six next year. Um yeah, the
+[7:38] reason we decided this would be our last
+[7:40] episode is, you know, the next couple
+[7:42] weeks, I know people are in and out and
+[7:44] maybe not paying attention to this.
+[7:46] Plus, I'll be out next Monday, so uh
+[7:48] just thought it would be a good time to
+[7:50] kind of wrap this up.
+[7:50] >> That doesn't mean we're going to stop
+[7:51] doing content. Like we're still going to
+[7:52] do stuff, just this time is still not
+[7:54] the best time. So
+[7:57] >> The This will be um a little bit of a
+[8:00] wrap up of the year. We'll talk about
+[8:02] some of our favorite episodes, some of
+[8:04] our favorite projects that came out.
+[8:06] We'll talk about some of the news. Uh I
+[8:09] actually pulled up some of our
+[8:10] predictions from the episode one of this
+[8:13] year, so we can take a look at those. Uh
+[8:16] and just have a little fun chat and and
+[8:18] as always, answer your questions.
+[8:21] One thing I'd like to do more in the new
+[8:22] year is get more potluck episodes. So,
+[8:25] if you can go over to springoffices.io,
+[8:27] >> Okay.
+[8:28] >> find the button on there to go ahead and
+[8:31] ask us the question.
+[8:32] If you don't want to ask it in a live
+[8:33] stream, you can ask it there anonymously
+[8:35] and we'll see if we can answer those. So
+[8:38] >> I get it. And here's what I'm seeing.
+[8:40] Like everybody's got a they got their
+[8:42] their agent. They got their their little
+[8:45] clanker, whatever [clears throat] you're
+[8:46] calling it these days.
+[8:47] That's where they're asking their
+[8:48] questions. But sometimes there there's
+[8:51] questions that they need a little bit
+[8:52] more. They or or it's uh really new. Uh
+[8:55] and yeah, we just happen to have some
+[8:57] experience and we have a great community
+[8:59] here. So yeah, we'd love to hear your
+[9:00] questions.
+[9:01] >> Speaking of agents and models, Deshawn,
+[9:05] uh I'm I don't know about you, but I
+[9:07] think one thing that I've gotten this
+[9:09] year from this is like obviously these
+[9:12] these tools and these large language
+[9:13] models have gotten better than ever.
+[9:15] I've also gotten a little bit of model
+[9:17] fatigue this year. Even just in the past
+[9:21] week, I had like thought I'd had all the
+[9:23] things in place that I need.
+[9:25] >> Past week?
+[9:26] >> Uh maybe two weeks. Uh and then Neon
+[9:29] came out and I started using Neon and I
+[9:31] was like, wow, this is like a really
+[9:33] great model. Then GPT asked 6.3 Astra
+[9:37] comes out and I find that like it's
+[9:40] pretty good at things too.
+[9:42] Uh I found that it, you know, I haven't
+[9:43] like really taken Astra for a ride yet,
+[9:45] but in the small test that I have run,
+[9:48] I've it's much better at like UI and
+[9:50] design than previous open A models have
+[9:53] open AI models have been.
+[9:55] So I just like I don't I don't know
+[9:58] where to go with all of this because
+[9:59] like I only have so much time to
+[10:01] dedicate to a day. I can't sit here and
+[10:03] like test four different models all day
+[10:05] long. Like it's just hard to do. Um so
+[10:08] I'm a little bit in model fatigue right
+[10:10] now.
+[10:10] >> I'm I'm opposite. I am Over the weekend,
+[10:14] one of the other things that I did was I
+[10:15] took a a model uh and I ran it on uh
+[10:20] yeah, one of the machines and I I did
+[10:21] some tests with it and it's great. And
+[10:23] you know, I'm messing with the the
+[10:24] networking and all the stuff, but I have
+[10:26] a lot of model
+[10:28] available and I have a lot of agents
+[10:30] running. So I did a little bit of a a
+[10:32] test. But out of that, uh I now have a
+[10:38] benchmark uh that's for me. It's my dev
+[10:41] rel bench. For all the things that I do
+[10:44] uh in a week, uh creating abstracts, uh
+[10:47] reviewing uh slides, making sure they're
+[10:49] up to date, demos, uh finding bugs,
+[10:53] building uh you know, fixes for
+[10:56] customers like, hey, here's a reference
+[10:57] implementation.
+[10:58] All the things that I do, I've thrown
+[10:59] into this bench. I've taken from Mark
+[11:01] Pollock, uh taken from uh Maya, uh all
+[11:05] these benchmarks. I have now my own
+[11:08] benchmark for the things that I do day
+[11:09] to day, and I can literally go and run
+[11:12] it against a model. So I'm switching out
+[11:14] models all the time. And it's not every
+[11:16] week, it's every day. Just before this
+[11:19] episode started, new model, open weight
+[11:21] model from Fish Audio, Realtime 1 Mini.
+[11:24] A model that can think and talk at the
+[11:26] same time, that handles interruptions.
+[11:28] So if you're doing any of the the voice
+[11:30] interactive stuff, like what a great
+[11:31] orchestrator that can totally understand
+[11:33] and it can understand your pauses or
+[11:35] your hesitation, your tone.
+[11:38] This is I'm all about it. And what I'm
+[11:40] trying to do is find the right model
+[11:43] agent combination, which I think is
+[11:46] actually a good uh transition to our
+[11:49] first question. Since Spring is uh
+[11:51] decided to add Spring AI Spring AI, it
+[11:53] says agents in 3.0. We already have
+[11:55] Spring Cloud code sub agents module and
+[11:57] community, which is really good when you
+[12:01] really good. Why this new Spring AI
+[12:02] agents module? That is a good question.
+[12:05] And I would really like to dig on that
+[12:07] cuz Spring AI agents has for me open the
+[12:11] door. I don't know if you're here at the
+[12:12] beginning, but I've now got
+[12:15] dozens of agents doing specific things.
+[12:18] You brought up Claude code. Uh Spring
+[12:21] isn't just for what we're doing here.
+[12:24] Coding agents is one thing, uh but
+[12:27] there's also this idea of what are you
+[12:28] going to do in production? What are you
+[12:31] going to deploy inside of your
+[12:33] enterprise? Things that are going to uh
+[12:36] answer the front door, uh your your
+[12:38] chatbots, things that are going to
+[12:39] analyze uh insurance claims, analyze
+[12:42] pictures.
+[12:43] Does it need to be Claude that's running
+[12:46] in production? I don't know a lot of
+[12:48] companies that are actually letting a
+[12:50] Claude agent run inside of their
+[12:53] enterprise.
+[12:54] What Spring AI agents does is it gives
+[12:57] me the ability to write my own agents.
+[13:00] And they're not I I'm always quoting
+[13:02] critique. Uh my coding agent doesn't
+[13:05] need to know Shakespeare.
+[13:07] Nor does that agent that's running in
+[13:09] your enterprise evaluating fraud claims,
+[13:11] that doesn't need to know Shakespeare
+[13:12] either. You can have specialized agents
+[13:16] [snorts] with their own specialized
+[13:19] workflows and gives you the ability to
+[13:22] craft your own.
+[13:24] So I'm going to that's my response, Dan.
+[13:28] >> Um so Spring AI agent utils was a little
+[13:31] bit of a different project. It kind of
+[13:33] like implemented the things that Claude
+[13:36] code did. It kind of like a harness,
+[13:38] right? Like hey, it gave you access to a
+[13:40] model, but it it wasn't just for Claude
+[13:43] code. It was kind of mimicking what
+[13:45] Claude code did. And it had access to
+[13:47] all the different tools that you might
+[13:49] have in a harness like that, like the uh
+[13:52] ability to like use the file system or
+[13:55] grep and glob or search the web, that
+[13:57] kind of thing.
+[13:58] So that was a great starting point. Um
+[14:00] so if you have agents working in that
+[14:03] already, great. Now I don't there's no
+[14:05] need to move that, right? But the Spring
+[14:07] AI agents project that is ultimately
+[14:10] going to get moved into Spring AI 3.0,
+[14:13] as DeShaun said, will allow you to kind
+[14:16] of like build out these different
+[14:19] agents. Not not everyone needs like a
+[14:21] file system or a grep or a glob or
+[14:23] whatever the case may be.
+[14:25] And you could start to like build graphs
+[14:27] of sub agents to do specialized tasks.
+[14:30] So I have maybe a um a blog, a technical
+[14:34] blog writing agent, right?
+[14:36] That may be like the top level, but like
+[14:38] underneath the hood, I may have
+[14:39] specialized agents. One that does like
+[14:41] spell checking, one that does like SEO
+[14:44] for the blog, one that does like, you
+[14:46] know, uh fact checking, like a whole
+[14:49] bunch of things like that. So you could
+[14:50] build these like graphs of of agents,
+[14:52] but then then also through something
+[14:54] like AATA, you can have agents talk to
+[14:56] other agents. So I think it's just a
+[14:58] more evolved way of building agents on
+[15:00] Spring AI.
+[15:01] Uh so if you haven't looked at it yet,
+[15:03] definitely something to look at now and
+[15:04] start playing around with. Yeah. It's
+[15:07] been out for a week.
+[15:08] >> Like what's taking you so long? Spring
+[15:10] AI agents [clears throat]
+[15:12] is worth worth your time. Absolutely.
+[15:16] Thank you for that good question. I hope
+[15:18] that that resonated, but good question.
+[15:21] Yeah, I'm having so much fun uh with it
+[15:23] and and what a year. Like it was
+[15:26] kind of a a it was there's a bunch of
+[15:29] presents that we got last week. There's
+[15:30] a bunch of gifts uh that allow us going
+[15:33] into 2027, I feel leveled up.
+[15:38] And I don't know that I I felt this way
+[15:41] going into 2026. I feel level up. I
+[15:43] think 2026 the beginning, I think I was
+[15:45] trying to catch up. That's where I felt.
+[15:47] I I felt like, hey, I got to change my
+[15:49] ways. I got to, you know, get on this
+[15:51] train and I have to catch up. And I
+[15:52] think I've I've at least I've maintained
+[15:55] that. Uh but in going into 2027, I feel
+[15:59] leveled up. I feel like I have a sense
+[16:02] of what software engineers, uh DevOps
+[16:05] engineers, architects, I feel like I
+[16:07] have a really good sense of where
+[16:09] they're at today and where they're
+[16:10] going.
+[16:11] And I feel like I have the tools to make
+[16:14] that ride enjoyable.
+[16:16] >> All All I'm going to start us off with
+[16:19] um our season one episode of this year
+[16:22] was kind of a look at 2026.
+[16:26] We also talked about some things, made
+[16:28] some predictions.
+[16:30] I'm not going to go through all of them,
+[16:31] but we're going to talk through a few of
+[16:32] them and see if we hit or miss that
+[16:34] prediction, right? Um and then what
+[16:37] we'll do is we'll take this and carry
+[16:39] this into the next episode, which is
+[16:41] going to be our look towards 2027
+[16:44] and see if we can make predictions about
+[16:46] that.
+[16:47] All right. So, uh on the Java side of
+[16:50] things, we said Java 26 would arrive in
+[16:52] March with structured concurrency being
+[16:55] final.
+[16:56] Uh so I think we're going to we're going
+[16:58] to mark that as a miss, right?
+[17:00] >> Still close.
+[17:01] >> Still close. Um we're getting closer,
+[17:04] right? And I think, you know, with with
+[17:06] the news that came out last week, uh
+[17:09] Project Loom's really starting to take
+[17:11] shape and the idea of building um
+[17:15] concurrency on something like a WebMVC
+[17:18] platform, right?
+[17:20] Um that is really starting to take
+[17:22] shape. We have these virtual threads.
+[17:24] That thing got, you know, some issues
+[17:25] got fixed in JDK 24 and then we saw
+[17:28] scope values. Structured concurrency is
+[17:31] taking shape.
+[17:32] Uh the idea of stream source being able
+[17:34] to like read in a stream of data on
+[17:37] virtual threads now. Um it's it's really
+[17:40] starting to take shape and and that's
+[17:42] pretty exciting.
+[17:43] >> There's a comment in the chat. Somebody
+[17:45] uh just mentioned Java 28. One of the
+[17:47] other things that I'm definitely seeing
+[17:50] in 2026 is
+[17:51] >> Mhm.
+[17:52] >> people reaching forward for the new
+[17:54] releases.
+[17:54] Uh it it was it was it's kind of
+[17:56] trickled in uh where hey, I now can look
+[17:59] for it. I can I can grab the early
+[18:00] access edition of Java 28. I'm seeing
+[18:03] more and more of that at now here at the
+[18:05] end of 2026 where people are reaching
+[18:07] forward for the new releases.
+[18:08] >> Well, I think what they were referring
+[18:10] to is like it will be final on JDK 28.
+[18:12] So we are there. No, no, it's I think
+[18:14] it's marked. It's good to go. So
+[18:16] >> Yeah. Right on.
+[18:17] >> Um the reason I brought that one up is
+[18:19] because we got to talk to our good
+[18:20] friend Billy Corando twice this year, as
+[18:23] we do twice a year. Hopefully again next
+[18:25] year.
+[18:25] >> Yeah. March.
+[18:26] >> Um, yeah. March and September, right?
+[18:29] >> Yep.
+[18:29] >> Um, so yeah, that was a lot of fun. Um,
+[18:32] what I will do too is I don't have every
+[18:34] single episode. Maybe you could pull up
+[18:36] the episode list while we're talking
+[18:38] about some of this and kind of point
+[18:39] back to the episodes.
+[18:41] [snorts] And then we'll get these in the
+[18:42] show notes, but we we eventually talked
+[18:44] with Billy Corando. Oh, season 5 episode
+[18:47] 10. I do have it here. So if you want to
+[18:50] check out that episode, you can go back
+[18:51] and listen to that one.
+[18:53] Um, let's see. Uh, on the on the side of
+[18:59] Java, we also said Java 25 adoption
+[19:03] explodes. Enterprises will move off of
+[19:06] 17 and 21.
+[19:08] >> Did it explode?
+[19:10] >> I don't think it exploded, but
+[19:12] >> I don't think it exploded, but also
+[19:15] >> But I do think the adoption of newer
+[19:17] JDKs is definitely something that is
+[19:19] happening because of this age of AI
+[19:22] we're in where all these vulnerabilities
+[19:24] are happening. I think people are paying
+[19:26] more close attention to, hey, wanting to
+[19:29] upgrade our our JDK, our Spring is no
+[19:32] longer just a nice to have, right? We
+[19:36] can't be reactive anymore. We have to be
+[19:38] proactive about these things. And I
+[19:40] think that should be a big headline for
+[19:42] 2026, you know, AI finding
+[19:45] vulnerabilities and giving everybody a
+[19:47] little bit of a kick in the pants to get
+[19:48] these things upgraded, right?
+[19:51] >> Um, I I'm looking at the Data Dog. Uh,
+[19:53] they're they had a report recently, the
+[19:55] State of Java report. And one of the
+[19:57] things that did happen for the first
+[20:01] time in a long time, there was actually
+[20:03] more Java 25
+[20:06] than there was Java 8.
+[20:08] So maybe I didn't uh I didn't, you know,
+[20:10] hit it right on the head, but
+[20:12] >> Wow.
+[20:13] >> the trend is definitely there. That that
+[20:15] for the first time in a long time
+[20:17] Java 25 than Java 8.
+[20:18] >> Yeah, and some of those surveys you got
+[20:19] to take with a grain of salt because
+[20:20] it's like a coordinated like, you know,
+[20:23] a certain set of data, but that even
+[20:26] from a sample set, that's great to see.
+[20:28] So
+[20:28] >> Yes. Yeah. And the the trend of 80% of
+[20:31] services were running Java 17 or later,
+[20:33] which is like
+[20:35] >> I I I think we're moving towards that
+[20:37] and and I think we need to. Um you know,
+[20:40] I was listening to another podcast today
+[20:42] and and they were talking about remember
+[20:45] we we grew up in this era, so we know
+[20:46] this, but the whole Y2K era, like
+[20:49] >> Yes.
+[20:50] >> uh everybody who's a little bit younger
+[20:52] may not remember this, but there was a
+[20:54] huge problem with dates and like
+[20:56] two-digit dates going into the year 2000
+[20:58] where we had these four four-digit date
+[21:00] formats.
+[21:01] And like planes were going to come out
+[21:03] of the sky and banks were going to close
+[21:05] and like nothing really happened.
+[21:06] >> Wait, that happened in 2026? [laughter]
+[21:08] >> Yeah. Nothing really happened there and
+[21:11] people said, oh, you know, Y2K was just
+[21:13] a whole bunch about nothing.
+[21:14] And it was no, people saw this coming
+[21:17] and put a whole bunch of work into
+[21:19] updating critical infrastructure to make
+[21:21] this happen. That's why it was not a
+[21:23] non-issue, right?
+[21:24] And so I think that like hopefully like,
+[21:27] yeah, a lot of like doom and gloom came
+[21:29] out of this stuff of like AI finding
+[21:31] vulnerabilities, but I think it was the
+[21:34] kick in the pants everybody needed,
+[21:35] right? Like you can no longer just stay
+[21:37] complacent with this stuff. You have to
+[21:39] make sure you're upgrading all the
+[21:40] things, right?
+[21:41] >> All the time.
+[21:42] >> Yeah.
+[21:42] >> Always be patching. Always be upgrading.
+[21:46] Absolutely. There's some good questions
+[21:47] here.
+[21:48] >> Ooh, I love questions.
+[21:49] >> Uh let's bring this one up. Uh hello.
+[21:50] What do you think about Spring Source
+[21:52] stream? Seems like it's going to be a
+[21:54] substitution for many reactor publishers
+[21:56] in WebMVC stack, blocking like graphQL
+[21:59] subscriptions and so on. Isn't it? Yes,
+[22:01] maybe? Because, right? We are now uh
+[22:04] pushed to use reactive streams
+[22:05] publishers in WebMVC. Like we got a path
+[22:08] here.
+[22:09] >> Yeah, and again, uh I think with virtual
+[22:12] we had a lot of conversations even on
+[22:14] this uh podcast about virtual threads
+[22:18] when it first came out.
+[22:20] People said, all right, well, is is
+[22:22] something like WebFlux going to go away?
+[22:24] And at the time I no. Like there's still
+[22:27] a very much need for that uh
+[22:29] arrangement, uh especially in things
+[22:31] like structured concurrency and back
+[22:33] pressure and whatnot.
+[22:35] Um the the problem with the WebFlux
+[22:38] paradigm, right, is that it's just all
+[22:40] or nothing. And like it is a much
+[22:43] different way of thinking about building
+[22:45] systems and quite frankly, a little bit
+[22:48] complicated. Like I've been through it
+[22:50] and uh there were certain times where I
+[22:52] was like, I don't know what I'm doing
+[22:53] here, right? Um so everybody is used to
+[22:56] building on MVC stacks.
+[22:59] And now that we've kind of got all of
+[23:02] these tools at our disposal, there might
+[23:05] still be a need for WebFlux. And if
+[23:06] you're on WebFlux now, there's no reason
+[23:09] to rewrite and, you know, everything's
+[23:11] working how it is.
+[23:12] But if, you know, we've always said this
+[23:14] with virtual threads, like if the only
+[23:16] reason you moved to WebFlux
+[23:19] was to increase like performance and
+[23:23] have, you know, not have to like scale
+[23:25] out or scale up, right?
+[23:26] Then then virtual threads was a really
+[23:28] good option. Now with all these other
+[23:31] things coming into play, yeah, I think
+[23:34] Web MVC, you know, MVC stack is with
+[23:36] virtual threads with something like
+[23:38] Spring Source and structured concurrency
+[23:40] when that comes next year in 28, like
+[23:42] you've got a really good stack there. So
+[23:46] uh we'll have to ask Josh about that
+[23:47] because Josh is the the expert on the
+[23:49] reactive stack, so.
+[23:50] >> Yeah. Uh there was just a comment here
+[23:52] from one of our good friends. If you
+[23:53] think dates are bad with Y2K, etc., like
+[23:56] look at time zones.
+[23:57] I think we talked about time zones here
+[23:59] [clears throat] on the show. Yeah, time
+[24:01] zones. I'm sorry if you have to deal
+[24:03] with time zones a lot. Uh another
+[24:05] question. Go ahead.
+[24:05] >> You know, one of
+[24:06] one of one of the greatest things about
+[24:08] AI is that you don't have to like work
+[24:11] with whatever language or framework date
+[24:14] time library there is anymore. Like
+[24:17] trying to wrangle your head around all
+[24:19] those different libraries was always
+[24:21] really hard to do.
+[24:22] Now you can just kind of like push that
+[24:24] off to the to an agent, so.
+[24:26] >> Uh wait, I'm going to go to this one
+[24:28] first. Uh great topic. Why is it so hard
+[24:29] to find content about WebFlux? Isn't it
+[24:31] widely used everywhere? It's used. Yes,
+[24:33] it is.
+[24:33] >> For sure. Yep.
+[24:35] >> Uh it's there. It's just a different
+[24:37] paradigm and it's one still harder to
+[24:38] grasp.
+[24:39] >> and you got to think like, you know,
+[24:41] what what are the number of people who
+[24:43] are consuming
+[24:45] um you know, a thousand connections at
+[24:48] once versus millions and billions of
+[24:51] connections, right?
+[24:53] Like that's where I see it like really
+[24:55] heavily used. We talk to a lot of
+[24:57] enterprise customers, whether it's in
+[24:59] the banking or financial industry or
+[25:02] healthcare, whatever the case may be,
+[25:04] where there are just so many
+[25:05] transactions.
+[25:07] And in those certain scenarios where you
+[25:09] have that much data flowing, then it
+[25:11] makes sense, right? For me on my simple
+[25:15] services and APIs running on
+[25:17] danvega.dev, like it doesn't make sense,
+[25:20] right?
+[25:21] Um so yeah, just maybe you don't hear a
+[25:24] lot of content about that because the
+[25:27] engineers inside of the banks, uh the
+[25:30] healthcare systems aren't blogging about
+[25:32] that specific thing, right?
+[25:34] >> You know, also not a lot of content on
+[25:37] [snorts] soap, right?
+[25:39] >> Yeah.
+[25:39] >> Right? A lot of what we do is in
+[25:41] fashion, but that is not to say that
+[25:42] that's not being used in the enterprise.
+[25:44] It's it absolutely still being used in
+[25:46] the enterprise all over the place. But
+[25:48] again, it's just content, fashion, all
+[25:51] the things, right? We want to
+[25:52] everybody's trying to get clicks.
+[25:54] >> Yeah, yeah.
+[25:57] >> How about the shift from Ian? Could you
+[25:59] talk about the shift from chat memory to
+[26:01] session API?
+[26:02] >> Ooh. Yeah.
+[26:04] So in Spring AI 2. uh is it 2.0 or 2.1?
+[26:09] I think it's 2.1 because I just did a
+[26:11] video on this. So we're going to
+[26:14] deprecate the chat memory solution
+[26:18] that was in pre 2.0 that allowed you to
+[26:22] basically give your um AI applications
+[26:25] building on Spring AI some type of
+[26:27] memory because when large language
+[26:29] models are stateless, right? Like they
+[26:31] don't remember things. So when you go to
+[26:33] ChatGPT and ask it, hey, where did I go
+[26:35] on vacation last week? It remembers it
+[26:37] because it's the product around the
+[26:39] large language model. The LLMs do not
+[26:41] remember these things. So you have to
+[26:42] build this into your applications and
+[26:45] Spring AI gave you a way to do that.
+[26:47] We've since moved on from that and
+[26:49] introduced the session API, which was a
+[26:51] Spring AI community project first.
+[26:54] That's been brought into Spring AI and
+[26:57] [snorts] it just a better structured
+[26:59] there's structured events in there now.
+[27:02] Um, there's just a better way of
+[27:04] handling memory.
+[27:06] So if you want to learn more about that,
+[27:07] I did a video on the session API. Uh,
+[27:10] easy to use, easy to get started with.
+[27:13] If you're in 2.1, the chat memory will
+[27:15] still work, but by the time we get to
+[27:16] 3.0, that is going to be removed. And so
+[27:19] you'll want to start ramping up on on
+[27:21] what the session API is and how to get
+[27:23] started with it.
+[27:25] >> Fantastic. Yes, we all hope there there
+[27:28] is a special place in heaven for people
+[27:31] who use uh time zones that are changing.
+[27:33] I'm sure by the end of this episode,
+[27:34] there's going to be a new time zone
+[27:35] change somewhere.
+[27:36] >> For sure. And
+[27:37] I I would also like to reserve a special
+[27:39] place in heaven for developers who
+[27:41] understand regex because hats off to
+[27:43] you.
+[27:44] >> Absolutely.
+[27:46] >> I remember there was a time in my career
+[27:48] where I was like, I'm going to learn
+[27:49] this finally.
+[27:50] And I spent a week, maybe it was over
+[27:52] like Christmas break or something, like
+[27:54] I read a whole book on it, I practiced
+[27:56] all my regex, and I knew it for like a
+[27:58] couple weeks, and then I didn't use it.
+[28:00] And then I'm like, oh, I forgot this
+[28:01] now.
+[28:02] >> Yep, absolutely. That's it. If you're in
+[28:05] it all the time and you're using it,
+[28:06] it's great. Uh, but it's a hard thing to
+[28:10] remember. It's hard for me. It's a hard
+[28:12] thing to remember how to get right.
+[28:14] >> Yeah. Especially moving from like, you
+[28:16] know, you're in JavaScript and then Java
+[28:18] and then something else, like it changes
+[28:20] a little bit. So
+[28:21] >> Yes.
+[28:22] Absolutely.
+[28:22] >> All right. Um, let's see what else we
+[28:25] have here. Um, we said Spring Boot 4
+[28:29] miners will refine all safety and API
+[28:32] versioning. We kind of knew that was
+[28:34] already going to happen. We had some
+[28:36] insight into that. Um we did talk to um
+[28:40] our good friend Phil Webb twice this
+[28:42] year.
+[28:43] >> Twice.
+[28:44] >> Um so we talked about Spring Boot 4.1
+[28:47] season 5 episode 17. And then recently,
+[28:50] Spring Boot 4.2 season 5 episode 31. So
+[28:54] if you want to hear from the great Phil
+[28:55] Webb, go check those out.
+[28:57] >> What did we learn from Phil Webb to to
+[28:59] recap? This year was uh 2026 was very
+[29:03] interesting across the board.
+[29:05] Software is changing, uh but this
+[29:06] framework that we have that we're a part
+[29:09] of uh has a lot of moving pieces.
+[29:11] >> I was going to say the same thing cuz
+[29:13] it's in my head.
+[29:13] >> And a lot of people are relying on it.
+[29:16] And uh yeah, this year, I think lucky
+[29:19] for us, the Spring team decided to focus
+[29:22] on security and give us the most secure
+[29:26] Spring that we could have uh in instead
+[29:30] of adding on a bunch of new
+[29:32] capabilities. But the capabilities
+[29:34] around Spring AI, especially the
+[29:35] capabilities kept on coming. Uh I think
+[29:38] it ended up being not just the right
+[29:40] decision, I think it ended up being a
+[29:42] really good decision.
+[29:43] >> Focusing on security and and hats off to
+[29:46] Spring team. They had to rethink their
+[29:48] whole release train, which
+[29:50] >> The whole thing.
+[29:50] >> took over two weeks and right, you know,
+[29:53] and it was on purpose, right? Like they
+[29:55] did a coordinated release on purpose to
+[29:57] make sure everything kind of lined up.
+[30:00] Uh but in this new age of, you know,
+[30:02] vulnerabilities and security, they took
+[30:05] that two weeks release train and took it
+[30:07] down to a day.
+[30:08] And like that couldn't have been easy.
+[30:11] >> Even if they were all in the same
+[30:13] building,
+[30:14] >> Yeah.
+[30:14] >> right? Going from a two-week release
+[30:17] train down to a day, even if they were
+[30:19] in the same building and all in the time
+[30:20] zones, that would have been a feat. That
+[30:23] would have been, you know, worth writing
+[30:24] about, worth having a full episode on,
+[30:27] uh which it's not too late. Maybe we we
+[30:29] still do because yeah, they are
+[30:30] distributed. The Spring team is spread
+[30:32] out all over the world.
+[30:34] To To to make something like that happen
+[30:36] when
+[30:37] think Phil said in the last episode,
+[30:39] there's only like one hour of the day
+[30:42] where it it's a good time for everybody
+[30:44] that's on the Spring team.
+[30:53] >> Oh, yeah. To meet. Yeah.
+[30:53] >> So, uh yeah. What an amazing
+[30:53] accomplishment. Thank you, Spring team.
+[30:54] >> All right, another one. I I think this
+[30:54] came from you. Uh Spring Modulith goes
+[30:56] mainstream for new monoliths.
+[30:58] >> Now,
+[31:00] again, right, I don't have like a
+[31:02] numbers or a data report to back it up,
+[31:04] but I definitely in this time of what
+[31:07] have we seen? The things that we're
+[31:08] seeing is people are trying to be more
+[31:10] scared. They want to be more consistent.
+[31:12] They're trying to put more rules in
+[31:13] place. And more people have agents
+[31:15] writing their code. Spring Modulith
+[31:18] makes it better. Spring With Spring
+[31:20] Modulith on your project, you can have a
+[31:22] little bit more confidence. You can have
+[31:24] a little bit more um yeah, consistency
+[31:27] uh with the way that you're delivering
+[31:28] code to production. I have absolutely
+[31:30] seen an uptick in Spring Modulith usage,
+[31:34] but not just for monoliths, also for
+[31:37] microservices because of all the things
+[31:38] that it provides out of the box.
+[31:40] >> Yeah, I've used it in a lot more of my
+[31:42] projects recently. Um we've talked about
+[31:45] trying to put more deterministic checks
+[31:47] in place in our projects because it can
+[31:50] give us a little more confidence in the
+[31:51] code that we're generating.
+[31:53] And so I've like I think I did a video
+[31:55] this year on ArchUnit and like putting
+[31:58] some rules around it. Like you could
+[31:59] say, hey, ArchUnit, like make sure that
+[32:02] we package all of our code by feature
+[32:04] and not by layer.
+[32:05] Guess what Spring Modulith does? It puts
+[32:07] all these ArchUnit tests in place, these
+[32:09] modulars, um making sure that the
+[32:12] modules are not cross-contaminating
+[32:14] other modules.
+[32:15] And so it does a bunch of that already
+[32:17] out of the box for you, which is a great
+[32:19] place to start. So
+[32:20] >> Yes.
+[32:21] >> Yeah, I don't
+[32:21] >> definitely a big uptick in that. And I
+[32:25] think for those reasons, not just the
+[32:27] ArchUnit stuff, but also the
+[32:28] documentation um and the testing
+[32:31] ability, being able to test modules
+[32:33] independently, that's yeah, I'm seeing
+[32:35] an uptick.
+[32:37] >> I'm going to say that's a hit.
+[32:38] >> Um and
+[32:39] >> is going to actually be presenting on
+[32:41] Spring Modulith uh in the event that we
+[32:43] got going on this week, too. So, yeah.
+[32:44] >> Nice.
+[32:45] >> Absolutely. The trend is there.
+[32:47] >> Spring Boot 4 and Spring Framework 7
+[32:49] adoption accelerates because the upgrade
+[32:51] is easier.
+[32:53] Sounds like something you would say.
+[32:55] >> Absolutely. Well, the fun thing
+[32:56] [laughter] is last week, or was that
+[32:59] last week that we had Phil on? That was
+[33:01] two weeks ago.
+[33:02] >> Yeah, we had Sebastian.
+[33:03] >> Um we had somebody on and it only been
+[33:05] out for a week, and we had somebody on
+[33:07] saying during the podcast that they were
+[33:10] on 4.2 for a week already.
+[33:12] >> Oh, yeah.
+[33:12] >> Um I've definitely ran into more teams
+[33:16] within this We're still in the first
+[33:18] month. I've seen more teams that are
+[33:20] already on 4.2 in production in the
+[33:22] first month. I can absolutely say that,
+[33:25] that the uptick uh to 4.2
+[33:29] is faster. And maybe it's for this like
+[33:31] same against like Java. There's more
+[33:33] people getting to the front of the pack
+[33:34] than ever before.
+[33:36] >> And I think it goes back to what we
+[33:37] said. You you just you have to these
+[33:39] days. And you got to have a plan to
+[33:42] again, you don't need to be on it the
+[33:43] day that it comes out, but I need to
+[33:45] have a plan that like within 30, 60, 90
+[33:47] days, we have a we have a way to get our
+[33:50] apps there.
+[33:51] And, you know, thankfully for something
+[33:54] like Spring, uh with Spring Enterprise,
+[33:56] we have something like Application
+[33:57] Advisor to help automate that because
+[33:59] when you do this at scale, like you you
+[34:02] can't just do one app at a time
+[34:03] manually. Like you have to find a way to
+[34:05] automate these things.
+[34:07] >> That's the thing. If you're doing this,
+[34:08] and this if if I if you leave today's
+[34:10] episode with nothing else, you shouldn't
+[34:13] be doing upgrades manually.
+[34:17] This should be a part of your
+[34:19] development lifecycle. It should be a
+[34:21] part of your flow. You should not be
+[34:22] doing these things manually. There
+[34:23] should be automation in place.
+[34:25] >> And when we say manually, that means
+[34:27] with agents, too. You should not be
+[34:28] asking an agent to upgrade your app
+[34:30] because one, this is non-deterministic,
+[34:34] right? You're going to pay for tokens.
+[34:36] And if you do it for one app, okay,
+[34:37] maybe, but if you do it for 500 apps,
+[34:39] like you're going to pay for all these
+[34:41] tokens for a non-deterministic outcome.
+[34:44] And I know you people are not reviewing
+[34:46] all that code, so uh you might be
+[34:48] pushing something into production that
+[34:50] you don't like, right? So put more
+[34:51] deterministic workflows in place to do
+[34:53] those things. All right, I'm going to
+[34:55] call that a hit. Um All right, Spring AI
+[35:00] or just AI in general.
+[35:02] MCP becomes the integration standard.
+[35:05] Every major service will have an MCP
+[35:07] server.
+[35:09] >> I think commercially, uh I don't I don't
+[35:12] know that I've I've looked at a product
+[35:13] lately that doesn't have MCP uh with it.
+[35:17] Uh ah, look at Tim's here. Uh we love
+[35:20] you, Tim.
+[35:20] >> Oh yes, thanks, Tim.
+[35:22] >> Uh Yeah, I I'm I'm pretty sure that uh
+[35:25] the new cars have MCP servers too, don't
+[35:27] they? [laughter] Uh I don't know. Maybe.
+[35:29] I wouldn't be surprised.
+[35:30] >> They should.
+[35:31] >> I wouldn't be surprised. The things are
+[35:32] absolutely uh trending in that
+[35:35] direction. I think we saw an explosion
+[35:38] around MCP, right? The new spec uh it's
+[35:40] been out for two years already. MCP is
+[35:43] already two.
+[35:44] >> Yo, the yeah, not the new spec, the MCP.
+[35:47] >> MCP.
+[35:48] >> And it's now part of the Linux
+[35:50] Foundation, so it is it is open source
+[35:53] and and owned, governed by the public,
+[35:55] right?
+[35:56] >> Absolutely. So yeah, this is a
+[35:58] >> I I I find myself I've been building a
+[36:00] lot this year, Dejan, and everything I
+[36:02] build, I put an MCP server on because I
+[36:04] always want my agents to be able to talk
+[36:06] to it or I want this app to talk to the
+[36:08] the other app and communicate between
+[36:10] the two. So um I'm going to say yeah.
+[36:13] I'm going to say that's a hit.
+[36:15] >> I I think we saw a lot of maturity also
+[36:18] around MCP. Uh maybe in 2025
+[36:22] we saw a lot of, oh, I'm just going to
+[36:24] give my open API spec, turn it into an
+[36:26] MCP server. What could go wrong? I think
+[36:28] we saw a lot of that. I think we still
+[36:30] saw some of that in 2026. We still saw
+[36:32] some like scary stories uh mid-year that
+[36:34] made the news.
+[36:35] Uh but I think we saw a lot more
+[36:37] maturity around MCP usage uh and
+[36:41] creation in 2026.
+[36:43] >> Speaking of, we had another
+[36:44] >> here that said MCP security becomes
+[36:47] critical. And if you look at the spec
+[36:50] for MCP, the one thing that always is
+[36:52] changing is the security stuff. And
+[36:55] yeah, I think that is clear as clear as
+[36:58] day. Like securing your MCP server is
+[37:01] really critical, right?
+[37:02] >> Yeah.
+[37:03] >> Um, okay, here's a funny one.
+[37:06] So we said LLM benchmarks get better.
+[37:10] And I think this is around the idea of
+[37:12] like us staring at benchmarks and going,
+[37:15] I don't know.
+[37:16] Yeah, like I don't know that that really
+[37:17] helps me.
+[37:18] >> What does that mean? Yeah.
+[37:19] >> And I don't know that it's gotten any
+[37:20] better. Maybe more confusing. I think
+[37:23] we've all just become like benchmark
+[37:25] fatigued and we see them and go, that
+[37:27] looks great, but that means nothing to
+[37:28] me.
+[37:29] >> Yeah, right. Uh, I don't know if it was
+[37:32] on this show, but we, you know, oh, we
+[37:34] made this I beat, you know, that model
+[37:36] on this bench. The models are training
+[37:39] for the bench. That's so it's great. Uh,
+[37:41] a lot of the models that are out there,
+[37:43] oh, great. I don't nothing in that bench
+[37:46] actually suits me. Uh, you brought up
+[37:49] the idea of having this uh spring
+[37:52] benchmarks.
+[37:53] I love that idea. And I've carried it
+[37:55] on. I didn't contribute back. I
+[37:56] apologize. But that idea of here's the
+[37:58] things that I do. This is I want my own
+[38:01] bench.
+[38:01] >> Yeah. Right.
+[38:02] >> So I have my own bench to evaluate, you
+[38:05] know, A versus B. Help me find the right
+[38:08] agent model combination so I can get my
+[38:10] job done without breaking the bank on
+[38:12] tokens.
+[38:14] >> Great. All right. Um, from a career
+[38:17] standpoint, we said that AI changes the
+[38:20] technical interview.
+[38:23] I haven't been on a lot of interviews
+[38:25] lately, so I don't really know the
+[38:26] answer to this. Um,
+[38:31] I don't I don't know that we can say yes
+[38:33] or no. I'm sure it has a little bit. Uh,
+[38:37] but I I also know we and I feel like I'm
+[38:40] remembering this from our conversation.
+[38:42] We also said that like the the industry
+[38:45] moves slow in this this space, right?
+[38:47] Like it doesn't just change overnight.
+[38:49] The way we interview people, I don't
+[38:51] think has changed a ton. Um and I know
+[38:53] we did talk to Tyler uh earlier this
+[38:57] year, and so maybe we can go back and
+[38:58] find that episode, too.
+[39:00] >> Um speaking of Tyler, uh from Torx,
+[39:02] right?
+[39:03] >> Yep.
+[39:03] >> Uh I'm a big fan of the content that
+[39:06] he's been putting out lately. He asks
+[39:07] these like really good questions like,
+[39:09] hey, uh you're waiting on this uh
+[39:11] callback from uh interview, but it's
+[39:13] Sunday at 8:00 p.m. and they and your
+[39:15] phone rings. Do you pick it up?
+[39:18] >> No.
+[39:18] >> Like, he's real like very, you know,
+[39:21] that's where he's at. He's on the front
+[39:22] lines of people trying to find jobs and
+[39:25] jobs trying to find people. That's where
+[39:27] he's at. And yeah, I I've been a fan of
+[39:30] his content. He's doing a really good
+[39:31] job. And I like his
+[39:32] >> Yeah.
+[39:32] >> I feel like he's doing actual research
+[39:36] uh for what he talks about.
+[39:38] And and I like it. I like it a lot. So
+[39:40] yeah, let's get him back.
+[39:42] >> Yeah, that'd be great. [clears throat]
+[39:43] Uh especially in the new year, that'd be
+[39:45] awesome.
+[39:45] >> Yeah.
+[39:46] >> Uh we also said the job market
+[39:48] stabilizes after 2024 and 2025.
+[39:54] I feel like it did I I don't have graphs
+[39:56] in front of me, but I do remember seeing
+[39:59] some graphs of like we are back on the
+[40:01] upswing of things. I don't know where
+[40:03] that stands right now, but
+[40:05] >> Yeah. I saw that job market report. Uh
+[40:07] and it it's it's volatile, but I think
+[40:09] overall trending in the right direction.
+[40:11] >> Right.
+[40:11] >> Uh but I don't know about globally. Uh
+[40:14] we have Ian over here. He's saying,
+[40:16] yeah, it hasn't the technical interview
+[40:18] hasn't changed much. Ian is definitely
+[40:19] on the front lines of doing technical
+[40:21] interviews with him and his students as
+[40:23] well. So yeah.
+[40:25] >> Um the debate moves from will AI replace
+[40:30] us to measuring AI assisted
+[40:33] productivity.
+[40:35] >> Oh, there's still gaps there.
+[40:37] >> Yeah.
+[40:37] >> Right. Everybody feels like I'm doing
+[40:40] more. Uh but are we getting more better
+[40:43] quality software production? Are we
+[40:45] actually being more productive? It feels
+[40:46] that way. The dopamine, right, can be
+[40:49] longer, uh but are we actually measuring
+[40:52] it? And there's been lots of debates on
+[40:54] that. What's your take? Do you feel like
+[40:57] we're actually getting the value of the
+[41:00] hype of the $200 a month subscription?
+[41:02] Do you think we're getting our bang for
+[41:03] the buck out of that?
+[41:05] >> I feel like, um, like Karpathy had a
+[41:08] really good tweet about this, and I'm
+[41:10] not I'm just going to kind of paraphrase
+[41:11] it now but he, he said, "I feel like
+[41:14] we've been handed this like alien tool,
+[41:16] but we, there's no manual on how to use
+[41:19] it, and we're all just trying to figure
+[41:20] it out, right?"
+[41:21] I feel like we've all been told that
+[41:23] we're supposed to be like really
+[41:25] productive these days. And so we're all
+[41:28] trying to like figure these things out.
+[41:31] And I was I was in the the camp of like,
+[41:34] oh, these tools are going to make it
+[41:36] more productive but like less work. And
+[41:39] I feel like I'm working more than ever
+[41:41] these days, and I see some sentiments
+[41:43] from from other people doing the same,
+[41:45] right?
+[41:46] Um so and there's I think there's still
+[41:50] the fear of like will AI replace us? Um
+[41:54] but yeah, I don't know. I
+[41:55] I I think in larger organizations,
+[41:58] they're doing a much better job of
+[42:00] measuring AI productivity because when
+[42:02] you when you have like a a backlog,
+[42:05] right, of issues or new features that
+[42:06] you need to work on, like they can start
+[42:09] to track this stuff. And I'm sure over
+[42:10] this year, like in some organizations,
+[42:13] that is seen an uptick. But also like
+[42:16] everybody's still trying to figure this
+[42:18] out.
+[42:18] >> Yeah.
+[42:19] >> So like it's not like we've just like I
+[42:21] said, we've been given this tool, and
+[42:23] it's not like here's how you use it, and
+[42:25] everybody go do this that way, right?
+[42:28] So there there are still a lot of a lot
+[42:30] of organizations that are still trying
+[42:31] to figure these things out. And so I
+[42:33] think that kind of plays into it.
+[42:35] >> We got a comment here. Uh why the timing
+[42:37] is so odd? In India, it's nighttime.
+[42:39] Well, I get it. Uh just like the Sprint
+[42:41] team. There's not a whole lot of times
+[42:43] uh where everybody it works for
+[42:44] everybody. Uh we do our best, uh but Dan
+[42:47] and I both travel a lot. Monday is kind
+[42:48] of the the sweet spot for us where both
+[42:52] usually at home base. Uh and and the
+[42:55] timing, yeah, we might be able to to
+[42:57] move a little bit here and there uh
+[42:58] within the Monday. Maybe we'll revisit
+[43:00] that uh for next year. Uh but yeah, it I
+[43:03] get it. And and I apologize. That's why
+[43:05] Good thing it's a podcast. It's
+[43:07] recorded. You can always come back. Uh
+[43:09] but since you are here live, thanks for
+[43:11] the comments. Thanks for the feedback.
+[43:14] >> All right. Uh we had some hot takes.
+[43:16] Conference talks move from intro to AI
+[43:19] to production AI patterns.
+[43:22] >> 100%. Like uh
+[43:24] uh I think it was Anton from JetBrains
+[43:27] uh on a recent, you know, it's it's a
+[43:29] given. At any conference that you go to,
+[43:32] it's not a intro to AI anymore. It's
+[43:35] this with AI. This with AI. Here's how
+[43:37] we're doing it. Here's how we manage our
+[43:38] MCPs. Here's how we manage our our our
+[43:40] models. It the AI is a part of the
+[43:42] conference is a given. You don't have to
+[43:44] put AI in the title. Like it it is a
+[43:47] given.
+[43:47] That's the trend. But it's still, the
+[43:50] funny thing is I think across the globe,
+[43:54] I think there's still more people that
+[43:57] don't have AI at work, that don't have
+[44:00] AI or access to AI to to help them do
+[44:02] their job than the ones that do.
+[44:04] And I'm always kind of surprised.
+[44:08] Not really. I'm not surprised. I'm still
+[44:09] not surprised. There's a lot of people
+[44:11] like, oh, well, I have uh this license
+[44:13] and I have this many tokens and when I
+[44:14] run out, I don't know what to do. Like I
+[44:16] I hear that. At the same time, I hear
+[44:18] developers that we can't use that at
+[44:21] We can't use that at work. We can't use
+[44:23] it. We're not allowed. We're not there
+[44:24] yet. There's a and it's a big gap.
+[44:27] There's still a lot of people. So for
+[44:28] everybody that that has access
+[44:30] >> Yeah.
+[44:30] >> to a agent, to a model to help them get
+[44:33] their work done, good on you. Like be
+[44:35] grateful because there's still a lot
+[44:37] that aren't there yet.
+[44:39] >> And I will say: if your view of the
+[44:42] world comes from social media, whether
+[44:44] it's X or Twitter or Twitter or LinkedIn
+[44:47] or whatever the case may be, if your
+[44:49] view of the world is that, you are, uh,
+[44:53] gravely mistaken. Because if you go on
+[44:56] Twitter now and you see somebody's
+[44:57] running 20 autonomous agents on their
+[44:59] home lab and, and that's... they don't
+[45:02] read code or write code anymore and they
+[45:04] just produce, you know, 100,000 lines of
+[45:06] code a day.
+[45:07] That's great. There there there are
+[45:09] probably individuals out there doing
+[45:11] that. But that is not the norm. And that
+[45:14] is definitely not even close to the norm
+[45:17] inside of the enterprise, which moves a
+[45:20] lot slower than individuals in a home
+[45:22] lab cranking out code, right?
+[45:25] I I will give you an example. I I met a
+[45:28] a really smart engineer at a conference
+[45:30] this year that was AI focused and works
+[45:34] for a very large company that is that is
+[45:37] AI focused as well.
+[45:39] And he was installing Claude code for
+[45:41] the first time. And like my mind just
+[45:43] couldn't get around that like because I,
+[45:47] you know, I do live in a different world
+[45:48] where I'm like pushing these things
+[45:49] every day.
+[45:50] So just because you are on one side of
+[45:53] the spectrum or another, don't feel like
+[45:56] you're way ahead or way behind. Like
+[45:59] there everybody's on a different journey
+[46:01] right now.
+[46:02] And if you think that like everybody's
+[46:05] at zero or everybody's at 100, you're
+[46:07] wrong.
+[46:08] >> Yeah.
+[46:09] >> Um it's a big gap out there, so.
+[46:12] >> It's a journey.
+[46:13] Uh and I think we're all I I think I'm
+[46:16] safe saying this that whether we we have
+[46:19] access to these tools or not, I think
+[46:21] we're all benefiting from what's been
+[46:23] done.
+[46:24] Uh I know there are our buckets where,
+[46:26] hey, maybe there's some pain along with
+[46:29] it. Uh but I think overall, I think
+[46:31] we're we're heading in the right
+[46:33] direction.
+[46:35] >> All right, another hot take. Vibe coding
+[46:36] is fine for prototypes, but not for
+[46:39] production.
+[46:41] >> I I can remember that take, uh but uh
+[46:45] maybe a month or two ago, uh I sat down
+[46:48] with a CTO of the organization
+[46:51] uh who said,
+[46:53] uh we don't do code reviews.
+[46:56] We are on a path to where it's working
+[46:59] for us. The tools are working for us.
+[47:01] We're confident with what's going to
+[47:03] production and we aren't looking at code
+[47:06] and they're doing multiple releases a
+[47:08] day.
+[47:09] Uh and until I had that face-to-face
+[47:12] conversation with somebody that I trust,
+[47:14] um I was kind of looking at it right uh
+[47:18] if you're your big enterprise, you're
+[47:20] saying that, oh yeah, we're doing all
+[47:21] this and we we've seen those.
+[47:23] Uh but I think a lot of that is like the
+[47:24] shiny, the best group. Every company has
+[47:26] a good better and best. Uh but with this
+[47:28] CTO, with this uh group, uh it was a
+[47:31] small company. So, uh he was looking at
+[47:33] it from all levels of the the new
+[47:36] engineers to the super senior engineers.
+[47:38] Uh and it just it gave me a different
+[47:40] perspective. Uh I do think and maybe we
+[47:44] said this at the beginning of the year,
+[47:45] I do think uh it's okay uh to do this.
+[47:50] Uh I'm not looking at code in
+[47:51] production, but what are the what are
+[47:52] your S's?
+[47:54] >> Scope, scale, and stakes.
+[47:58] >> And I added security on there. Like
+[48:00] these are the things like you've got to
+[48:02] have these things uh in place and
+[48:04] understand because it's not for
+[48:05] everybody. It's not one size fits all.
+[48:07] AI is not one size. Vibe coding is
+[48:09] [clears throat] not one size fits all.
+[48:10] >> That
+[48:11] that that's what I was going to say. The
+[48:12] term vibe coding
+[48:15] sounds like it should be for one type of
+[48:19] coding. Like again, I don't know how to
+[48:21] code and I want to get my ideas out into
+[48:24] software and push them out to
+[48:26] production. If it's just your personal
+[48:28] app that you want to launch on the App
+[48:30] Store, great. Like no big deal.
+[48:33] You know, does that mean we can hire a
+[48:35] hundred people who don't don't know how
+[48:38] to build software and just have them
+[48:40] work on critical infrastructure? I don't
+[48:43] think so. Um I think the term like vibe
+[48:46] coding from a enterprise organization
+[48:50] with a bunch of engineers who understand
+[48:53] what they're doing, there's like a
+[48:55] different I I think there's a different
+[48:58] term for that. Maybe agentic
+[48:59] engineering, right? Um and it's just,
+[49:02] you know, it is taking the existing
+[49:05] skills you already have and amplifying
+[49:08] them, allowing you to move faster on
+[49:10] certain aspects like typing code.
+[49:13] But everything that you know on how to
+[49:15] like start a project and release a
+[49:17] project, all of those things still
+[49:19] matter, right? And I
+[49:22] I I I this year I I one of one of my
+[49:25] highlights this year was I got uh
+[49:27] retweeted by Tim Ferris, the author. And
+[49:30] Tim Ferris said like, yeah, like sure,
+[49:33] um it can it can write really well, but
+[49:38] like if I start letting it do all of
+[49:41] that for me, then I'm done. And like I
+[49:44] still need to have like my creative
+[49:46] input, my
+[49:48] my
+[49:48] my my kind of reflection on life and my
+[49:52] the way that I walk through life. Like
+[49:54] that needs to come out still. And um and
+[49:57] and I thought that was really
+[49:58] interesting by him.
+[50:00] And so yes, there we can generate code
+[50:02] faster and we but we still need to put
+[50:05] all those things in place to make sure
+[50:07] that we are not reading as much code as
+[50:10] it goes to production. That doesn't
+[50:12] happen overnight. You don't just go from
+[50:14] not, you know, reading all the code to
+[50:16] not reading code, right? And those
+[50:18] agentic principles that you've already
+[50:20] had in place as a team kind of just get
+[50:22] amplified on that way to that path. So
+[50:25] >> I saw an interview with Rick Rubin uh
+[50:28] from music. Uh
+[50:30] >> He's the best. The was the vibes one?
+[50:32] >> Uh [laughter] he's talking about uh
+[50:34] yeah, like the artists and and what
+[50:36] they're doing and it's like you can't
+[50:37] just uh give AI to uh person A and then
+[50:42] they're going to go be able to make a a
+[50:43] movie. But if you give that same tool to
+[50:45] somebody that's creative, he said the
+[50:47] the prompt is the art. The prompt is the
+[50:50] creative process. And just the way I
+[50:54] don't I'm not getting it right. I'm I'm
+[50:55] cutting it short, but just the way he
+[50:56] said it, I I was able to agree with him.
+[50:59] Like, hey, there's going to be things
+[51:01] that are are taken away uh by AI.
+[51:03] There's going to be some of the the
+[51:05] process going to be taken away, but uh
+[51:06] the skills, the mentality, the process,
+[51:09] that all goes into it. And even though
+[51:11] it's the same tool, oh, you you did that
+[51:13] with uh Claude. That doesn't mean that
+[51:15] you can do it, right? What what Dan Vega
+[51:18] has done with Claude has it it's way
+[51:21] different than what I can do with
+[51:23] Claude. There's a process that goes with
+[51:25] it, and it's just like any other tool.
+[51:27] You've got to figure out what works.
+[51:30] >> All right, real quick, I want to go and
+[51:32] do a few of my favorite episodes, and
+[51:34] then we'll get over to some holiday
+[51:36] picks for the tech person in your life.
+[51:40] Um season 5, episode 6, Spring Framework
+[51:44] 7 with Jurgen Holler. Oh, that was an
+[51:46] awesome episode.
+[51:48] >> Good stuff. What a way to start the
+[51:49] year.
+[51:50] >> Yeah. Yeah, that was great. So, if you
+[51:52] want to learn more about Spring
+[51:53] Framework 7 um and listen to Jurgen just
+[51:57] kind of he just he's able to really
+[52:01] articulate each of the features that we
+[52:03] kind of jumped into um because he lives
+[52:05] and breathes this stuff for, you know,
+[52:07] as long as anybody has. So, that was
+[52:09] really fun. Um season 5, episode 11,
+[52:12] testing Spring Boot applications with
+[52:14] Daniel Garnier Mero. Uh Daniel is all
+[52:19] things security. I love listening to him
+[52:21] talk about this stuff, so that was a
+[52:22] great one.
+[52:22] >> Absolutely. Absolutely.
+[52:23] >> Yeah. Uh season 5, episode 15, spec
+[52:27] driven development with Simon
+[52:29] Martinelli.
+[52:30] Uh that was really interesting. Love
+[52:32] love talking to Simon. Love seeing Simon
+[52:35] on the kind of speaker tour at different
+[52:37] conferences. Uh so hopefully we'll hear
+[52:40] from him uh in the [clears throat] new
+[52:41] year.
+[52:41] >> he's like 50% researcher academic and
+[52:44] 50% practitioner. He doesn't deliver
+[52:48] content without having
+[52:50] >> Yeah.
+[52:51] >> hours or months of experience in that
+[52:55] thing.
+[52:56] Just where he sits is really unique. Uh
+[52:58] and I did I have spent a lot of time
+[53:00] kind of looking over the the AI unified
+[53:02] process uh that he's uh creator of. Uh
+[53:05] and there's tons of good stuff there.
+[53:08] Yes, that was absolutely a good one. I'm
+[53:09] I'm sorry that I didn't get to be uh in
+[53:11] the building uh for that one. But yeah,
+[53:14] we should he's one of my favorites.
+[53:17] >> Season 5 episode 22 live from KCDC.
+[53:22] >> I just got my pictures back from KCDC.
+[53:24] >> I did too. I got all my I got all my
+[53:27] reviews back. There's awesome.
+[53:28] >> Yeah, what a great event. Uh you know,
+[53:30] our friend uh Tim Sparg uh came all the
+[53:32] way from Amsterdam to Kansas City uh for
+[53:34] that event. Got to present with him.
+[53:36] Yeah, what a good conference. I think
+[53:38] it's only going to get better this year.
+[53:40] >> Oh yeah, we're going to move back up to
+[53:41] normal time this year because no World
+[53:43] Cup soccer is going on in Kansas City,
+[53:45] so.
+[53:45] >> The World Cup, yeah. [gasps]
+[53:46] >> Oh, so less time to to uh a good dinner
+[53:50] and some brisket in Kansas City for me.
+[53:54] Um we did an episode with our friend
+[53:56] Josh Long. Uh season 5 episode 25,
+[53:58] Future of Software Development with Josh
+[54:01] Long. That was a lot of fun.
+[54:02] >> That one got a lot of uh social media
+[54:05] attention. There's a lot of people that
+[54:07] that had uh feedback uh on that one. So
+[54:10] yeah, like all the ones of the year
+[54:11] throughout the year, I think that one
+[54:13] had the most uh uh long tail uh on
+[54:16] social media.
+[54:17] >> Uh we already mentioned it, but we had
+[54:19] two episodes with Billy Corando, two
+[54:20] episodes with Phil Webb, and then I'll
+[54:22] just mention last week's um season 5
+[54:25] episode 32, Discover Spring AI agent
+[54:28] with Sebastian Deluz. I always love
+[54:30] hearing Sebastian talk about these
+[54:32] things cuz uh he has some great insight
+[54:34] into them, so.
+[54:35] >> Yeah.
+[54:37] >> Uh so yeah, it
+[54:38] >> Spring AI has definitely leveled up uh
+[54:40] this year.
+[54:40] >> Yeah.
+[54:40] >> Teams gotten bigger. They're cranking
+[54:42] out new stuff. And I'm I as with many
+[54:44] others, uh looking forward to May.
+[54:47] >> Yeah, it's going to be fun. It's going
+[54:49] to be a fun year uh with Spring AI.
+[54:51] So if you want to find out more about
+[54:53] Spring Office Hours, uh head over to
+[54:54] springofficehours.io. You can check out
+[54:56] the archive from season 5. This will be
+[54:59] the last one and we move on to season 6
+[55:03] next year, which is just amazing to
+[55:05] think about.
+[55:06] >> And here's a question, and I I only
+[55:08] >> want to, you know, come back to this
+[55:09] question because we kind of talked about
+[55:11] this uh last week. Uh in 2026, did we
+[55:14] make some progress from IDE to ADIE?
+[55:18] Uh this agentic development environment?
+[55:20] Is ADIE the future?
+[55:22] >> I still use both, so uh I don't know the
+[55:25] answer to that. I can definitely see it
+[55:26] trending in that direction, but I'm one
+[55:28] of those people who still enjoys writing
+[55:31] code.
+[55:32] I don't write all of the code. I don't
+[55:34] read all of the code, but um when I want
+[55:36] to learn something, I'm still in the IDE
+[55:38] learning those things. And I
+[55:42] I don't know. I don't I can't Maybe
+[55:45] we'll we'll tackle that as a prediction
+[55:46] for next year, but I still find myself
+[55:49] in it and uh I I don't know. I'm using
+[55:52] both. Um I would say I use coding agents
+[55:57] more than I do the IDE, but again, it
+[56:00] just depends on the use case, so.
+[56:03] >> This question comes up here quite a bit.
+[56:06] >> Yes.
+[56:08] >> If AI is doing the coding, does code
+[56:10] quality matter? Like
+[56:14] >> Yes.
+[56:14] >> AI just taking care of it?
+[56:17] >> Um yeah, I think so for me. Uh it So,
+[56:20] again, scope, stakes, these things
+[56:23] matter, right? Is it just your app and
+[56:25] nobody else is going to look at it?
+[56:27] Okay, then it's really up to you, right?
+[56:29] Uh when things break and you need to
+[56:31] look at it, um um you ask your agent to
+[56:35] help you out, but if you ever need to
+[56:36] look at the code, then do you want code
+[56:39] to be uh uh quality or not?
+[56:42] Um so I think that's still important. In
+[56:44] the enterprise, absolutely. Like when
+[56:46] we're when we're working with, you know,
+[56:48] hundred hundreds of developers over all
+[56:50] of these number of services, absolutely
+[56:53] it matters. If you go I I I haven't
+[56:55] looked yet, but if you go into uh our
+[56:58] friends at Netflix who run 3,000
+[57:01] different services on Java and Spring, I
+[57:04] have to imagine their code quality is
+[57:05] pretty good stuff.
+[57:07] Um I don't think they're just kind of
+[57:08] letting it run into the wild. So I think
+[57:11] so.
+[57:11] >> I shared this white paper uh many, many
+[57:16] times throughout this year. Uh it's from
+[57:18] the folks over at Alibaba. The they're
+[57:20] big spring shop. Uh so relevant here. Uh
+[57:23] they're also where Qwen gets created. Uh
+[57:26] and in this white paper, they talk about
+[57:29] the process of letting AI do the code.
+[57:31] Uh it's worth a read or or give it to
+[57:33] your agent and get the summary. It's
+[57:34] worthwhile. Uh and it's also a
+[57:38] foreshadowing of if you think AI is just
+[57:41] going to do this and it's going to be
+[57:43] okay,
+[57:45] read this article. Uh we're still, and
+[57:48] this is an article from 2026. We are
+[57:50] still a long way um from letting AI do
+[57:53] all the things. But back to the the vibe
+[57:55] coding and you're not a software
+[57:57] engineer. One of the things that uh is
+[57:59] happening, uh my CrossFit gym, the
+[58:02] owner, uh something was wrong with the
+[58:04] signup page and he said, he picked up
+[58:06] his phone and he talked to his agent.
+[58:08] He's like, yeah, something's wrong with
+[58:09] the signup page. And while we were in
+[58:11] class, his agents, his bots were fixing
+[58:14] his website so people could sign up and
+[58:16] register and get the discount. That's
+[58:19] the shift. But at the same time, there's
+[58:21] these audiences that are getting stuff
+[58:23] done, but they don't know the the the
+[58:25] additional questions, right? He hasn't
+[58:27] said, hey, can you refactor this? Uh cut
+[58:29] the code in half, but leave all the
+[58:30] functionality. Can you refactor this?
+[58:32] Give me some uh tests so that I can have
+[58:34] confidence that the change you made
+[58:36] didn't break anything else. He's not
+[58:37] there yet, but right? The the stakes,
+[58:41] right? The scope, uh it's going to work.
+[58:44] It's not one size fits all.
+[58:47] >> All right. I'm going to share my screen,
+[58:49] Deshawn. I figured we'd take a just a
+[58:51] couple minutes here and maybe, you know,
+[58:53] share some of our favorite things that
+[58:57] you might want to buy for the techie in
+[59:00] your life uh because it we still got a
+[59:02] couple weeks till Christmas, less than
+[59:04] two weeks.
+[59:05] Um
+[59:06] >> Um can I guess? I Can I make a a bold
+[59:09] guess? I'm guessing that Mac Studios are
+[59:13] to be a hot Christmas item for your tech
+[59:18] friends. I don't care where they're
+[59:20] coming from.
+[59:20] >> I'm buying one for me.
+[59:21] >> That's going to be a a hot item.
+[59:24] >> I Me and you are going to talk offline.
+[59:27] I'm working over Christmas break to
+[59:29] build out a home lab.
+[59:30] >> I saw that.
+[59:30] >> I think we should uh I think we should
+[59:32] have a uh an episode in early 2026 about
+[59:37] this, because I think this is probably
+[59:40] on a lot of people's minds. And
+[59:42] this... this is... I... It's probably...
+[59:44] There's so much you can cover in an
+[59:46] hour, but like everything from, like,
+[59:48] "I'm just trying to get something simple
+[59:50] off the ground" to, like, "What's an
+[59:51] advanced home lab look like?" What are
+[59:53] the pieces and parts? That'd be a fun
+[59:55] conversation. Maybe we can recruit some
+[59:57] others to to join us on that episode.
+[59:58] >> I'm a big fan of the home lab. I I
+[1:00:00] actually just pushed out dash.cloud. Uh
+[1:00:03] so if [clears throat] you want to get an
+[1:00:03] insight into what my home lab looks like
+[1:00:05] >> I read your blog post yesterday.
+[1:00:06] >> That's where you go.
+[1:00:07] >> Yeah, yeah.
+[1:00:08] >> So yeah, it's uh it's good stuff. It's
+[1:00:11] good stuff.
+[1:00:11] >> All right.
+[1:00:12] All right, I'm going to share a couple
+[1:00:13] things because people always ask me
+[1:00:15] this. Um said, hey, Dan, the camera
+[1:00:18] looks so good. Um and now this is very I
+[1:00:21] don't know. Oh, this is a kit. So don't
+[1:00:23] actually don't buy this particular one.
+[1:00:25] I'm not even going to leave links to
+[1:00:26] these. I'll maybe I'll find the right
+[1:00:28] links, but these are not like uh
+[1:00:30] affiliate links or any of that. I'm just
+[1:00:31] kind of sharing some things. The camera
+[1:00:33] I use is the Sony EV10.
+[1:00:36] It is not that much money. I don't know
+[1:00:37] what it is normal price, but this looks
+[1:00:39] like a big kit. Um
+[1:00:41] >> You're [clears throat] shooting on the
+[1:00:41] screen.
+[1:00:42] >> Oh, I am. Uh darn it.
+[1:00:46] I think I was sharing
+[1:00:46] >> This is a great looking screen though.
+[1:00:48] >> This I think I was sharing the window.
+[1:00:50] Share screen. Window.
+[1:00:54] No.
+[1:00:56] Share screen.
+[1:00:58] All right, let's do this.
+[1:01:03] All right.
+[1:01:04] There we go. Um so actually, while we're
+[1:01:08] here, Sony EV 10.
+[1:01:14] Um there it is.
+[1:01:16] That's Yeah, that's more like it. So,
+[1:01:18] the Sony EV E10, there's a Mark II. Um
+[1:01:22] that's a really good one. Great camera.
+[1:01:24] What I love about this is it has a USB-C
+[1:01:27] to USB-C connection.
+[1:01:29] So, you don't need to buy any one of
+[1:01:30] those like um connectors that need to
+[1:01:34] connect into via USB or something like
+[1:01:36] that. This can connect directly from the
+[1:01:39] camera to your to your MacBook.
+[1:01:42] Um so or PC, I guess. Um uh so that is
+[1:01:46] one. Another question I get all the time
+[1:01:48] is like, what microphone are you using?
+[1:01:49] The Shure MV7
+[1:01:52] um is one really good one. That's the I
+[1:01:55] believe that's the one I had before. Um
+[1:01:58] but now uh I have another Shure. Anytime
+[1:02:00] you can get a Shure microphone, uh these
+[1:02:03] things are really good.
+[1:02:05] I also have a Rodecaster Duo for
+[1:02:09] plugging all these input sources in. I'm
+[1:02:11] going to bring this on the road with us
+[1:02:13] next year so that we can go ahead and do
+[1:02:15] some better live streaming
+[1:02:17] >> Fantastic.
+[1:02:18] >> uh together. So, that'll be a lot of
+[1:02:19] fun. This is a really nice thing. It's
+[1:02:21] audio only. Uh there are also some video
+[1:02:23] ones out there. Some of this stuff gets
+[1:02:25] really expensive, but you don't need
+[1:02:27] like the most, you know, capable ones
+[1:02:29] out there.
+[1:02:30] Um I find this Rodecaster Duo does
+[1:02:32] really good.
+[1:02:33] >> Great.
+[1:02:33] >> Two other things I want to highlight is
+[1:02:36] if you, especially if you're like me and
+[1:02:37] you have a MacBook and you connect all
+[1:02:40] the things, find yourself a good dock.
+[1:02:43] I have this uh Avanche Fusion dock and
+[1:02:46] >> So do I.
+[1:02:47] >> It is really good. [laughter]
+[1:02:49] >> A a really good friend told me about it.
+[1:02:52] >> And and yeah, these any
+[1:02:54] any docks out here kind of like this
+[1:02:56] that give you all of the different
+[1:02:58] connections, um especially on the front,
+[1:03:01] you can go ahead and connect things too,
+[1:03:02] like if you want to plug in some
+[1:03:03] headphones. I used to use it a lot to
+[1:03:05] plug in like the memory card from the
+[1:03:07] camera, so uh get yourself a good dock.
+[1:03:10] And one of the things that I have just
+[1:03:12] bought many, many times now are these
+[1:03:15] fast chargers. Anker has a really good
+[1:03:18] fast charger. Um I have this 160 watt.
+[1:03:21] And what I love about this is there's um
+[1:03:24] there's also a cord out there that is
+[1:03:26] basically one USB C connection to two
+[1:03:30] cords.
+[1:03:31] And so I travel with that all the time.
+[1:03:32] And so like now I have many, many inputs
+[1:03:35] for one fast charger. It charges my
+[1:03:38] phone, my laptop, my headphones,
+[1:03:41] whatever the case may be.
+[1:03:43] [snorts] And now they're kind of all
+[1:03:44] throughout my house. Everybody's got
+[1:03:46] them in their rooms, so uh I'm a big fan
+[1:03:48] of these.
+[1:03:49] >> Yeah. I'm doing the Anker stuff, too. I
+[1:03:51] I literally just got a new one. Uh
+[1:03:53] there's a slim one.
+[1:03:55] I can check and show it.
+[1:03:57] Oh, no. The cord doesn't go long enough.
+[1:03:59] Yeah, I got it. I'm a big fan of Anker
+[1:04:01] products.
+[1:04:01] >> That's it. Yeah. Yeah, they're pretty
+[1:04:02] good.
+[1:04:02] >> Doing good.
+[1:04:04] >> Um Anything from your side?
+[1:04:07] >> Comments. Thank you guys for the
+[1:04:09] channel's content. Any plans to come to
+[1:04:10] London?
+[1:04:11] Yeah. Uh I don't know when, but yeah,
+[1:04:14] we're going to be One of us is going to
+[1:04:16] be in London at some point in 2027.
+[1:04:19] >> Yeah. I I sure hope so. I keep
+[1:04:20] submitting to conferences there. They
+[1:04:21] keep turning me down, so maybe London
+[1:04:24] doesn't like me.
+[1:04:24] >> Yeah, we have uh [laughter] lots of
+[1:04:26] There's lots of stuff happening in
+[1:04:28] London. Uh so uh we'll I You put your
+[1:04:32] your travels, right? You let people know
+[1:04:35] where you're going to be on your
+[1:04:36] website, right?
+[1:04:37] >> Yes. danvega.dev/speaking.
+[1:04:39] >> And I do the same thing. I have a
+[1:04:42] calendar uh that I put out there. So if
+[1:04:44] you want to see where we're going to be,
+[1:04:45] yeah. Uh Deshawn, danvega.dev.
+[1:04:48] >> We are going to be a lot of places, so
+[1:04:50] busy year this year.
+[1:04:51] >> On my side, uh I'm I'm still trying to
+[1:04:55] find that nice combination of the models
+[1:04:57] and things I like to do all of my AI
+[1:04:58] locally.
+[1:04:59] Um I I don't know if there's a a new Mac
+[1:05:03] in my future, um but I'm happy with what
+[1:05:05] I've got. I feel really good with uh how
+[1:05:07] things are moving. Uh and yeah, I I I
+[1:05:11] think that everybody's uh taken care of.
+[1:05:14] I don't think there's any uh for the
+[1:05:16] developer things. Oh, maybe there's one
+[1:05:18] thing that would really like get me
+[1:05:19] excited for Christmas. Um the little uh
+[1:05:23] the duo, the iPhone
+[1:05:25] >> Mm.
+[1:05:25] >> uh duo. I think that'd be neat. Even
+[1:05:26] though I'm not going to buy one for
+[1:05:27] myself. Uh not jealous. I'm not jealous.
+[1:05:30] I'm not jealous. Like uh that's that's
+[1:05:33] something that I I could see myself
+[1:05:34] getting excited about.
+[1:05:35] >> It is nice. It is nice.
+[1:05:36] >> Um especially for us that that travel
+[1:05:38] and do all the other things.
+[1:05:39] Um but the the
+[1:05:42] >> Mhm.
+[1:05:43] >> Yeah, that's it.
+[1:05:46] >> All right. I uh I'm I'm interested in
+[1:05:49] putting together kind of a home lab
+[1:05:51] discussion. So, if you know of anyone
+[1:05:54] who wants to join us, Deshawn, that
+[1:05:56] would be a fun talk. Um
+[1:05:58] >> Absolutely.
+[1:05:59] >> cuz I'm going to I'm going to spend
+[1:06:00] break doing that um and try to get
+[1:06:02] something set up. So, I'll have a little
+[1:06:04] bit more experience to talk about. So
+[1:06:06] >> Yep.
+[1:06:07] >> Um
+[1:06:08] >> That sounds great. I think I think at
+[1:06:09] least one more of our teammates is going
+[1:06:11] to be uh doing some investment in their
+[1:06:12] home lab as well.
+[1:06:13] >> All right. All right. So, we this is our
+[1:06:17] last episode of the year. Kind of kind
+[1:06:19] of sad, but also kind of exciting.
+[1:06:20] >> Yeah. Exciting about the road ahead.
+[1:06:23] >> So, early January, we'll get one
+[1:06:25] scheduled for season 6 episode 1. We'll
+[1:06:29] talk about our holidays real quick,
+[1:06:31] maybe some home lab stuff real quick,
+[1:06:33] and then we'll get into some predictions
+[1:06:35] for 2027. So, I want you to be thinking
+[1:06:38] about this over break, Deshawn. Your
+[1:06:40] predictions for 2027
+[1:06:42] >> Predictions.
+[1:06:42] >> cuz we'll go ahead and use this for this
+[1:06:44] episode next year, which which is crazy
+[1:06:47] to think about.
+[1:06:48] >> That sounds great. I like that. I like
+[1:06:50] that plan.
+[1:06:50] >> All right. Thanks everyone for joining
+[1:06:53] us. Thanks for an amazing year on the
+[1:06:55] office hours, spring office hours. Uh
+[1:06:57] it's been a lot of fun. Thanks to all
+[1:06:59] our guests who have joined us. Uh we
+[1:07:02] couldn't do this show without you. It's
+[1:07:03] been a lot of fun putting this together.
+[1:07:05] Thanks to the Spring team for for
+[1:07:08] everything that they do. We're we're
+[1:07:09] standing on the shoulders of giants,
+[1:07:11] Deshawn. Although you're not. You're a
+[1:07:13] giant.
+[1:07:14] >> Yeah.
+[1:07:14] [laughter]
+[1:07:15] Where we're all in this together. Right?
+[1:07:17] We're all in this together.
+[1:07:18] >> Um but yeah, thanks to everyone. It's
+[1:07:20] been a lot of fun. We we thank you for
+[1:07:23] continued support and we look forward to
+[1:07:26] season six. So I hope you all have a
+[1:07:28] wonderful holiday and we'll see you in
+[1:07:30] season six.
+[1:07:32] >> Take care everybody. We'll see you next
+[1:07:33] year.
+[1:07:34] >> Bye.

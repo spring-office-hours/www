@@ -1,222 +1,205 @@
 <script setup lang="ts">
 useSeoMeta({
-  title: 'All Episodes - Spring Office Hours',
-  description:
-    'Browse all episodes of Spring Office Hours podcast. Learn about Spring Framework, Spring Boot, and the Java ecosystem.',
+  title: 'All episodes',
+  description: 'Search Spring Office Hours by guest, season or collection and listen to the latest episode.',
 })
 
 const route = useRoute()
-const currentPage = computed(() => Number(route.query.page) || 1)
-const perPage = 20
-const searchQuery = ref('')
-const selectedSeason = ref<string>('')
+const [{ data, error }, library] = await Promise.all([useFetch('/api/episodes'), useLibrary()])
+if (error.value || !data.value) throw createError({ statusCode: 503, message: 'The archive is temporarily unavailable.' })
 
-// Loads every episode so search and the season filter work on the client.
-const { data: episodesData, status } = await useFetch('/api/episodes')
-
-// Get unique seasons for filter
-const seasons = computed(() => {
-  if (!episodesData.value?.episodes) return []
-  const uniqueSeasons = [...new Set(episodesData.value.episodes.map((ep: any) => ep.season))]
-  return uniqueSeasons.sort((a, b) => b - a)
-})
-
-// Filter episodes based on search and season
-const filteredEpisodes = computed(() => {
-  if (!episodesData.value?.episodes) return []
-
-  let episodes = episodesData.value.episodes
-
-  // Filter by search query
-  if (searchQuery.value.trim()) {
-    const query = searchQuery.value.toLowerCase()
-    episodes = episodes.filter(
-      (ep: any) =>
-        ep.title.toLowerCase().includes(query) ||
-        ep.summary?.toLowerCase().includes(query)
-    )
+const guests = [...library.guests].sort((a, b) => a.name.localeCompare(b.name, 'en'))
+const episodes = data.value.episodes.map(ep => {
+  const code = `S${ep.season}E${String(ep.number).padStart(2, '0')}`
+  const people = guests.filter(g => g.episodes.includes(code))
+  return {
+    ...ep, guests: people,
+    collections: library.collections.filter(c => c.episodes.includes(code)),
+    searchText: normalize([code, episodeLabel(ep), ep.title, ep.summary, ...people.map(g => g.name)].join(' ')),
   }
-
-  // Filter by season
-  if (selectedSeason.value) {
-    episodes = episodes.filter((ep: any) => ep.season === Number(selectedSeason.value))
-  }
-
-  return episodes
 })
+const latest = episodes[0]
+const seasons = [...new Set(episodes.map(ep => ep.season))].sort((a, b) => b - a)
+const { history, save } = useListeningHistory()
+const recent = computed(() => history.value.flatMap(({ id, seconds }) => {
+  const ep = episodes.find(item => item.id === id)
+  return ep ? [{ ep, time: audioTime(seconds) }] : []
+}).slice(0, 3))
 
-// Paginate filtered results
-const paginatedEpisodes = computed(() => {
-  const start = (currentPage.value - 1) * perPage
-  return filteredEpisodes.value.slice(start, start + perPage)
-})
-
-const totalPages = computed(() => Math.ceil(filteredEpisodes.value.length / perPage) || 1)
-
-const seasonGroups = computed(() => {
-  const groups: { season: number; episodes: any[] }[] = []
-  for (const episode of paginatedEpisodes.value) {
-    const last = groups.at(-1)
-    if (last?.season === episode.season) last.episodes.push(episode)
-    else groups.push({ season: episode.season, episodes: [episode] })
-  }
-  return groups
-})
-
-watch([searchQuery, selectedSeason], () => {
-  if (currentPage.value > 1) goToPage(1)
-})
-
-function goToPage(page: number) {
-  navigateTo({
-    path: '/episodes',
-    query: { page },
-  })
+function normalize(text: string) {
+  return text.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase()
 }
 
-function clearFilters() {
-  searchQuery.value = ''
-  selectedSeason.value = ''
-  goToPage(1)
+const search = ref(String(route.query.q ?? ''))
+const season = ref(String(route.query.season ?? ''))
+const guest = ref(String(route.query.guest ?? ''))
+const collection = ref(String(route.query.collection ?? ''))
+const filtering = computed(() => search.value.trim() || season.value || guest.value || collection.value)
+const grid = ref(false)
+onMounted(() => {
+  try { grid.value = localStorage.getItem('soh:view') === 'grid' } catch { /* Default to list. */ }
+})
+function chooseView(isGrid: boolean) {
+  grid.value = isGrid
+  try { localStorage.setItem('soh:view', isGrid ? 'grid' : 'list') } catch { /* In-memory only. */ }
+}
+
+const filtered = computed(() => {
+  const query = normalize(search.value.trim())
+  return episodes.filter(ep =>
+    (!query || ep.searchText.includes(query)) &&
+    (!season.value || ep.season === Number(season.value)) &&
+    (!guest.value || ep.guests.some(g => g.slug === guest.value)) &&
+    (!collection.value || ep.collections.some(c => c.slug === collection.value))
+  )
+})
+
+const perPage = 20
+const pages = computed(() => Math.ceil(filtered.value.length / perPage) || 1)
+const page = computed(() => Math.min(pages.value, Math.max(1, Math.floor(Number(route.query.page)) || 1)))
+const visible = computed(() => filtered.value.slice((page.value - 1) * perPage, page.value * perPage))
+const groups = computed(() => seasons.map(s => ({
+  season: s, items: visible.value.filter(ep => ep.season === s),
+})).filter(group => group.items.length))
+
+function locationFor(n: number) {
+  return {
+    path: '/episodes',
+    query: {
+      q: search.value || undefined, season: season.value || undefined, guest: guest.value || undefined,
+      collection: collection.value || undefined, page: n > 1 ? n : undefined,
+    },
+  }
+}
+watch([search, season, guest, collection], () => navigateTo(locationFor(1), { replace: true }))
+function reset() {
+  search.value = season.value = guest.value = collection.value = ''
 }
 </script>
 
 <template>
-  <div class="py-12 md:py-16">
-    <div class="container-wide">
-      <!-- Header -->
-      <div class="mb-10">
-        <h1 class="text-3xl md:text-4xl font-display font-bold text-gray-900 mb-4">
-          All Episodes
-        </h1>
-        <p class="text-gray-600 text-lg">
-          Browse through all our podcast episodes about Spring and Java.
-        </p>
-      </div>
-
-      <!-- Search and Filter -->
-      <div class="mb-8 flex flex-col sm:flex-row gap-4">
-        <!-- Search -->
-        <div class="flex-1 relative">
-          <label for="episode-search" class="sr-only">Search episodes</label>
-          <svg
-            class="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400"
-            fill="none"
-            stroke="currentColor"
-            viewBox="0 0 24 24"
-            aria-hidden="true"
-          >
-            <path
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              stroke-width="2"
-              d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"
-            />
-          </svg>
-          <input
-            id="episode-search"
-            v-model="searchQuery"
-            type="search"
-            placeholder="Search episodes..."
-            class="w-full pl-12 pr-4 py-3 border border-gray-200 rounded-lg focus:ring-2 focus:ring-spring-500 focus:border-spring-500 transition-colors"
-          />
-        </div>
-
-        <!-- Season Filter -->
+  <div>
+    <header class="season-header relative isolate overflow-hidden text-white">
+      <div class="container-wide grid items-center gap-6 py-7 sm:py-10 lg:grid-cols-[1fr_1.3fr] lg:gap-16 lg:py-14">
         <div>
-          <label for="season-filter" class="sr-only">Filter by season</label>
-          <select
-            id="season-filter"
-            v-model="selectedSeason"
-            class="px-4 py-3 border border-gray-200 rounded-lg focus:ring-2 focus:ring-spring-500 focus:border-spring-500 bg-white"
-          >
-            <option value="">All Seasons</option>
-            <option v-for="season in seasons" :key="season" :value="season">
-              Season {{ season }}
-            </option>
+          <h1 class="text-4xl font-extrabold tracking-tight sm:text-5xl">All episodes</h1>
+          <p class="mt-4 max-w-[42ch] text-lg leading-relaxed text-pretty text-green-50">
+            Explore {{ episodes.length }} conversations about Spring, Java and the people who build with them.
+          </p>
+          <div class="mt-4 flex flex-wrap gap-x-4 gap-y-2 text-sm font-semibold text-[#bcfa91] sm:text-base">
+            <NuxtLink to="/topics" class="hover:underline">Topics →</NuxtLink>
+            <NuxtLink to="/saved" class="hover:underline">Saved episodes →</NuxtLink>
+            <NuxtLink to="/collections" class="hover:underline">Browse collections →</NuxtLink>
+            <NuxtLink to="/guests" class="hover:underline">Meet the guests →</NuxtLink>
+          </div>
+        </div>
+        <section v-if="latest" class="min-w-0 rounded-2xl border border-white/20 bg-[#092e21]/80 p-5 sm:p-7">
+          <p class="font-mono text-sm font-semibold tracking-widest text-[#bcfa91] uppercase">
+            Latest episode · {{ episodeLabel(latest) }}
+          </p>
+          <h2 class="mt-3 mb-5 text-xl font-bold tracking-tight text-balance sm:text-2xl">
+            <NuxtLink :to="`/episodes/${latest.slug}`" class="hover:underline">{{ latest.shortTitle }}</NuxtLink>
+          </h2>
+          <EpisodeAudio :episode="latest" />
+        </section>
+      </div>
+    </header>
+
+    <div class="container-wide py-6 sm:py-10">
+      <section v-if="recent.length" class="mb-8">
+        <h2 class="mb-3 text-xl font-semibold">Continue listening</h2>
+        <div class="grid gap-3 md:grid-cols-3">
+          <div v-for="item in recent" :key="item.ep.id" class="flex items-start rounded-xl bg-spring-50">
+            <div class="min-w-0 flex-1 py-4 pl-4">
+              <NuxtLink :to="'/episodes/' + item.ep.slug" class="block truncate font-semibold hover:underline">{{ item.ep.shortTitle }}</NuxtLink>
+              <div class="mt-2 flex items-center gap-2 text-sm text-spring-800">
+                <EpisodeAudio compact :episode="item.ep" /> · {{ item.time }}
+              </div>
+            </div>
+            <button class="mt-1 size-11 text-xl text-gray-600 hover:text-gray-950"
+              :aria-label="`Remove ${item.ep.shortTitle} from Continue listening`" @click="save(item.ep.id, 0)">
+              <span aria-hidden="true">×</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <section id="archive" class="scroll-mt-24" aria-label="Episode archive">
+        <div class="filters grid gap-3 sm:grid-cols-3 lg:grid-cols-[2fr_1fr_1.4fr_1.35fr]">
+          <label class="relative sm:col-span-3 lg:col-span-1">
+            <span class="sr-only">Search episodes and guests</span>
+            <svg class="absolute top-3.5 left-4 size-5 text-gray-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <circle cx="10.5" cy="10.5" r="7" /><path d="m16 16 5 5" />
+            </svg>
+            <input v-model="search" class="pl-12" type="search" placeholder="Search episodes and guests">
+          </label>
+          <select v-model="season" aria-label="Filter by season">
+            <option value="">All seasons</option>
+            <option v-for="s in seasons" :key="s" :value="String(s)">Season {{ s }}</option>
+          </select>
+          <select v-model="collection" aria-label="Filter by collection">
+            <option value="">All collections</option>
+            <option v-for="c in library.collections" :key="c.slug" :value="c.slug">{{ c.title }}</option>
+          </select>
+          <select v-model="guest" aria-label="Filter by guest">
+            <option value="">All guests</option>
+            <option v-for="g in guests" :key="g.slug" :value="g.slug">{{ g.name }}</option>
           </select>
         </div>
 
-        <!-- Clear Filters -->
-        <button
-          v-if="searchQuery || selectedSeason"
-          class="px-4 py-3 text-gray-600 hover:text-gray-900 hover:bg-gray-100 rounded-lg transition-colors"
-          @click="clearFilters"
-        >
-          Clear
-        </button>
-      </div>
+        <div class="mt-5 mb-7 flex flex-wrap items-center justify-between gap-3 text-sm">
+          <div class="flex flex-wrap items-center gap-4">
+            <span class="text-gray-600" aria-live="polite">{{ filtered.length }} {{ filtered.length === 1 ? 'episode' : 'episodes' }}</span>
+            <button v-if="filtering" class="font-semibold text-spring-700 hover:underline" @click="reset">Clear filters</button>
+          </div>
+          <div class="inline-flex rounded-lg border border-gray-200 p-1" role="group" aria-label="Episode view">
+            <button v-for="view in ['List', 'Grid']" :key="view" :aria-pressed="grid === (view === 'Grid')"
+              class="flex items-center gap-2 rounded-md px-3 py-2 font-medium text-gray-600 aria-pressed:bg-spring-100 aria-pressed:text-spring-900"
+              @click="chooseView(view === 'Grid')">
+              <svg viewBox="0 0 18 18" class="size-4" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <path v-if="view === 'List'" d="M1 3h2m2 0h12M1 9h2m2 0h12M1 15h2m2 0h12"/>
+                <path v-else d="M2 2h5v5H2zM11 2h5v5h-5zM2 11h5v5H2zM11 11h5v5h-5z"/>
+              </svg>{{ view }}
+            </button>
+          </div>
+        </div>
 
-      <!-- Results count -->
-      <p v-if="searchQuery || selectedSeason" class="mb-6 text-sm text-gray-500">
-        Found {{ filteredEpisodes.length }} episode{{ filteredEpisodes.length !== 1 ? 's' : '' }}
-      </p>
-
-      <div v-if="status === 'pending'" class="flex flex-col gap-4">
-        <div v-for="i in 6" :key="i" class="h-24 animate-pulse rounded-xl bg-gray-100" />
-      </div>
-
-      <div v-else-if="paginatedEpisodes.length" class="flex flex-col gap-10">
-        <section v-for="group in seasonGroups" :key="group.season">
-          <h2 class="border-b border-gray-950/10 pb-3 font-display text-xl font-semibold text-gray-900">
-            Season {{ group.season }}
-          </h2>
-          <ul role="list" class="divide-y divide-gray-950/5">
-            <li v-for="episode in group.episodes" :key="episode.id">
-              <EpisodeRow :episode="episode" />
+        <div v-if="!visible.length" class="py-10 text-center text-gray-600">
+          No episodes match your filters.
+          <button class="font-semibold text-spring-700 hover:underline" @click="reset">Show all episodes</button>
+        </div>
+        <section v-for="group in groups" :key="group.season" class="mb-10">
+          <h2 class="border-b border-gray-200 pb-4 text-2xl font-bold tracking-tight">Season {{ group.season }}</h2>
+          <ul :class="grid ? 'mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3' : 'divide-y divide-gray-200'">
+            <li v-for="ep in group.items" :key="ep.id">
+              <EpisodeCard v-if="grid" :episode="ep" :guests="ep.guests" class="h-full" />
+              <EpisodeRow v-else :episode="ep" :guests="ep.guests" />
             </li>
           </ul>
         </section>
-      </div>
-
-      <div v-else class="text-center py-12 text-gray-500">
-        <p v-if="searchQuery || selectedSeason">
-          No episodes match your filters.
-          <button class="text-spring-600 hover:underline ml-1" @click="clearFilters">
-            Clear filters
-          </button>
-        </p>
-        <p v-else>No episodes found.</p>
-      </div>
-
-      <!-- Pagination -->
-      <nav
-        v-if="totalPages > 1"
-        class="mt-12 flex items-center justify-center gap-2"
-        aria-label="Pagination"
-      >
-        <button
-          :disabled="currentPage <= 1"
-          class="px-4 py-2 rounded-lg border border-gray-200 text-gray-600 hover:bg-gray-50 disabled:opacity-50 disabled:cursor-not-allowed"
-          @click="goToPage(currentPage - 1)"
-        >
-          Previous
-        </button>
-
-        <div class="flex items-center gap-1">
-          <button
-            v-for="page in totalPages"
-            :key="page"
-            :class="[
-              'w-10 h-10 rounded-lg font-medium transition-colors',
-              page === currentPage
-                ? 'bg-spring-600 text-white'
-                : 'text-gray-600 hover:bg-gray-100',
-            ]"
-            @click="goToPage(page)"
-          >
-            {{ page }}
-          </button>
-        </div>
-
-        <button
-          :disabled="currentPage >= totalPages"
-          class="px-4 py-2 rounded-lg border border-gray-200 text-gray-600 hover:bg-gray-50 disabled:opacity-50 disabled:cursor-not-allowed"
-          @click="goToPage(currentPage + 1)"
-        >
-          Next
-        </button>
-      </nav>
+        <nav v-if="pages > 1" class="flex flex-wrap items-center justify-center gap-2" aria-label="Pagination">
+          <NuxtLink v-if="page > 1" :to="{ ...locationFor(page - 1), hash: '#archive' }" class="p-2 font-medium text-spring-800">Previous</NuxtLink>
+          <span class="text-sm text-gray-600 sm:hidden">Page {{ page }} of {{ pages }}</span>
+          <NuxtLink v-for="n in pages" :key="n" :to="{ ...locationFor(n), hash: '#archive' }"
+            :aria-current="page === n ? 'page' : undefined"
+            class="hidden size-10 items-center justify-center rounded-lg font-medium sm:flex"
+            :class="page === n ? 'bg-spring-700 text-white' : 'text-gray-700 hover:bg-gray-100'">{{ n }}</NuxtLink>
+          <NuxtLink v-if="page < pages" :to="{ ...locationFor(page + 1), hash: '#archive' }" class="p-2 font-medium text-spring-800">Next</NuxtLink>
+        </nav>
+      </section>
     </div>
   </div>
 </template>
+
+<style scoped>
+.filters :is(input, select) {
+  min-width: 0;
+  width: 100%;
+  height: 3rem;
+  padding-right: .875rem;
+  border: 1px solid #d1d5dc;
+  border-radius: .625rem;
+  background: white;
+}
+.filters select { padding-left: .875rem; }
+</style>

@@ -1,0 +1,1547 @@
+YouTube transcript
+Video ID: kuQZfRg1fGI
+Language: en
+Captions: auto-generated
+
+[0:00] [Music]
+[0:11] he
+[0:16] [Music]
+[0:50] he
+[0:53] [Music]
+[1:01] f
+[1:09] [Music]
+[1:17] [Music]
+[1:22] [Music]
+[1:35] [Music]
+[1:45] he
+[1:51] [Music]
+[1:58] [Music]
+[2:04] today is Monday October 7th and this is
+[2:07] spring office hour season 3 episode 33
+[2:10] Spring Cloud Oracle my name is Dan Vegas
+[2:13] Spring developer Advocate at broadcom
+[2:14] joined by my good friend and colleague
+[2:17] deshun Carter DeShaun how you doing
+[2:19] today I'm fantastic it is a great time
+[2:21] to be a spring developer and today is
+[2:24] like it's it's a little cold uh but it
+[2:26] gets cold in in the mornings and then it
+[2:29] warms up at night so in this like weird
+[2:30] spot of the year uh but uh one of our
+[2:33] colleagues another Dan said like it's
+[2:36] weird that we're still mowing the lawn
+[2:38] uh in October like yeah with the rain
+[2:40] and the Heat and the things and the
+[2:41] grass still growing uh but yeah I'll
+[2:44] take it it's been all over the place so
+[2:47] yeah I've had a a fun week we we had a
+[2:49] great conversation last week uh on build
+[2:51] packs I had a busy week last week how
+[2:54] was your week what were you up to uh it
+[2:56] has been busy right it I'm I'm coaching
+[2:57] football uh that's been fun but things
+[3:00] are kind of exciting in the spring
+[3:02] ecosystem in Springland so I'm I'm very
+[3:04] very busy I'm traveling a lot doing a
+[3:06] lot of customer stuff so yeah uh I've
+[3:08] already had several excuse me several
+[3:10] conversations this morning so things are
+[3:12] just they're they're great I love my
+[3:15] jobes it is it is a lot of fun um
+[3:18] somebody asked me the other day like you
+[3:20] are very busy you're doing a lot of
+[3:21] different things I'm like it doesn't
+[3:23] seem like work when you really uh get to
+[3:25] enjoy what you do so having fun with it
+[3:28] uh especially today we get to have
+[3:29] conversation uh with two very bright
+[3:32] people about a fun topic so I'm excited
+[3:35] about that uh and Devo started yeah so
+[3:37] devox is starting this week um good to
+[3:40] see some conferences kicking back up um
+[3:43] but yeah uh before we bring on our two
+[3:46] special guests we have two special
+[3:47] guests today that's exciting um I just
+[3:50] want to remind everyone this is a live
+[3:52] stream we do it every Monday from one to
+[3:54] two depending on uh guests and the topic
+[3:58] right uh if you are able to join us live
+[4:00] I see a lot of you here uh let us know
+[4:02] where you're joining from that'd be
+[4:04] great but if you're here this is a good
+[4:06] chance to get your questions in desan
+[4:08] part of this show is hey we're here to
+[4:10] answer your questions so if you have
+[4:11] questions about today's topic maybe not
+[4:14] about today's topic we'll see if we can
+[4:15] answer them um but if you can't get here
+[4:18] live you can always catch the replay on
+[4:19] the spring developer YouTube channel and
+[4:22] if you miss both of those and you just
+[4:24] like listening to us in your ears that's
+[4:27] also fine right we turn this into a
+[4:29] podcast this will get posted the day
+[4:31] after the live stream so you can go
+[4:32] ahead and catch this on a replay
+[4:34] wherever you get your podcast with that
+[4:37] toan I'm gonna bring on our two special
+[4:39] guests uh let's go ahead and bring them
+[4:41] to the stage Anders and Mark gentlemen
+[4:45] how are you doing today we made it great
+[4:49] this has been in the work for a while uh
+[4:51] I hang out with Mark quite a bit we we
+[4:53] have regular or semi-regular chats uh
+[4:56] and it's been awesome so yeah this is uh
+[4:59] we've been kind of wanting to do this
+[5:01] for a while and here we are I'm excited
+[5:03] about it yeah great to be here thanks
+[5:06] yeah before we get started uh if we can
+[5:08] go ahead and introduce you guys uh let
+[5:10] us know a little bit about what you do
+[5:12] maybe what you're here to talk about
+[5:14] today uh I'll start with you mark thanks
+[5:17] I'm Mark Nelson I um uh work at Oracle
+[5:21] um lead a team that works uh mostly on
+[5:23] Spring microservices kind of stuff so uh
+[5:27] we we have a project called uh spring
+[5:29] Cloud Oracle where we're creating a
+[5:32] bunch of you know starters and examples
+[5:34] and auto configuration both for Oracle
+[5:37] database and also for Oracle cloud
+[5:40] services uh to you know try and make it
+[5:42] easy for for customers who who use
+[5:44] Oracle and spring to to use them
+[5:46] together um awesome and as is in the
+[5:49] team so we'll go ahead introduce too
+[5:52] yeah go ahead Anders yeah so I'm Andrew
+[5:55] Swanson I work with Mark I'm a developer
+[5:58] evangelist and I do a a lot of different
+[6:00] spring stuff I do dabble and open source
+[6:02] projects my main goal is to connect
+[6:05] spring developers with Oracle
+[6:07] Technologies make them aware of them how
+[6:08] to use them how to use them
+[6:10] idiomatically in a way with their
+[6:12] apps yeah awesome so I think a good
+[6:16] place to kind of Kick this off to Sean
+[6:18] is we've talked about this before before
+[6:20] we even get into like the Oracle piece
+[6:22] of it spring Cloud at a high level what
+[6:25] are we doing with this project what is
+[6:26] it there for
+[6:31] desan spring Cloud yeah like connecting
+[6:34] to the clouds the the whole idea with
+[6:36] spring what we try to do is like provide
+[6:37] that abstraction so uh we've got spring
+[6:40] Cloud Oracle spring Cloud gcp spring
+[6:42] Cloud springcloud uh is it AWS I think
+[6:45] is what it's called but we have these
+[6:47] projects uh some parts are maintained uh
+[6:50] by the spring team I think most of them
+[6:52] are now maintained by the cloud
+[6:53] providers themselves and but the
+[6:55] abstraction is the same it allows me to
+[6:57] say hey I've got a spring boot app and
+[6:59] I'd like to connect to uh your database
+[7:01] please and spring Cloud the spring Cloud
+[7:04] projects uh are the ones that you would
+[7:06] use to yeah connect to the that database
+[7:09] in oracle's Cloud connect to a database
+[7:11] in gcb's cloud and have that consistent
+[7:13] way of delivering it starters ETA so all
+[7:18] right so that's kind of the spring Cloud
+[7:20] project as a whole uh Mark or Andrew you
+[7:22] can kind of kick us off but um
+[7:25] springcloud Oracle what is it like is it
+[7:27] it's not just hey I need to connect to
+[7:29] an Oracle database right it's so much
+[7:31] more than that so can you maybe give us
+[7:33] like a high level overview of what the
+[7:35] springcloud Oracle project
+[7:37] provides yeah so it's it's it's both for
+[7:40] database and for the cloud uh Services
+[7:42] OA cloud
+[7:43] services um so you know it's it's very
+[7:46] similar if you look at Spring Cloud as
+[7:48] Ur or AWS you notice they have you know
+[7:51] support for a bunch of services like
+[7:53] Qing and notifications and storage and
+[7:55] so on um and and also very often for the
+[7:59] ious database offerings that they have
+[8:01] on those clouds um and we've basically
+[8:03] done the same thing so you know we've uh
+[8:06] We've made it possible to access the
+[8:08] different different databases like
+[8:10] Oracle database no SQL um and a bunch of
+[8:13] the different uh cloud services so um
+[8:17] you know we have the email servers
+[8:19] functions uh generative Ai inferencing
+[8:22] and um bedding loggings notifications
+[8:26] queuing all the all the same kind of
+[8:27] stuff um so for each service we have a
+[8:30] starter um and a sample and uh almost
+[8:34] always I think always there's also Auto
+[8:36] configuration available U and we're
+[8:38] trying to make them as idiomatic as
+[8:41] possible um so you know they they feel
+[8:44] like you're using any other spring you
+[8:46] know uh starter and you have you can
+[8:48] figure them in the same way you use them
+[8:50] the same way all that kind of stuff this
+[8:52] is valuable I think for our our
+[8:54] community H and one of the things that I
+[8:58] guess one of our earliest conversations
+[9:00] like one of the things if I'm going into
+[9:02] uh the Oracle ecosystem uh and this was
+[9:05] on Anders I watched Anders video that he
+[9:07] put out maybe a week or so week or two
+[9:09] ago uh and uh UCP like that's kind of
+[9:13] like the a big value at I like easy
+[9:16] buttons uh and if I if I've started
+[9:19] something from start. spring.io I get
+[9:22] the Hikari uh connection exactly yeah
+[9:25] Pooler and it's the universal connection
+[9:28] pool right that's what UCP stands for
+[9:29] for that is one of those things that's
+[9:32] an easy change to take my spring app and
+[9:36] give it all the benefits of Oracle tell
+[9:38] me a little bit more about the UCP and
+[9:41] why I might want to do that yeah so
+[9:43] Hikari is going to work for a lot of use
+[9:46] cases and that's the reason why it's the
+[9:47] default in Spring but the reason why you
+[9:51] want might want to use a different
+[9:52] connection pool is you want to take
+[9:53] advantage of those more advanced
+[9:55] features of Oracle database that are
+[9:56] database specific so there's different
+[9:58] things like sharding or rack that are
+[10:00] built into that UCP connection pool so
+[10:03] if you're using that you're going to be
+[10:04] able to take advantage over those
+[10:06] features and it's going to help your app
+[10:08] maybe scale beyond what you're used to
+[10:11] you said two things there that uh I want
+[10:13] to ask more sharding you said sharding
+[10:16] or
+[10:17] rack yeah Mark do you want to talk about
+[10:20] this yeah so um sharding is is like
+[10:23] other databases like you can run article
+[10:25] in in multiple shards maybe in different
+[10:28] data centers or different regions
+[10:30] um and you know you can distribute the
+[10:33] data based on some kind of Shing you
+[10:35] know algorithm like maybe you keep all
+[10:36] the your you know West Coast customers
+[10:39] in a California Data Center and your
+[10:40] East Coast customers in say in Austin or
+[10:43] Ashburn or whatever data center so the
+[10:45] same same concept that you'd be familiar
+[10:47] with any other uh sharing database
+[10:50] Oracle supports as well in fact we did
+[10:53] uh we contributed jdbc shutting support
+[10:55] into spring jdbc 6.1 I think awesome
+[11:01] fantastic that's cool one of the things
+[11:03] we talk about is like the defaults are
+[11:04] great to get out the door uh but for
+[11:08] every like the the spring data tier like
+[11:10] hey we get the 90% of the functionality
+[11:13] that's the same but it's that 10% when I
+[11:16] switch between data stores is that 10%
+[11:18] of the advanced features those are the
+[11:19] reasons why I switched I would like to
+[11:21] take advantage of those please and one
+[11:24] of the things that that I I'm faced with
+[11:27] right now with a couple of customers is
+[11:29] they take the defaults and then they go
+[11:31] to production like well the defaults
+[11:32] like we we didn't change anything this
+[11:34] should work until right the the right
+[11:37] answer changes over time and this is one
+[11:39] of those interesting things is like hey
+[11:42] if you're using Oracle uh you might want
+[11:44] to consider it's it's that easy it's an
+[11:46] easy button to change to be able to one
+[11:49] take advantage of some of these other
+[11:51] capabilities but then two also the
+[11:53] defaults are configured specifically for
+[11:56] Oracle yeah and one of the big things in
+[11:58] you see CP for me is is the high
+[12:01] availability features so if you if you
+[12:03] are running like active passive
+[12:05] databases and you have a like a fail
+[12:07] over like say your data center loses
+[12:09] power you fail over to your other data
+[12:11] center uh if you have a UCP connection
+[12:13] it will actually move across to the new
+[12:15] database without the application
+[12:17] experiencing an outage uh which is great
+[12:20] so you know some of the you know a lot
+[12:23] of a lot of customers who are or a lot
+[12:25] of users who who are using article you
+[12:28] know in their on environments do have
+[12:30] those kind of high available High excuse
+[12:33] me highly available configurations with
+[12:35] multiple um database clusters uh in
+[12:39] different data centers and they want to
+[12:40] take advantage of those kinds of
+[12:41] features you know they want to be able
+[12:43] to have the application continue
+[12:45] operating if if there's a problem
+[12:47] without experiencing an outage so um you
+[12:50] know that that for me is one of the big
+[12:52] big reasons to think about maybe using
+[12:54] UCP um in your applications I'm a big
+[12:58] fan of not getting phone calls on the
+[12:59] weekend I don't know about you but I I
+[13:01] love not getting phone calls about hey
+[13:04] things fell over or things broke uh so
+[13:07] that's great so what else uh it's fairly
+[13:10] easy to switch over to ucp2 you can
+[13:13] include our UCP starter in your spring
+[13:16] application and then change your
+[13:17] connection pooling class to that UCP
+[13:20] pooling and then your data source being
+[13:22] you're using in your jdbc connections is
+[13:24] going to be that UCP pooling beam so
+[13:27] it's very easy to switch over over and
+[13:29] try it out if you
+[13:30] want so I guess one of the questions I
+[13:34] would have is if I'm kicking off a new
+[13:36] project how do I get started with
+[13:38] springcloud Oracle how do I include the
+[13:40] bits that I need to include depending on
+[13:42] what I'm using maybe I'm using a
+[13:44] database maybe I'm using some of the
+[13:46] Oracle oci Services how can I kind of
+[13:49] get started or get up and running with
+[13:51] it
+[13:53] yeah uh great place to start is to go to
+[13:56] our springcloud Oracle GitHub page where
+[13:59] we have all of our different database
+[14:00] starters all our oci starters there and
+[14:03] in each module we've included a sample
+[14:06] that has a maven pal example of what you
+[14:10] would need to do if you're building an
+[14:11] application using these because these
+[14:13] sample applications function just
+[14:14] similar to a very simple Dev
+[14:17] application um and that's going to have
+[14:19] the dependencies it's going to show you
+[14:20] how to wire things up with your
+[14:22] application properties get connected to
+[14:24] oci use UCP or any of our other
+[14:27] starters so that that's a great way to
+[14:29] get started we also have quite a few
+[14:32] samples that we've been blogging about
+[14:35] on medium I'm trying to get started with
+[14:37] more videos on YouTube and find new ways
+[14:39] to reach people and get get people
+[14:41] started with these things yeah samples
+[14:43] are a great way because if I can go
+[14:44] ahead and look at an example project I
+[14:46] can usually kind of between that and
+[14:48] some documentation I can kind of figure
+[14:50] out where where I need to go um so
+[14:53] another I guess another question I would
+[14:55] have is um say my company's using Oracle
+[14:59] obviously Oracle is used everywhere it's
+[15:01] a huge huge database vender but what
+[15:04] about if I wanted to get just a uh like
+[15:07] an MVP project on my local machine I
+[15:10] know that using Oracle in the past just
+[15:12] for like local development or for like a
+[15:13] test container integration was probably
+[15:16] a little bit harder seems like it's a
+[15:18] lot easier these days can I can I use
+[15:20] just like a local instance of an Oracle
+[15:22] database so I can run it on my local
+[15:25] development machine this this is one of
+[15:27] my favorite things that's come out with
+[15:29] Oracle database to ease that sort of
+[15:31] developer barriers that have been there
+[15:33] in the past Y and with our 23 AI most
+[15:37] recent release of Oracle database we
+[15:38] have a free image there's various ways
+[15:41] to use database free now like you can
+[15:43] run it in the cloud for free on free
+[15:45] tier yep you can download a free
+[15:46] executable or you can run a container
+[15:49] and it's you know it's definitely not a
+[15:51] lightweight container like you need a a
+[15:53] decent amount of memory because it is
+[15:54] Oracle database but it runs awesome on
+[15:57] your machine you can run it with test
+[15:59] containers and in every sample example
+[16:02] kind of thing I do I illustrate this
+[16:04] with test containers so it's using
+[16:06] database in your spring boot test yeah
+[16:09] just like you would do with any other
+[16:11] type of containerized test yeah if it
+[16:14] runs sure I if it runs in a if it runs
+[16:18] in a container I imagine I haven't tried
+[16:20] this yet but I imagine I can use this
+[16:22] with springs Docker compos support so I
+[16:25] can just declare it as a service when my
+[16:27] spring application starts up that image
+[16:30] starts up and I'm ready to go and that
+[16:32] that makes things so much easier for
+[16:34] me
+[16:36] hav start is great like you can there's
+[16:38] an image U called there's a version of
+[16:40] the image called fast start which will
+[16:43] you know for me it starts in about 7
+[16:45] seconds or so on on my machine which is
+[16:48] like it's maybe too slow for a unit test
+[16:50] but if you're like running integration
+[16:52] tests
+[16:54] that's yeah and if you're using Docker
+[16:56] compos support in Spring you can say you
+[16:58] can set a property to say start only
+[17:01] instead of start and stop so you don't
+[17:02] have to do that every single time um and
+[17:04] again that makes development life so
+[17:06] much easier I think so
+[17:08] and with with liquid Bas too so you like
+[17:12] you don't have to worry about dirtying
+[17:13] the context or restarting it or anything
+[17:15] you can like yep have your tests go and
+[17:17] create schemas or or reference data or
+[17:19] whatever you need and that sort of stuff
+[17:21] so um know Anders you said a few things
+[17:26] there that I wanted to to touch on first
+[17:28] of all you talked
+[17:29] hey we have the free image but then you
+[17:31] mentioned the free tier and I I I tell
+[17:33] everybody uh Oracle Cloud's free tier is
+[17:38] hands down Far and Away the most
+[17:40] generous free tier that you could
+[17:43] possibly find it is absolutely amazing
+[17:46] and I just want to like share that like
+[17:48] you can go and get an oracle instance
+[17:51] running in Oracle Cloud so not just like
+[17:53] hey generous freeer it's not just one
+[17:55] you can get two serverless autonomous
+[17:57] database instances in your free Cloud
+[17:59] trial oh my goodness wow that is pretty
+[18:02] cool serverless yeah I would highly
+[18:05] recommend if you haven't checked it out
+[18:06] go to the free tier signup page and just
+[18:11] check and look at those always free
+[18:13] services so now instead of having to
+[18:16] run instead of having to run that
+[18:18] container locally I can just hook up to
+[18:21] the service that's out there in the
+[18:22] cloud if you have some sort of
+[18:24] integration test that you don't want to
+[18:26] be spinning up containers all the time
+[18:28] you can hook it up to an ADB autonomous
+[18:30] database instance in the cloud awesome
+[18:33] our friend Jonas's in the comments he
+[18:35] says I can confirm I love Oracle
+[18:38] oci like that's awesome yeah it's
+[18:42] another great thing in oci is in the in
+[18:44] the always free like in the free tier uh
+[18:47] you get to use uh Amper arm or irm
+[18:51] images um we and we've just actually
+[18:54] released Oracle on irm as well that that
+[18:57] was my next question I was going to ask
+[18:58] talked about hey I've got a free image
+[19:00] that I can do thank you thank you like
+[19:03] so I can I can run Oracle on an arm
+[19:06] processor y yes it's more than more than
+[19:10] sufficient I would say I think it's four
+[19:12] ocus Mark and 20 gigabytes of memory
+[19:16] which is way more than you would need
+[19:19] that's
+[19:20] amazing so we talked about databases but
+[19:24] then now if I'm on like the free tier
+[19:26] the oci services then can start to
+[19:29] incorporate some of these other services
+[19:30] right like I'm not just talking to a
+[19:32] database maybe I need to do event
+[19:35] streaming or something you know we
+[19:36] talked about venting a couple weeks ago
+[19:39] um what is what are some of the more
+[19:40] popular services that that folks are
+[19:42] using that I might start to reach
+[19:45] for so I think I think two of the really
+[19:48] interesting ones for me are are storage
+[19:50] and Vault um and then like people people
+[19:53] do obviously use you know uh events and
+[19:56] notifications and logging and stuff as
+[19:58] well
+[19:59] um but storage the storage one is
+[20:01] interesting um and's actually set it up
+[20:04] so that you can use an object store
+[20:07] bucket or like an object in in the
+[20:09] object storage as um a resource a spring
+[20:13] resource provider um and you can use
+[20:17] like a secret in the vault as a property
+[20:19] source for spring so you know you're
+[20:22] spring it up you can say you know get
+[20:25] the value from from a directly from a
+[20:27] vault secret which is I think is really
+[20:29] exciting yeah so so with the object
+[20:32] storage integration there if you provide
+[20:34] a value annotation with the URL to your
+[20:37] object in a bucket that field in your
+[20:41] class becomes a spring resource for that
+[20:45] object awesome which is pretty handly
+[20:47] for reading that data down and accessing
+[20:49] it dynamically without having to preload
+[20:51] it or you know something like
+[20:54] that the Vault setup is for spring
+[20:58] property sources so with the spring
+[21:01] environment postprocessor it goes out to
+[21:05] oci takes that list of vaults you can
+[21:07] have one or more vaults in your property
+[21:09] Source list read the secrets from those
+[21:11] and inject them into the spring context
+[21:14] and then there's also a refresh interval
+[21:16] if those Secrets change we can refresh
+[21:18] it on some configurable
+[21:20] timeout so it also sound like oh go
+[21:24] ahead I was going to say that the other
+[21:26] service that's probably really popular
+[21:27] right now is the generative
+[21:29] service oh yeah now you're talking my
+[21:31] language me more yeah so um we we have a
+[21:36] service uh that provides inferencing and
+[21:39] embedding uh with a number of uh
+[21:42] different models um there's a playground
+[21:45] which which lets you use them for free
+[21:47] so you can go and like play with the
+[21:49] models and adjust you know the
+[21:50] temperature and the top K and all the
+[21:52] parameters and like that sort of stuff
+[21:54] uh it'll autogenerate code for you to
+[21:56] show you how to um you know
+[21:59] included in a Java or python
+[22:02] application um and you know we uh did
+[22:06] Oracle made a contribution to Spring AI
+[22:08] to add Vector store support for Oracle
+[22:13] awesome yeah Oracle has vectors as a
+[22:16] native data type in the 23 AI version um
+[22:20] actually we changed the name we used the
+[22:22] C suffix before so the last version was
+[22:25] 19c the we changed it to AI because the
+[22:28] blood the vector store and AI stuff is
+[22:30] like the you know one of the biggest
+[22:32] features in the new version of the
+[22:34] database alongside with all the Json
+[22:36] collection stuff um so we had ve Vector
+[22:40] store support we added to Spring AI
+[22:42] which is great so in a spring AI
+[22:44] application you can you can build a rag
+[22:46] chatbot you know um create all your
+[22:48] embeddings store the victors in article
+[22:51] and use that as your as your Vic store
+[22:53] to um you know find a do a similarity
+[22:56] search and find documents and stuff that
+[22:58] me your prompt for uh for asking
+[23:00] questions to a to an
+[23:03] LOM yeah and I can imagine um secur top
+[23:06] of mine there so I know a lot of
+[23:08] customers that we are talking to like
+[23:10] hey we want to provide some of these
+[23:13] features these AI features uh being able
+[23:15] to do rag you know where am I storing my
+[23:17] information it's got to be secure so um
+[23:21] that that sounds like a really great
+[23:22] option and yeah we talk about spring AI
+[23:24] all the time uh if you're not familiar
+[23:27] with kind of vectors Rags you know
+[23:29] Vector databases are a way to to store
+[23:32] information in a vector format but you
+[23:34] also need the embeddings to be able to
+[23:36] like take your documents and break them
+[23:37] down into those uh store them in those
+[23:39] Vector stores so it sounds like if
+[23:42] you're using spring Ai and you want to
+[23:44] take advantage of that with Oracle
+[23:46] everything is there uh for you to to to
+[23:49] get started quickly so that's
+[23:51] awesome yeah you if you have a bunch of
+[23:54] other like business data that's already
+[23:56] sitting an oracle you
+[23:59] queries you have Jason collections or
+[24:01] whatever you can combine them with
+[24:02] Vector search like in the same query
+[24:05] that so you have to move your data
+[24:07] around wait tell me that say that one
+[24:09] more time yeah yeah Mark say that one
+[24:12] more time so the Victor Victor support
+[24:14] is just like another data type so you
+[24:16] can combine if you're like writing an
+[24:18] SQL query with relational data or if
+[24:21] you're doing like a a Json query like a
+[24:23] graphql query against a Json collection
+[24:25] or something like that you can combine
+[24:27] those with Vector search like a vector
+[24:29] similarity search so you could say like
+[24:32] go and get me you know XY Z from this
+[24:34] table but also find the things that are
+[24:35] similar to you know whatever based on
+[24:38] vectors in in in a single query which is
+[24:41] which is pretty neat I think like one of
+[24:44] the questions we get a lot from
+[24:45] customers is like hey I have a lot of
+[24:47] data sitting in a database somewhere how
+[24:50] can I make that available to my AI
+[24:52] applications so if I have a bunch of
+[24:54] data in an Oracle database right now are
+[24:57] you saying we can easily query that as
+[25:00] well as whatever is in our Vector
+[25:01] database or can we move that over to a
+[25:03] vector database uh what's kind of H how
+[25:07] would we approach that you can you can
+[25:09] combine the vector search and and any
+[25:11] other kind of query in a single query so
+[25:15] you know like you might want to like do
+[25:16] a vector search to find things that are
+[25:18] similar and then use those results to go
+[25:20] and query some table to look up some you
+[25:23] know Associated data or something like
+[25:25] that for example or query a Json
+[25:27] collection to find douments that are
+[25:28] related to the things that you found in
+[25:30] your Victor search um that sort of thing
+[25:34] so you know agents agents or a agentic
+[25:37] stuff is like uh where a lot of interest
+[25:41] like you could imagine building a chat
+[25:42] bar with a rag with a you know people
+[25:44] could come and ask like say you're Bank
+[25:46] you know what kind of account can I open
+[25:48] or you know what's the fee for a
+[25:50] checking account or whatever but then
+[25:52] they might want to say hey did my check
+[25:53] clear right and you can imagine an agent
+[25:56] going and talking to your database and
+[25:57] looking up
+[25:58] that information for them and and like
+[26:01] you know doing doing queries to the
+[26:02] database to get data and and and talking
+[26:05] with the user which is it's pretty cool
+[26:07] so yeah that's
+[26:09] awesome yeah and I know spring AI is
+[26:12] starting to like move in that agent
+[26:13] everyone's doing agent stuff now that's
+[26:15] like the new cool thing so yeah we're
+[26:17] excited about that well things move so
+[26:21] fast uh and it's it's hard to keep up I
+[26:24] I know that mine uh my demos my things
+[26:27] haven't kept up uh mine are still on uh
+[26:30] M1 most of them are still on M1 and I
+[26:32] need to upgrade them uh but M3 is uh if
+[26:35] it's not released today it's right
+[26:36] around the corner uh things are moving
+[26:39] fast is spring Cloud uh set up is there
+[26:43] a starter that's going to make it easy
+[26:45] for me to work with spring
+[26:47] AI so there is a starter in Spring AI
+[26:51] for Vector store fantastic um so you can
+[26:55] go to Spring AI to get that starter and
+[26:56] it'll pull in your like ojdbc kind of
+[26:59] Oracle database dependencies the spring
+[27:01] AI interfaces so when you put a vector
+[27:04] store Bean into your app you get Oracle
+[27:06] database set up for
+[27:08] you we did I think we also upstreamed
+[27:11] correct me if I'm wrong generative AI
+[27:13] service for I just checked in a poqu for
+[27:19] the embedding service and then I have
+[27:22] the chat service kind of on Deck so
+[27:24] there'll be a sort of full featured
+[27:26] Oracle support there for the oci side in
+[27:28] terms of the generative AI services in
+[27:30] the cloud as well as the Oracle database
+[27:33] Vector store yeah if you're on start
+[27:35] that spring.io I just checked you can go
+[27:37] to dependencies and pull down Oracle
+[27:39] Vector database and it says spring AI
+[27:41] Vector database support for Oracle
+[27:43] enable storing indexing searching Vector
+[27:45] embeddings in Oracle database 23 AI so
+[27:50] yeah that's right there from the the
+[27:51] spring initial that's great to see our
+[27:53] friend Simon Says spring documentation
+[27:56] to so you can
+[28:00] Ander in your application whatever get
+[28:04] that cool soda support what's soda Simon
+[28:08] I don't know what soda is it stands for
+[28:11] simple
+[28:12] object simp simple Oracle document
+[28:15] access or something like that I think I
+[28:17] think you're
+[28:19] right basically lets you access like a
+[28:22] documents it's like uh so Oracle has
+[28:25] like lots of different data types not
+[28:26] just relational like it's also has Json
+[28:28] like has graphs it has text it has
+[28:32] all kinds of vectors all kinds of stuff
+[28:35] right so the Json support has been there
+[28:36] for a long time right like been there
+[28:38] for a long time so soda is like an is
+[28:40] Oracles API we also support the
+[28:43] API um and we also the other big thing
+[28:45] in 23 AI is the we have like native Json
+[28:49] collections uh and something that we
+[28:51] call Json relational Duality views which
+[28:54] is really
+[28:56] interesting that was a mouthful for
+[28:58] first of all it lets you it lets you
+[29:01] separate the way the data is stored from
+[29:03] the way that you access the data so you
+[29:06] can store your data in relational tables
+[29:08] like you like people have been doing for
+[29:10] decades you can create a view over the
+[29:13] tables using graphql that makes them
+[29:17] appear like a Jason document so you can
+[29:19] pull pieces from multiple tables and all
+[29:20] that kind of stuff and then as a
+[29:23] developer you can just access you can do
+[29:25] gets inputs and stuff on the Json
+[29:26] document so to you can update the Json
+[29:29] document and the database will figure
+[29:31] out what it has to do to go and update
+[29:33] relational tables so you don't get all
+[29:36] the duplication and everything that you
+[29:37] get when you're storing Json documents
+[29:40] because it is still a normalized data
+[29:42] structure in the back end right but you
+[29:44] you don't have to as a developer you
+[29:45] don't have to know about Json and normal
+[29:47] sorry SQL and normalization of that you
+[29:50] can just deal with with Json documents
+[29:51] which is Supernatural and easy um we do
+[29:55] also have native Json support so you
+[29:57] like you don't have have to store them
+[29:58] in relational you can just store them as
+[30:00] Jason documents as well yeah but you
+[30:03] know for people like Desa I know like
+[30:05] you you really care about people who
+[30:07] have systems that they've had for many
+[30:09] years and they have to update them and
+[30:11] you know enhance them and integrate and
+[30:13] that I think this is like a this is a
+[30:15] fantastic Innovation because all that
+[30:17] data that people have got sitting in
+[30:19] relational tables you can just make it
+[30:21] available to develop to developers in
+[30:23] like in in in Json you know and and un
+[30:28] lock the value of all that data that you
+[30:29] you have sitting there so uh it's a
+[30:32] great feature and we have starters
+[30:33] available for that as well so that you
+[30:34] just plug it in um I'm hearing a lot of
+[30:37] really cool things there there's a lot
+[30:40] of toys here uh to play with and I know
+[30:43] there's a lot of starters and I actually
+[30:46] uh that there's an email starter like
+[30:48] I'm not sure if this is like a well I
+[30:51] will say I've not used uh the other
+[30:55] clouds as my email I've not done that uh
+[30:59] but then I get a a spring starter uh for
+[31:03] Oracle uh oci email uh I was intrigued
+[31:06] by that is this is this popular is this
+[31:08] a high demand is this a high value ad in
+[31:11] Oracle
+[31:12] Cloud I
+[31:14] mean by like applications like SAS
+[31:17] applications customers who need to send
+[31:19] out emails you know about stuff to
+[31:22] people um and the other place I've seen
+[31:25] it used is like in like ath flows and
+[31:28] that sort of thing like I forgot my
+[31:30] password yeah yeah that's cool I mean I
+[31:34] I like having just one less thing to
+[31:36] configure one less third party to
+[31:38] configure if I'm on orle cloud and I can
+[31:40] you know deliver my email there like
+[31:42] fantastic love it uh and maybe more than
+[31:45] I should I should I shouldn't be that
+[31:47] surprised about a a starter for
+[31:50] email it it gives you the the simple
+[31:53] mail sender and the Java mail sender
+[31:55] beans right which are part of that sort
+[31:58] of spring mail API configured with the
+[32:00] oci cloud
+[32:02] authentication right on awesome um
+[32:05] Andrew you mentioned earlier that you
+[32:06] just did a video desan said he watched
+[32:09] it I have not watched it yet uh where
+[32:11] can I find these videos I want to make
+[32:12] sure I get a link in here so that
+[32:13] everybody can watch them yeah I'll so
+[32:15] that I can
+[32:17] watch it's sort of a tour of the spring
+[32:20] Cloud Oracle GitHub repository perfect
+[32:23] that be a great place to start offer
+[32:25] there yeah yep got it
+[32:28] so um part of like spring cloud in
+[32:32] general and it looks like spring Cloud
+[32:34] Oracle kind of uh supports this is like
+[32:37] using the different pieces of spring
+[32:39] Cloud so like if I wanted to use uh
+[32:42] springcloud config for C centralized
+[32:44] like configuration uh it sounds like
+[32:47] that spring Cloud Oracle would would
+[32:49] support things like configuration
+[32:51] Management Service Discovery client side
+[32:54] load balancing all the things we' kind
+[32:56] of expect in like Cloud applications is
+[32:58] that correct
+[33:00] yep we're trying to make it as idiomatic
+[33:03] as possible um so some of the some of
+[33:05] the earlier stuff that we have is is not
+[33:08] quite as Ematic as we would like it to
+[33:10] be but we've been we've been working
+[33:11] through in particular adopting the
+[33:14] template pattern like you know you have
+[33:16] a jdbc template JS template all that
+[33:18] kind of stuff um so you know for some of
+[33:21] the services like say the queuing
+[33:23] service we want to have like a que queue
+[33:25] template you know and follow that same
+[33:27] patter so that it's natural and you
+[33:29] don't have to like go read the
+[33:30] documentation and figure out how I use
+[33:32] this thing because it's sort of the p
+[33:34] right that's nice yeah who's got time to
+[33:37] read documentation yeah I do I love
+[33:39] reading
+[33:41] doc uh but I want to go back Mark we've
+[33:44] had this conversation uh one of the
+[33:47] things we talked about uh I'm a big fan
+[33:48] of the Springs ey did we ever do
+[33:50] anything with the spring SEI um
+[33:53] repository and the
+[33:55] samples yeah we have one uh we have a
+[33:58] project catalog in here in Spring Cloud
+[34:00] article we only have one project
+[34:02] template so far which is for our our
+[34:04] backend uh product which let you run
+[34:06] spring boot applications in oci or
+[34:10] assure or on Prem um and we're expanding
+[34:13] that to Amazon and Google Now based on
+[34:16] uh recent announcements a couple of
+[34:18] weeks ago at um Oracle Cloud World um
+[34:22] Larry Ellison announced that we would
+[34:23] make Oracle available on um Amazon and
+[34:27] Google in addition to aure an oracle oh
+[34:29] wow our autonomous database so now that
+[34:32] that's all you know announced and
+[34:34] official we're expanding the support
+[34:36] across those as well I saw a question
+[34:39] before about Amazon IDs and that sort of
+[34:41] thing so you know one of the things
+[34:42] we're looking at is is U working with
+[34:45] those other Cloud providers to um you
+[34:49] know see if the stats that they have
+[34:51] already cover using article in their
+[34:52] environments or if they need any uh any
+[34:55] help or contributions or that sort of
+[34:57] stuff as well um so yeah we're we're
+[35:00] we're working through that to make it we
+[35:02] want to make it as easy as possible for
+[35:03] you to use it whichever whichever Cloud
+[35:05] you choose to run it on deshaan I want
+[35:07] to unpack that a little bit in case
+[35:09] somebody doesn't know what you just said
+[35:11] what what is spring CLI what are these
+[35:13] project templates and what were you and
+[35:15] Mark talking about working on there um
+[35:17] so spring CI has this idea of a project
+[35:19] catalog so if if I'm working on
+[35:22] something uh in in our org and I want to
+[35:25] have some examples some reference
+[35:27] implement ations of how to use something
+[35:29] specifically I can pull down an example
+[35:31] from a project catalog uh so I I know I
+[35:34] saw that we had the samples here uh and
+[35:36] one of the things we talked about in the
+[35:38] past was like having a a spring Cloud
+[35:41] Oracle project catalog where I could
+[35:43] just add that catalog if I'm a spring
+[35:44] developer I can add the spring Cloud
+[35:46] Oracle catalog to my CLI and then I can
+[35:49] say something like uh spring boot ad uh
+[35:52] spring Cloud Oracle starter Vault and it
+[35:55] would give me a reference implementation
+[35:58] based on that sample or I could create a
+[35:59] new one based on that sample and be able
+[36:01] to connect to it automatically so
+[36:03] similar to having like a start.
+[36:05] spring.io experience uh but getting
+[36:07] instead of just like the
+[36:09] dependencies uh I would have
+[36:11] dependencies and I'd have some example
+[36:13] code starter code and i' I've heard you
+[36:16] refer to this as like the spring
+[36:18] initializer Plus+ right it's not just
+[36:20] the starter code the but it it's not
+[36:23] just the boilerplate starting code it
+[36:26] actually has like starting code in there
+[36:28] that hey maybe this is how we do things
+[36:30] in our
+[36:31] organization um but at least for this
+[36:33] like the spring Cloud Oracle starters
+[36:35] it's good because you can add not just
+[36:37] for us but for for any kind of project
+[36:39] you can create your own right it's good
+[36:40] because you can add you can add code and
+[36:43] you can add config and you can add
+[36:45] comments like a lot more stuff than like
+[36:47] if you create if you put something in in
+[36:50] uh spring initializer you really can
+[36:51] only play with dependencies and there's
+[36:53] a few other things you do like but you
+[36:55] know
+[36:56] it's there's a defined scope of what
+[36:58] you're allowed to to mess with so the
+[37:01] the project templates are great like
+[37:02] we're we're working on adding more like
+[37:04] you could imagine say you have a project
+[37:05] template that that will already is
+[37:07] configured with test containers to start
+[37:09] up a datase for you it has a vector
+[37:11] store
+[37:12] nice blah blah blah and Sample code for
+[37:16] like a chat and a simple Rag and
+[37:17] comments all the way through to explain
+[37:19] what's happening and you
+[37:22] know your samples your samples catalog
+[37:24] here like that's a great like hey I want
+[37:26] to do uh you know spring boot New
+[37:29] springcloud oci Gen AI sample and it'll
+[37:32] give me all the code uh that's updated
+[37:34] as the current release is because it's
+[37:36] pulling down from your GitHub repository
+[37:38] uh so I can get started and the cool
+[37:40] thing is uh I'm a big fan of what you
+[37:42] guys are doing I can literally make my
+[37:44] own project catalog point it to the ones
+[37:48] the the repositories that I support that
+[37:50] I'm a fan of that I'm going to allow to
+[37:52] go to production in my organization and
+[37:54] I could point a private catalog to the
+[37:56] ADB s Le the email sample the function
+[37:59] sample and the J sample and I can make
+[38:01] that available to my team to my orc yep
+[38:05] it's kind of like a it's kind of like a
+[38:07] getting started guide but I don't have
+[38:08] to write any code I just get the code
+[38:10] and then I can read through it and run
+[38:12] it right away uh it kind of gives me
+[38:14] that jump start on on creating a project
+[38:16] right and if I combine projects so and
+[38:18] this all started you know Dr Mark poock
+[38:21] did this uh and for the spring team it
+[38:23] all started based on the spring samples
+[38:26] right our little started uh with jpa uh
+[38:29] build a Rest full endpoint Etc uh but he
+[38:33] made it so that you could combine
+[38:34] projects so if I combine the the email
+[38:37] example and the function sample it'll
+[38:39] actually pull the readme docs so that
+[38:41] you get the documentation from the
+[38:43] repository in your project so you can
+[38:45] that's really cool not just like start a
+[38:47] project but you can start it and read
+[38:48] about it you know once you get started
+[38:50] so I'm a big fan of it i' love to see
+[38:53] that is really cool yeah yeah I'd love
+[38:56] to see us to entry there for getting
+[38:59] started from reading the docs to getting
+[39:01] the working app with the guard guard
+[39:04] rails to get you
+[39:05] started yeah sometimes like I always use
+[39:08] I always do the same things like I go to
+[39:10] initialize and I grab blah blah
+[39:12] blah but then I always go into the same
+[39:15] kind of setup config I point it to my UA
+[39:17] server blah blah blah you know you can
+[39:20] just create a template and like automate
+[39:21] all of that so you have to do it over
+[39:22] and over again every time you project
+[39:26] and I think like I used to the other way
+[39:27] it was like all right let me go read all
+[39:29] the docs then go through a guide try to
+[39:31] create a sample I'd much rather create a
+[39:33] sample run it see it work and then go
+[39:36] all right now let me I don't understand
+[39:37] this piece let me go read the docks for
+[39:39] that piece not everything that I just
+[39:40] did right so yeah I think it's a great
+[39:43] way to get up and rain it's one of the
+[39:44] things that it just seems like the
+[39:47] spring team has done a good job of uh
+[39:49] and you guys are contributing like this
+[39:51] idea that we want to make it as easy as
+[39:54] possible to get you to production to get
+[39:56] your work to production
+[39:58] and we want to make it easy to start
+[39:59] instead of like oh yeah once you get all
+[40:01] the things in place then yeah we'll
+[40:02] we'll bu the code but it be a whole lot
+[40:04] easier to have things in place I don't
+[40:06] know if you know this DeShaun but
+[40:08] developers at least that I've run across
+[40:10] they're very smart they're also very
+[40:12] lazy like we don't want to go through
+[40:14] and manually do all this stuff nobody
+[40:16] nobody does I like getting to production
+[40:19] uh yeah if you can look at some code
+[40:22] that you know it works because that's
+[40:24] the problem like you read you read an
+[40:26] article or a blog or a video you go like
+[40:28] well does this still work
+[40:31] or is there like one little piece
+[40:33] missing that I'm not going to be able to
+[40:34] actually this you know I like it if you
+[40:37] know it works and you can run it and see
+[40:39] it working yourself then you can start
+[40:41] picking it apart and understanding how
+[40:43] it works yeah and there is nothing more
+[40:45] frustrating than going through like a
+[40:47] blog post and go okay I'm gonna do this
+[40:48] and then you go through every step and
+[40:50] it doesn't work and you're like ah what
+[40:51] the heck what did I do wrong turns out
+[40:53] like something's outdated or something
+[40:55] right my Pi is when when they you know
+[40:58] code samples without the import
+[41:00] statements you're like what is
+[41:06] this which property is this yep uh
+[41:11] another thing that we've talked about in
+[41:12] the past and and and I it's in my head
+[41:15] but I I don't know that we followed up
+[41:17] on it this idea like hey I've got stuff
+[41:19] that's running with hakari and you know
+[41:22] I'm a big fan of open rewri we talked
+[41:24] about like hey uh wouldn't it be nice to
+[41:26] have a recipe that
+[41:27] allows me to go from hakari over to UCP
+[41:30] has that gone anywhere I feel like I saw
+[41:32] literally like the top of our road map
+[41:35] in
+[41:36] our that's amazing I'd be doing it now
+[41:39] if I wasn't here talking to you okay
+[41:41] sounds great all right well we gotta go
+[41:43] then that was so so we'll have a
+[41:46] follow-up show when that's done uh
+[41:48] because this idea this is another thing
+[41:50] like that we have this ecosystem uh that
+[41:54] it it demands more from uh the
+[41:57] Frameworks from the cloud providers it
+[41:59] demands more uh from the the marketplace
+[42:03] right these workloads that have been
+[42:04] running and production that have been
+[42:06] making company money or saving company
+[42:07] money or whatever they demand more they
+[42:10] need care and feeding and making small
+[42:13] changes like upgrading your Java version
+[42:16] like upgrading your spring boot version
+[42:18] like upgrading your uh connection buing
+[42:22] these are small changes that can have
+[42:23] massive results and when you have more
+[42:26] than five applications running
+[42:28] production those little things add up to
+[42:30] huge value and a competitive you know
+[42:35] the advantage when you get I've got a
+[42:37] new one for you I I was at a customer
+[42:39] last week and I told was were talking
+[42:40] about this um they had a Java 23 up
+[42:44] update and there's there's a a switch in
+[42:47] the garbage collector in Java 23 which I
+[42:49] just learned about which which makes
+[42:52] apps about 10% faster and I know like
+[42:55] you know you have that presentation
+[42:56] where you go through like you can do
+[42:57] this it cost you zero time and effort
+[42:59] and you you get like x% performance
+[43:02] Improvement like upgrading from java 8
+[43:04] to 11 or something or to 278 or
+[43:07] something I was the example you like
+[43:09] it's another little thing like that I
+[43:11] have dozens of those and this is another
+[43:12] one right it wouldn't be nice to be able
+[43:14] to show like oh here's hakari from to
+[43:16] UCP right just I like having those
+[43:19] examples that that it does a few things
+[43:22] right I'm mostly talking to developers
+[43:24] uh but developers like to like show
+[43:26] their work uh and sometimes they don't
+[43:28] sometimes they don't like to toot their
+[43:29] own horn but if we can make it easy for
+[43:31] them to show their work toot their own
+[43:33] horn get massive results what I don't
+[43:35] want is I don't want somebody watching
+[43:37] the show uh that's using a car I don't
+[43:39] want them to go and make that change
+[43:41] give their company massive performance
+[43:43] Improvement benefit and nobody knows why
+[43:46] I want one of the things I want
+[43:48] developers to do that change but also
+[43:51] measure the difference so that's one of
+[43:53] the things I try to show is like you can
+[43:54] measure the difference and show it
+[43:56] because if you get you know a a 10%
+[43:59] Improvement you know overnight from
+[44:01] making this one small code change in my
+[44:03] workc me and Dan we'll get a nicely
+[44:05] written email if we do that in our work
+[44:08] but if you do a couple of those together
+[44:09] you string a few of those Easy Button
+[44:12] improvements together you might get
+[44:14] cookies for your whole team yeah and
+[44:16] it's this this is the kind of thing that
+[44:18] that we just want to make sure that
+[44:20] people are aware uh don't do all these
+[44:23] good things and not show it right get
+[44:26] cookies for your te
+[44:29] yeah um I think one of the other things
+[44:32] I wanted to touch on one one of the
+[44:34] things I always talk to developers about
+[44:36] is yes we're we're writing all these
+[44:38] applications on our machines but
+[44:40] eventually we're going to get them to
+[44:41] production right that's the goal we want
+[44:43] to get it into production and one of the
+[44:46] things we need to be mindful of is
+[44:48] observability like we can't just throw
+[44:49] our applications out there in the wild
+[44:51] and have no idea what's going on so I
+[44:54] know like spring has baked a lot of
+[44:56] really great observability improvements
+[44:58] since like spring boot 3.0 Y is there
+[45:02] any kind of services out there in oci
+[45:03] that kind of make this easy like where
+[45:05] can I store my metrics where can I store
+[45:07] like log management is that available
+[45:09] for me to kind of plug into my spring
+[45:11] Cloud Oracle apps that's a good question
+[45:14] this is something we want to do um it's
+[45:16] not not there yet but we want to add a
+[45:19] oci micrometer implementation that could
+[45:22] take whatever metrics you have and dump
+[45:25] them into oci um so it's sort of on the
+[45:28] road map for us to get done I would love
+[45:30] to see that out there so logging logging
+[45:33] is there already for a gra your logs
+[45:36] metrix is is to come for um for Trace
+[45:41] one of the things we've talked about
+[45:42] this before too um that we're working on
+[45:44] is the uh if you use the Oracle jdbc
+[45:49] driver you can get a client side Trace
+[45:51] that will show you what's happening like
+[45:53] what statement it's going to execute in
+[45:54] the database and all that kind of stuff
+[45:56] nice um on the server side we've also
+[45:58] added um open Telemetry support on the
+[46:01] Oracle database server so that um we
+[46:05] will be able to this is not in the
+[46:07] current release this is coming but we'll
+[46:08] be able to inject spans from the server
+[46:11] side so you can imagine like when you're
+[46:14] when you're looking at a distributor
+[46:15] trace for your for your spring boot
+[46:17] micros service you'll see you know I'm
+[46:20] going to run this query and then you'll
+[46:21] see spans that say you know I did a
+[46:23] table scan or I used an index or you
+[46:26] know I used this hashing algorithm or
+[46:28] that one and you see what actually
+[46:29] happen inside the database right this is
+[46:32] a big difference right that's awesome we
+[46:34] can do the the distributed tracing a lot
+[46:37] of times it's kind of like down to
+[46:38] here's the query that ran what you're
+[46:41] saying is we can soon have that Trace go
+[46:45] all the way into the database where the
+[46:46] database the Oracle instance is going to
+[46:48] say here's the query that came in here's
+[46:51] the things that I did inside of the
+[46:53] database oh I had to go do the the scan
+[46:56] or whatever it was
+[46:57] and that information will become part of
+[46:59] that distributive Trace that you get
+[47:01] back
+[47:02] from Impact you know if I added an index
+[47:06] like you were saying if I went and added
+[47:07] an index I could reduce this from you
+[47:10] know I don't know one second to 100th of
+[47:12] a second or whatever you know just
+[47:14] making up stuff you know yeah and that's
+[47:16] huge because like we have like different
+[47:18] Services right service a calls B calls C
+[47:20] calls a database but once we get to a
+[47:22] database sometimes that's lost maybe a
+[47:24] database yeah maybe we don't know what
+[47:27] the execution plan is there what's
+[47:28] happening but maybe that database is
+[47:30] contacting another database table to
+[47:32] pull some information over or something
+[47:34] right yeah and I think that would give
+[47:36] us some some really great insights to
+[47:37] that so that's awesome we also if you if
+[47:39] you are running like in a span uh and
+[47:42] you put a message on a queue um the the
+[47:45] execution context ID or the you know the
+[47:47] span ID will flow through with the
+[47:48] message so if that gets rid of another
+[47:51] queue by another micros service You' be
+[47:52] able to include that in the tra you
+[47:55] don't lose like when you
+[47:57] you lose it you'll see what happened on
+[48:00] the other end that's amazing yeah a lot
+[48:03] of really cool things coming out of that
+[48:06] team uh one of the things I say often is
+[48:09] when you come to my house for dinner uh
+[48:11] if you leave hungry that's your fault so
+[48:13] we're here it's spring off is hours uh
+[48:15] so I'm going to look to the the the chat
+[48:17] the live chat see if you've got
+[48:19] questions uh get them asked uh that's
+[48:22] what we're here for uh and I I want to
+[48:24] remind everybody like hey let us know
+[48:25] where you're joining from when you say
+[48:26] hi cuz my mom and dad like to watch the
+[48:28] show like to see where everybody's
+[48:30] joining
+[48:31] from awesome yeah I'm just looking down
+[48:34] the road map here on the GitHub
+[48:36] repository it's really nice to see um
+[48:38] all those things you guys got planned
+[48:39] there just kind of reading through some
+[48:41] of that but that's pretty cool um we do
+[48:45] have two one thing we didn't we didn't
+[48:46] mention is we had we did a spring uh
+[48:49] Cloud stream binder implementation oh
+[48:53] nice so uh for folks who use spring
+[48:55] Cloud stream to create like data
+[48:57] pipelines and stuff um if you want to
+[49:00] use article as the JMS provider you can
+[49:02] there's a starter included there for
+[49:03] that perfect there is a some people may
+[49:07] not know this but there is an in
+[49:08] database message broker inside Oracle
+[49:11] database I have which uses a NQ DQ
+[49:14] format um it's bar very similar to other
+[49:17] message Brokers like Apache kofka or
+[49:20] things like this and the springcloud
+[49:23] stream binder hooks up to that in
+[49:25] database message broker so you're doing
+[49:27] all that publish subscribe kind of stuff
+[49:31] with those functional spring interfaces
+[49:33] in the database and that's at the
+[49:35] database level so I don't have to have a
+[49:36] separate service set up for that there's
+[49:38] no external server your data is staying
+[49:41] within the
+[49:42] database the interesting thing about
+[49:44] this message broker is it is backed by
+[49:47] tables so when your data is landing into
+[49:50] a
+[49:51] queue uh I can query that data with a
+[49:53] SQL query if I want to oh nice
+[49:57] nothing to stop that it just it also has
+[49:59] that additional message broker
+[50:01] functionality I like that I live by the
+[50:04] kiss principle keep it simple stupid I
+[50:06] don't have to have another service stand
+[50:07] up for that there's there's interesting
+[50:10] thing about it is it's transactional so
+[50:12] if you have a database transaction say
+[50:14] to like if you want to write a record in
+[50:17] a t like read a message and write a
+[50:18] record in a table you can do that in a
+[50:20] transaction so you can either commit or
+[50:22] roll back so you know if something goes
+[50:24] wrong so you try to write the message
+[50:25] and there's a forign key violation or
+[50:27] whatever you can roll back and the
+[50:29] message will not have been read either
+[50:31] off the
+[50:32] que that is
+[50:34] nice that gets a little bit complicated
+[50:36] with separate Services going on so that
+[50:39] is cool tips and tricks for writing
+[50:42] junit tests with
+[50:45] Oracle a lot of stuff with spring test
+[50:48] especially that I love the the slice
+[50:50] testing that you know you test uh say
+[50:54] the web tier without having to load the
+[50:56] whole applic context I love that um
+[50:59] we've been using the spring um shell
+[51:02] tests to test CLI stuff calling back end
+[51:05] that that's great and the spring jpa is
+[51:08] like slice testing spring data slice
+[51:10] that's that's really good that is great
+[51:13] and I think the test the big one for me
+[51:14] is like the test containers because like
+[51:16] a lot of people we talk to they say like
+[51:19] well we run Oracle you know in the in
+[51:20] production but it's hard to run Oracle
+[51:23] on my development machine so I do my
+[51:25] tests with my SQL postgress or something
+[51:27] else which is you're not really testing
+[51:29] the same thing you know so with this
+[51:32] this with test containers and with the
+[51:34] Oracle you know fast start free uh
+[51:37] database container image I think like
+[51:39] you know you get the you get the exact
+[51:41] same database that you would get in
+[51:43] production um with all the features
+[51:45] enabled and everything just obviously
+[51:47] less you know memory and CPU and all
+[51:49] that but um you know that's a big one
+[51:52] for me like writing your test to run
+[51:54] against the exact same server that you
+[51:56] using is is just a saves heaps of heaps
+[52:00] of work absolutely that's huge yeah
+[52:04] because you know we've talked about that
+[52:06] before like if if you're writing your
+[52:08] tests against like an H2 database and
+[52:10] you're using Oracle in production things
+[52:13] may seem okay and then you get to
+[52:14] production and things aren't working as
+[52:16] as expected so better to test as close
+[52:19] to production as possible so I had an
+[52:22] interesting experience actually we did
+[52:24] we did a uh presentation at the Austin
+[52:27] Java user group on improving the
+[52:29] performance of a spring boot application
+[52:32] right so we wrote an application it was
+[52:35] like a toll Gantry thing like recording
+[52:37] cars going through a Tollgate okay you'd
+[52:39] get like some data and a picture of the
+[52:41] car right um and it would go off and um
+[52:46] check uh it sent it used like the uh oci
+[52:49] vision service to check if the picture
+[52:51] of the car like it's it's this should be
+[52:53] a red SUV and look at the picture is
+[52:55] this a red SUV or
+[52:58] and we so we wrote this in Spring boot
+[53:00] 2.7 and Java 8 or 11 I think we used
+[53:03] Java 11 and then we went through a
+[53:05] process of like like we actually used
+[53:07] your stuff desan we ran the recipes and
+[53:09] upgraded it all the way fantastic and
+[53:11] then we did we fiddled with like you
+[53:12] know how many threads we turned on
+[53:14] Virtual threads in Java 21 we did all
+[53:17] this stuff um and made it faster and
+[53:20] like the database query wasn't and the
+[53:23] the interesting thing I was trying to
+[53:24] make the database query slow at the
+[53:25] beginning so that could improve it and
+[53:28] it was very difficult because the the
+[53:30] optimizer would keep kicking in like or
+[53:34] doing all this stuff like it is it was
+[53:37] actually you know in the end I I had to
+[53:39] kind of almost cheat a little bit and
+[53:40] just make it like count to a million in
+[53:42] the middle of the query so that would be
+[53:45] slow but you know it's it that was an
+[53:48] interesting experience actually I think
+[53:50] that's I think that's recorded on I'm
+[53:52] not sure if it's on YouTube or not I
+[53:53] I'll check we have to look but you said
+[53:55] something else that we need to double
+[53:56] click on is virtual threads is virtual
+[54:00] thread support built in to these
+[54:02] starters if you're in Java 21 yeah this
+[54:05] will work with virtual threads yeah
+[54:07] that's huge that's huge because not
+[54:09] every driver right so just because we
+[54:11] have virtual threads not every driver
+[54:13] not everything library is going to
+[54:15] support the virtual thread usage getting
+[54:17] those drivers that have support there
+[54:19] and it's not all of them right that
+[54:22] there's a small bit of the ecosystem so
+[54:24] this is fantastic wonderful news so yeah
+[54:26] it's interesting like you know when we
+[54:27] were doing the starter we look at stuff
+[54:29] like you know say the Json starter to
+[54:32] use Json collections we're like well
+[54:34] what is the thing we should inject
+[54:35] should we inject the database connection
+[54:37] like the connection pool or should we
+[54:39] inject a collection or whatever and so
+[54:41] some things like the you know the the
+[54:44] connection pool is not thread safe right
+[54:47] or I can't remember or something there's
+[54:49] some object in the hierarchy the
+[54:50] database connection is not thread safe
+[54:52] but the pool is or something like that
+[54:54] so I can't remember which one which one
+[54:56] was but you know exactly what you're
+[54:58] saying like we had to had to make sure
+[55:00] that we went to the right level in the
+[55:02] hierarchy and we injected the right
+[55:03] thing so that it would work with with
+[55:05] virtual threads and all that fastic yeah
+[55:09] that's exciting news just that alone
+[55:10] again these are these like little knobs
+[55:12] that we can turn and get all this
+[55:13] massive benefit and virtual threads is a
+[55:16] huge one uh yeah fantastic this is great
+[55:20] another cool thing with connections real
+[55:21] quick is um Oracle supports servide
+[55:25] connection pooling in the database so
+[55:28] you know one thing we found with a lot
+[55:29] of with a lot of users if you create a
+[55:31] lot of um you create a lot of
+[55:34] microservices right and each one has
+[55:35] their own connection pool maybe they
+[55:37] have 10 to 15 Connections in the
+[55:39] connection pool right and then you run
+[55:41] multiple instances say in kubernetes of
+[55:44] each service you say you've got 10
+[55:46] instances of 10 Services each now you're
+[55:48] up to like 1,00 to 1500 database
+[55:50] connections right away like before you
+[55:52] even do which is a lot of which is a lot
+[55:54] and those are like an expensive heavy
+[55:57] yeah resource right um and you know
+[56:00] people would like run out of connections
+[56:02] um so you know one interesting thing you
+[56:04] can do is you can switch to server side
+[56:06] connection pooling and then on the on
+[56:09] the server side it can share them
+[56:11] amongst all of these instances of all
+[56:12] these different microservices nice
+[56:14] rather than each one having its own
+[56:16] great big connection pool you know with
+[56:19] all those dedicated resources so that's
+[56:21] that's that's nice thing yeah and if
+[56:24] you're using virtual threads and you're
+[56:25] not blocking as many threads on the
+[56:28] operating system level right so you
+[56:29] don't need as many so yeah that's
+[56:32] awesome uh I'm this is that right there
+[56:35] that's something that is very
+[56:37] interesting to me and that's something
+[56:38] that I want to see a demo of um but this
+[56:41] is a problem right it yeah hey there's
+[56:44] there's some query that's taken a long
+[56:45] time uh one of the problems that I ran
+[56:47] into and still do today is like oh
+[56:49] here's the here's the SL query but who's
+[56:51] making it right if we can have some kind
+[56:54] of sense of which microser if I've got
+[56:56] microservice a uh is sharing a server
+[57:00] side connection pool at least I know
+[57:02] which service it is right but sometimes
+[57:05] I don't even have that much information
+[57:07] this is all super valuable uh for not
+[57:10] just like being able to optimize my
+[57:13] resources but then also like debugging
+[57:14] and observability this is huge I know
+[57:17] where to
+[57:19] look cool so I'm putting a link in here
+[57:23] um a couple things we talked about one
+[57:25] the Oracle cloud free tier sounds like
+[57:27] we all have to make sure we sign up for
+[57:29] that because we're not going to run out
+[57:31] locally development machines there's a
+[57:33] whole bunch of free services that we can
+[57:35] use at least to kind of uh give these
+[57:37] like a MVP stand up an MVP dry run this
+[57:40] see how this works um so that's one
+[57:43] thing and then we mentioned the um the
+[57:46] GitHub repository we put a link in that
+[57:48] earlier I'll add that to the show notes
+[57:50] but that's github.com
+[57:52] Oracle spring-cloud dorle that is all
+[57:56] the all the information we need to kind
+[57:58] of get up and started with spring Cloud
+[58:00] Oracle um the starters the examples
+[58:03] everything we need so that is those are
+[58:05] two probably really good resources any
+[58:07] other resources we're kind of missing
+[58:09] out on
+[58:11] there those are those are good starting
+[58:13] points I mean they link off to other
+[58:15] stuff you know okay both of those link
+[58:17] out so
+[58:19] um yeah that's a good place to stop for
+[58:22] sure definely cool and people want to
+[58:26] find you on the on the internets if you
+[58:28] want to be found on the internets where
+[58:29] would they find you some people don't
+[58:30] want to yeah uh linkedin's probably the
+[58:33] best for me um I'm
+[58:36] Anders D Swanson on LinkedIn I'm happy
+[58:38] to chat with people about any of this
+[58:40] stuff uh help them out with samples
+[58:42] examples whatever
+[58:43] too yeah linkedin's good for me too I'm
+[58:46] on I'm on LinkedIn um and GitHub like if
+[58:48] you look at our repo you'll find us in
+[58:49] GitHub yeah opening GitHub issue if you
+[58:52] try something doesn't work or you have
+[58:54] questions or you want
+[58:56] Try It Out Try like I if you have any
+[58:59] interest at all in uh in working with
+[59:01] Oracle and spring please try out our
+[59:02] staff and let us know if you like it or
+[59:05] um you know if you see things that we
+[59:07] should add we would love to get feedback
+[59:09] from people awesome fantastic cool all
+[59:13] right very last question from Simon or
+[59:16] so we're covering Oracle
+[59:18] database uh and Oracle cloud oci
+[59:22] services um we do have a Oracle no SQL
+[59:25] database starter in there
+[59:26] um Oracle coherence which is our in
+[59:28] memory data grid thing we also have
+[59:30] starters for that um so I mean I think
+[59:35] we we but we I mean we're probably not
+[59:37] going to go and do stuff like all of the
+[59:39] SAS applications and E bus suite and
+[59:41] fusion apps and all that kind of
+[59:43] application side of stuff probably not
+[59:45] Healthcare but all of the technology you
+[59:48] know cloud and and database and
+[59:50] technology stuff I think we yeah and I I
+[59:53] think a good place to start and I've
+[59:54] done this with other kind of Cloud
+[59:56] vendors in the past is like I set up an
+[59:57] application that talks to a database so
+[59:59] I'm just using like uh the oci freet
+[1:00:01] tier I connect to a database and then I
+[1:00:03] realize my app needs uh some type of
+[1:00:06] venting right or it needs email or it
+[1:00:09] needs the log management like you just
+[1:00:11] kind of like start to build on from
+[1:00:12] there and I think like you said if you
+[1:00:13] go to that freeer you can see a list of
+[1:00:16] his services that that usually is like a
+[1:00:18] um kind of like a a way of find you know
+[1:00:21] exploring things and like seeing what I
+[1:00:22] might need in my application so good
+[1:00:25] place to start well you guys you guys
+[1:00:27] got me psyched I'm going to build a
+[1:00:29] simple demo out talking to Oracle free
+[1:00:32] tier I'm going to build in a couple
+[1:00:34] services and we'll get that out on the
+[1:00:35] YouTube channel so I'll report back to
+[1:00:37] you with uh what I find and GitHub great
+[1:00:40] place to kind of file those discussions
+[1:00:42] right uh those issues if I have any
+[1:00:45] awesome cool well Anders mark thank you
+[1:00:48] so much for joining us here on office
+[1:00:49] hours today we really appreciate it and
+[1:00:51] if if anybody has questions on Spring
+[1:00:53] Cloud Oracle uh you know where to find
+[1:00:56] Mark and Anders you know where to find
+[1:00:57] us we'd be happy to help with that
+[1:01:00] thanks so much for having us thanks for
+[1:01:01] having us we'd love to do it again
+[1:01:02] sometime yeah absolutely all right
+[1:01:05] thanks
+[1:01:06] everyone take care

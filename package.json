@@ -12,8 +12,12 @@
     "lint": "nuxt typecheck"
   },
   "dependencies": {
+    "@fontsource/dm-sans": "^5.3.1",
     "@modelcontextprotocol/sdk": "^1.32.2",
+    "@resvg/resvg-wasm": "^2.6.2",
     "nuxt": "^4.2.2",
+    "parse5": "^7.3.0",
+    "satori": "^0.18.4",
     "vue": "^3.5.26",
     "vue-router": "^4.6.4",
     "yaml": "^2.9.1",

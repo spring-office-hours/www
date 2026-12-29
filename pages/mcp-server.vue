@@ -1,20 +1,20 @@
 <script setup lang="ts">
 useSeoMeta({
-  title: 'MCP Server - Spring Office Hours',
+  title: 'MCP server',
   description:
     'Add the Spring Office Hours MCP server to Claude, Cursor, VS Code or any MCP client. Search every episode, pull up show notes and see upcoming shows.',
   ogTitle: 'Spring Office Hours MCP Server',
   ogDescription: 'Search every Spring Office Hours episode from your AI assistant.',
 })
 
-const serverUrl = 'https://springofficehours.io/mcp'
+const serverUrl = mcpServerUrl
 
 const prompts = [
   { text: 'Which Spring Office Hours episodes covered Spring Security?', tool: 'search_episodes' },
   { text: 'Find every episode with Josh Long.', tool: 'search_episodes' },
   { text: "I'm upgrading to Spring Boot 4. Which episodes should I watch first?", tool: 'search_episodes' },
-  { text: 'Summarize S5E27 and give me the links from the show notes.', tool: 'get_episode' },
-  { text: 'What did Dan and DaShaun say about Spring AI this year?', tool: 'search_episodes' },
+  { text: 'Summarize S05E27 and give me the links from the show notes.', tool: 'get_episode' },
+  { text: 'Which episodes covered Spring AI this year?', tool: 'search_episodes' },
   { text: "When is the next live show, and what's it about?", tool: 'upcoming_shows' },
 ]
 
@@ -23,7 +23,7 @@ const clients = [
     name: 'Claude Code',
     steps: 'Run this in your terminal.',
     label: 'Terminal',
-    code: `claude mcp add --transport http spring-office-hours ${serverUrl}`,
+    code: claudeCodeCommand,
   },
   {
     name: 'Claude',
@@ -61,7 +61,7 @@ const tools = [
   {
     name: 'get_episode',
     description:
-      'Gets one episode by its code, like S5E27. Returns the summary, date, length, audio, YouTube link and every link from the show notes.',
+      'Gets one episode by its code, like S05E27. Returns the summary, date, length, audio, YouTube link and every link from the show notes.',
   },
   {
     name: 'upcoming_shows',
@@ -69,166 +69,82 @@ const tools = [
   },
 ]
 
-const copied = ref('')
-let resetTimer: ReturnType<typeof setTimeout> | undefined
-
-// Some browsers block the Clipboard API, so fall back to a hidden textarea.
-function copyWithTextarea(text: string) {
-  const area = document.createElement('textarea')
-  area.value = text
-  area.setAttribute('readonly', '')
-  area.style.position = 'fixed'
-  area.style.opacity = '0'
-  document.body.appendChild(area)
-  area.select()
-  const ok = document.execCommand('copy')
-  area.remove()
-  return ok
-}
-
-async function copy(text: string, key: string) {
-  let ok = true
-  try {
-    await navigator.clipboard.writeText(text)
-  } catch {
-    ok = copyWithTextarea(text)
-  }
-  if (!ok) return
-  copied.value = key
-  clearTimeout(resetTimer)
-  resetTimer = setTimeout(() => (copied.value = ''), 2000)
-}
+const { copied, copy } = useCopyText()
+const selected = ref(clients[0]!)
 </script>
 
 <template>
   <div>
-    <section class="relative overflow-hidden bg-linear-to-br from-spring-700 via-spring-800 to-spring-950 py-16 md:py-24">
-      <div class="absolute top-1/2 left-1/2 size-[600px] -translate-1/2 rounded-full bg-spring-400/15 blur-3xl" />
+    <LibraryHeader title="Spring Office Hours MCP server">
+      Ask your AI assistant to find an episode, pull up the show notes or check the live schedule.
+      Connect for free with the Model Context Protocol (MCP).
+      <template #art>
+        <CollectionArt slug="spring-ai" class="w-80 !bg-transparent" />
+      </template>
+    </LibraryHeader>
 
-      <div class="container-wide relative">
-        <div class="text-center">
-          <p class="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-4 py-1.5 text-sm font-medium text-white">
-            MCP server
-          </p>
-
-          <h1 class="mx-auto mt-6 max-w-[24ch] text-4xl font-semibold tracking-tight text-balance text-white md:text-5xl">
-            Spring Office Hours in your <span class="text-spring-300">AI assistant</span>
-          </h1>
-
-          <p class="mx-auto mt-6 max-w-[48ch] text-lg text-pretty text-spring-100 md:text-xl">
-            Ask Claude, Cursor or any MCP client about the show. Search every episode, pull up show notes
-            and see what's coming up next. It's free, and there's nothing to sign up for.
-          </p>
-
-          <div class="mx-auto mt-10 flex max-w-xl items-center gap-2 rounded-xl border border-white/20 bg-white/10 p-2 pl-4">
-            <code class="min-w-0 flex-1 truncate text-left text-base text-white sm:text-sm">{{ serverUrl }}</code>
-            <button
-              type="button"
-              class="shrink-0 rounded-lg bg-white px-3 py-2 text-sm font-semibold text-spring-800 hover:bg-spring-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
-              @click="copy(serverUrl, 'hero')"
-            >
-              {{ copied === 'hero' ? 'Copied' : 'Copy URL' }}
-            </button>
+    <div class="container-wide grid items-start gap-10 py-10 lg:grid-cols-[minmax(0,1.8fr)_minmax(20rem,1fr)] lg:gap-14 lg:py-14">
+      <section class="min-w-0">
+        <h2 class="text-2xl font-bold tracking-tight">Connect your assistant</h2>
+        <div class="mt-5 flex flex-wrap gap-2" role="group" aria-label="Choose your client">
+          <button v-for="client in clients" :key="client.name" :aria-pressed="selected.name === client.name"
+            class="cursor-pointer rounded-full border px-4 py-2 text-sm font-semibold transition-colors"
+            :class="selected.name === client.name ? 'border-spring-900 bg-spring-900 text-white' : 'border-gray-200 hover:bg-spring-50'"
+            @click="selected = client">{{ client.name }}</button>
+        </div>
+        <div aria-live="polite">
+          <p class="my-5 leading-7 text-gray-700">{{ selected.steps }}</p>
+          <div class="overflow-hidden rounded-2xl bg-[#092e21] text-white">
+            <div class="flex items-center justify-between border-b border-white/15 px-5 py-3">
+              <span class="font-mono text-sm text-green-100">{{ selected.label }}</span>
+              <button class="cursor-pointer rounded-lg bg-[#bcfa91] px-4 py-2 text-sm font-semibold text-spring-950 hover:bg-white"
+                @click="copy(selected.code, selected.name)">{{ copied === selected.name ? 'Copied' : 'Copy' }}</button>
+            </div>
+            <pre class="p-5 text-sm/7 whitespace-pre-wrap [overflow-wrap:anywhere]"><code>{{ selected.code }}</code></pre>
           </div>
+        </div>
+      </section>
+
+      <aside class="min-w-0 rounded-2xl border border-spring-100 bg-spring-50 p-6">
+        <h2 class="text-xl font-bold">Server URL</h2>
+        <code class="mt-3 block text-sm text-spring-900 [overflow-wrap:anywhere]">{{ serverUrl }}</code>
+        <button class="mt-4 cursor-pointer rounded-lg border border-spring-200 bg-white px-4 py-2 text-sm font-semibold text-spring-800 hover:border-spring-500"
+          aria-live="polite" @click="copy(serverUrl, 'url')">{{ copied === 'url' ? 'Copied' : 'Copy URL' }}</button>
+        <p class="mt-5 border-t border-spring-200 pt-4 text-sm/6 text-gray-700">
+          The server uses Streamable HTTP. All three tools are read-only. You can connect without an API key or a local install.
+        </p>
+      </aside>
+    </div>
+
+    <section class="bg-gray-50 py-12">
+      <div class="container-wide">
+        <h2 class="text-2xl font-bold tracking-tight">Try a question</h2>
+        <p class="mt-2 text-gray-600">Copy a prompt and paste it into your connected assistant.</p>
+        <div class="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          <button v-for="prompt in prompts" :key="prompt.text" type="button"
+            class="flex cursor-pointer flex-col justify-between gap-5 rounded-2xl border border-gray-200 bg-white p-5 text-left hover:border-spring-400"
+            @click="copy(prompt.text, prompt.text)">
+            <span class="font-medium leading-7">{{ prompt.text }}</span>
+            <span class="flex w-full flex-wrap items-center justify-between gap-2 text-sm text-spring-700">
+              <code>{{ prompt.tool }}</code>
+              <span class="font-semibold" aria-live="polite">{{ copied === prompt.text ? 'Copied' : 'Copy prompt' }}</span>
+            </span>
+          </button>
         </div>
       </div>
     </section>
-
-    <section class="py-16 md:py-24">
-      <div class="container-wide">
-        <h2 class="font-display text-3xl font-semibold tracking-tight text-balance text-gray-900">
-          What you can ask
-        </h2>
-        <p class="mt-3 max-w-[56ch] text-base/7 text-pretty text-gray-600">
-          Your assistant picks the right tool and answers with links back to the episodes.
-          Here are a few ways people use it.
-        </p>
-
-        <ul role="list" class="mt-10 grid gap-x-12 gap-y-8 md:grid-cols-2 lg:grid-cols-3">
-          <li v-for="prompt in prompts" :key="prompt.text" class="border-t border-gray-950/10 pt-6">
-            <p class="text-lg/8 font-medium text-pretty text-gray-900 sm:text-base/7">“{{ prompt.text }}”</p>
-            <p class="mt-2 font-mono text-sm/6 text-spring-700">{{ prompt.tool }}</p>
-          </li>
-        </ul>
+    <section class="container-wide grid gap-8 py-12 lg:grid-cols-3">
+      <div>
+        <h2 class="text-2xl font-bold tracking-tight">Available tools</h2>
+        <p class="mt-3 text-gray-600">Search covers episode titles and summaries. It doesn’t search transcripts. New episodes appear within a few minutes of publication.</p>
+        <NuxtLink to="/potluck" class="mt-4 inline-block font-semibold text-spring-700 hover:underline">Ask Dan and DaShaun directly →</NuxtLink>
       </div>
-    </section>
-
-    <section class="bg-gray-50 py-16 md:py-24">
-      <div class="container-wide">
-        <h2 class="font-display text-3xl font-semibold tracking-tight text-balance text-gray-900">
-          Install it
-        </h2>
-        <p class="mt-3 max-w-[56ch] text-base/7 text-pretty text-gray-600">
-          It's a remote server, so there's nothing to download or run. Pick your client.
-        </p>
-
-        <ul role="list" class="mt-10 divide-y divide-gray-950/10">
-          <li
-            v-for="client in clients"
-            :key="client.name"
-            class="grid gap-4 py-8 first:pt-0 last:pb-0 lg:grid-cols-3 lg:gap-12"
-          >
-            <div>
-              <h3 class="text-lg font-semibold text-gray-900">{{ client.name }}</h3>
-              <p class="mt-1 text-base/7 text-pretty text-gray-600 sm:text-sm/6">{{ client.steps }}</p>
-            </div>
-            <div class="min-w-0 overflow-hidden rounded-xl bg-gray-950 lg:col-span-2">
-              <div class="flex items-center justify-between gap-4 border-b border-white/10 py-1.5 pr-1.5 pl-4">
-                <p class="font-mono text-sm/6 text-gray-400">{{ client.label }}</p>
-                <button
-                  type="button"
-                  class="rounded-md px-2.5 py-1 text-sm font-medium text-white hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-spring-400"
-                  @click="copy(client.code, client.name)"
-                >
-                  {{ copied === client.name ? 'Copied' : 'Copy' }}
-                </button>
-              </div>
-              <pre class="overflow-x-auto p-4 text-sm/6 whitespace-pre-wrap break-words text-gray-100"><code>{{ client.code }}</code></pre>
-            </div>
-          </li>
-        </ul>
-      </div>
-    </section>
-
-    <section class="py-16 md:py-24">
-      <div class="container-wide grid gap-12 lg:grid-cols-3">
-        <div>
-          <h2 class="font-display text-3xl font-semibold tracking-tight text-balance text-gray-900">
-            The tools
-          </h2>
-          <p class="mt-3 max-w-[48ch] text-base/7 text-pretty text-gray-600">
-            Three read-only tools. The server stores nothing about you and can't change anything.
-          </p>
+      <dl class="divide-y divide-gray-200 lg:col-span-2">
+        <div v-for="tool in tools" :key="tool.name" class="grid gap-2 py-5 first:pt-0 sm:grid-cols-[12rem_1fr]">
+          <dt class="font-mono font-semibold text-spring-800">{{ tool.name }}</dt>
+          <dd class="leading-7 text-gray-600">{{ tool.description }}</dd>
         </div>
-
-        <dl class="divide-y divide-gray-950/10 lg:col-span-2">
-          <div v-for="tool in tools" :key="tool.name" class="py-6 first:pt-0 last:pb-0 sm:grid sm:grid-cols-3 sm:gap-6">
-            <dt class="font-mono text-base/7 font-medium text-gray-900 sm:text-sm/6">{{ tool.name }}</dt>
-            <dd class="mt-1 text-base/7 text-pretty text-gray-600 sm:col-span-2 sm:mt-0 sm:text-sm/6">
-              {{ tool.description }}
-            </dd>
-          </div>
-        </dl>
-      </div>
-    </section>
-
-    <section class="border-t border-gray-950/10 py-16 md:py-24">
-      <div class="container-wide grid gap-12 lg:grid-cols-3">
-        <h2 class="font-display text-3xl font-semibold tracking-tight text-balance text-gray-900">
-          Good to know
-        </h2>
-        <ul role="list" class="flex flex-col gap-4 text-base/7 text-pretty text-gray-600 sm:text-sm/6 lg:col-span-2">
-          <li>
-            Search looks at episode titles and descriptions. It doesn't search what was said on the show yet.
-          </li>
-          <li>Episodes update within a few minutes of being published.</li>
-          <li>
-            Got a question your assistant can't answer?
-            <NuxtLink to="/potluck" class="font-medium text-spring-700 hover:text-spring-800">Ask Dan and DaShaun</NuxtLink>
-            and it might end up on the show.
-          </li>
-        </ul>
-      </div>
+      </dl>
     </section>
   </div>
 </template>

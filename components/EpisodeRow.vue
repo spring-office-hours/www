@@ -9,12 +9,14 @@ interface Episode {
   summary?: string
   publishedAt?: string
   formattedDate: string
-  duration?: number
+  mediaUrl: string
+  duration: number
   durationFormatted: string
 }
 
 const props = defineProps<{
   episode: Episode
+  guests?: { name: string; slug: string; github?: string }[]
   compact?: boolean
   showSeason?: boolean
 }>()
@@ -39,9 +41,9 @@ const length = computed(() =>
 <template>
   <article class="group relative flex gap-x-5 py-6 sm:gap-x-8">
     <div class="w-10 shrink-0 text-right sm:w-14">
-      <p v-if="showSeason" class="text-sm/6 font-medium text-gray-500">S{{ episode.season }}</p>
+      <p v-if="showSeason" class="text-sm/6 font-medium text-gray-500">S{{ String(episode.season).padStart(2, '0') }}</p>
       <p class="font-display text-3xl tracking-tight text-spring-600 tabular-nums sm:text-4xl">
-        <span class="sr-only">Episode </span>{{ episode.number }}
+        <span v-if="showSeason" class="text-lg">E</span><span v-else class="sr-only">Episode </span>{{ String(episode.number).padStart(2, '0') }}
       </p>
     </div>
 
@@ -59,18 +61,23 @@ const length = computed(() =>
         >
           {{ episode.summary }}
         </p>
+        <EpisodeGuests v-if="guests?.length" :guests="guests" />
       </div>
 
       <p
         :class="[
-          'mt-2 text-base/7 whitespace-nowrap text-gray-500 sm:text-sm/6',
-          !compact && 'lg:mt-1 lg:w-32 lg:shrink-0 lg:text-right',
+          'mt-2 text-sm/7 text-gray-500 sm:text-sm/6',
+          !compact && 'lg:mt-1 lg:w-36 lg:shrink-0 lg:text-right',
         ]"
       >
-        <time :datetime="episode.publishedAt">{{ shortDate }}</time>
+        <time :datetime="episode.publishedAt" class="whitespace-nowrap">{{ shortDate }}</time>
         <span aria-hidden="true" :class="!compact && 'lg:hidden'"> · </span>
         <br v-if="!compact" class="max-lg:hidden" />
         <span class="sr-only">Duration: </span>{{ length }}
+        <span class="relative ml-3 inline-flex align-middle whitespace-nowrap" :class="!compact && 'lg:mt-2 lg:flex lg:justify-end'">
+          <EpisodeAudio compact :episode="{ ...episode, shortTitle: episode.shortTitle || episode.title }" />
+          <SaveEpisode :episode="episode" class="ml-3" />
+        </span>
       </p>
     </div>
   </article>

@@ -1,5 +1,15 @@
 // https://nuxt.com/docs/api/configuration/nuxt-config
+import { copyFileSync, mkdirSync } from 'node:fs'
+import { fileURLToPath } from 'node:url'
 import tailwindcss from '@tailwindcss/vite'
+
+// Nitro rewrites raw imports inside node_modules to package specifiers.
+// Stage the two binary assets outside node_modules for the Netlify bundle.
+const cardAssets = fileURLToPath(new URL('./.cache/share-card/', import.meta.url))
+mkdirSync(cardAssets, { recursive: true })
+for (const asset of ['@resvg/resvg-wasm/index_bg.wasm', '@fontsource/dm-sans/files/dm-sans-latin-800-normal.woff']) {
+  copyFileSync(new URL('./node_modules/' + asset, import.meta.url), cardAssets + asset.split('/').pop())
+}
 
 export default defineNuxtConfig({
   compatibilityDate: '2024-11-01',
@@ -57,7 +67,11 @@ export default defineNuxtConfig({
 
   nitro: {
     preset: 'netlify',
-    serverAssets: [{ baseName: 'content', dir: '../content' }],
+    serverAssets: [
+      { baseName: 'content', dir: '../content' },
+      { baseName: 'hosts', dir: '../public/images/avatars', pattern: '*_avatar.png' },
+      { baseName: 'card', dir: cardAssets },
+    ],
   },
 
   routeRules: {

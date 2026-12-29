@@ -1,8 +1,11 @@
+import { youtubeId } from '../../../utils/show'
+import { transcriptPassages } from '../../lib/transcript'
+import { episodeNotes, related } from '../../lib/episode'
+import { episodeCode } from '../../lib/library'
+import { readLibrary } from '../../utils/library'
 import {
-  episodeSummary,
   fetchAllEpisodes,
   fetchEpisodeBySlug,
-  formatDuration,
   shortTitle,
   toEpisodeListItem,
 } from '~/server/utils/transistor'
@@ -26,41 +29,34 @@ export default defineEventHandler(async (event) => {
     })
   }
 
-  // Fetch related episodes from the same season (excluding current episode)
-  let relatedEpisodes: any[] = []
-  try {
-    const allEpisodes = await fetchAllEpisodes(event)
-    relatedEpisodes = allEpisodes
-      .filter(
-        (ep) =>
-          ep.id !== episode.id &&
-          ep.attributes.season === episode.attributes.season
-      )
-      .slice(0, 3)
-      .map(toEpisodeListItem)
-  } catch {
-    // Silently fail - related episodes are optional
+  const video = youtubeId(episode.attributes.video_url || '')
+  const [library, feed, captions] = await Promise.all([
+    readLibrary(), fetchAllEpisodes(event),
+    video ? useStorage('assets:content').getItem<string>('transcripts/' + video + '.txt') : null,
+  ])
+  const code = episodeCode(episode.attributes)
+  const guests = library.guests.filter(g => g.episodes.includes(code))
+  const collections = library.collections.filter(c => c.episodes.includes(code))
+  const index = feed.findIndex(item => item.id === episode.id)
+  const adjacent = (offset: number) => {
+    const item = index < 0 ? undefined : feed[index + offset]
+    return item ? { slug: item.attributes.slug, title: shortTitle(item.attributes.title) } : null
   }
 
   return {
-    id: episode.id,
-    slug: episode.attributes.slug,
-    title: episode.attributes.title,
-    shortTitle: shortTitle(episode.attributes.title),
-    number: episode.attributes.number,
-    season: episode.attributes.season,
-    summary: episodeSummary(episode.attributes.description),
+    ...episodeNotes(episode.attributes.description, episode.attributes.duration),
+    previous: adjacent(1),
+    next: adjacent(-1),
+    relatedEpisodes: related(feed, episode, guests.flatMap(g => g.episodes),
+      collections.flatMap(c => c.episodes), episodeCode).map(toEpisodeListItem),
+    guests: guests.map(({ name, slug, github, avatar, bio }) => ({ name, slug, github, avatar, bio })),
+    collections: collections.map(({ title, slug }) => ({ title, slug })),
+    ...toEpisodeListItem(episode),
     description: episode.attributes.description,
-    publishedAt: episode.attributes.published_at,
-    formattedDate: episode.attributes.formatted_published_at,
-    duration: episode.attributes.duration,
-    durationFormatted: formatDuration(episode.attributes.duration),
     imageUrl: episode.attributes.image_url,
     shareUrl: episode.attributes.share_url,
-    mediaUrl: episode.attributes.media_url,
     embedHtml: episode.attributes.embed_html,
+    passages: captions ? transcriptPassages(String(captions)) : [],
     transcriptUrl: episode.attributes.transcript_url ?? null,
-    youtubeUrl: episode.attributes.video_url ?? null,
-    relatedEpisodes,
   }
 })

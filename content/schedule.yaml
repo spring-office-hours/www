@@ -2,7 +2,8 @@
 # Add a show at the bottom, commit and push. A show drops off the page after its day (Eastern time).
 #
 # date: 2026-11-09 (a day) or 2026-11-09T11:00:00-05:00 (a day and start time)
-# episode, guests, abstract and youtube are optional.
+# Leave date out to announce a show before its time is confirmed.
+# episode, guests, teaser (short homepage intro), abstract and youtube are optional.
 
 - episode: S5E27
   title: Hugging Face for Java Developers with Pratik Patel
@@ -86,3 +87,32 @@
     each picking a few things for the favorite developer on your list. Bring your own picks to
     the live chat or catch the replay on your favorite podcast platform.
   youtube: https://www.youtube.com/watch?v=7Dqv3E2-ZYI
+
+- episode: S6E01
+  title: 2027 Goals and Predictions
+  date: 2027-01-04T13:00:00-05:00
+  teaser: >-
+    What do you want to build in 2027? Join Dan and DaShaun for a look ahead at Spring,
+    Java, and AI. Bring a goal and your boldest prediction.
+  abstract: >-
+    What do you want to build in 2027? Dan Vega and DaShaun Carter kick off Season 6 of
+    Spring Office Hours with the projects they want to ship, the skills they want to learn,
+    and a few predictions about where Spring, Java, and AI are headed. Bring a goal and a
+    bold prediction to the live chat. We’ll revisit them at the end of the year to see
+    what we got right.
+  youtube: https://www.youtube.com/watch?v=0dkumb9zvnc
+
+- episode: S6E02
+  title: "Community Potluck: Your Spring Questions, Answered"
+  date: 2027-01-11T13:00:00-05:00
+  teaser: >-
+    What are you working on, and where are you stuck? Bring your questions about Spring,
+    Java or life as a developer to our first Community Potluck of 2027.
+  abstract: >-
+    It’s our first Community Potluck of 2027, and you set the agenda!
+    Join Dan Vega and DaShaun Carter for a live Q&A about Spring, Java, and life as a developer.
+    Whether you’re just getting started or working through a tricky problem in production,
+    we’d love to hear what’s on your mind. Submit your questions ahead of time at
+    https://springofficehours.io/ask or bring them to the live chat. We’ll see where the
+    conversation takes us!
+  youtube: https://www.youtube.com/watch?v=POsg6oTnkNw

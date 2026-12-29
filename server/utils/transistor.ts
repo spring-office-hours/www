@@ -1,3 +1,6 @@
+import { addScheduledVideo } from '../lib/videos'
+import { allScheduledShows } from './schedule'
+import { cleanFeedText } from '../lib/episode'
 import type { H3Event } from 'h3'
 
 export interface TransistorEpisode {
@@ -79,7 +82,7 @@ function decodeEntities(text: string): string {
 // and close with a live stream plug and a show notes link list.
 export function episodeSummary(description: string | null | undefined): string {
   if (!description) return ''
-  const beforeNotes = description.split(/show notes/i)[0] ?? ''
+  const beforeNotes = cleanFeedText(description).split(/show notes|key takeaways|topics discussed/i)[0] ?? ''
   const text = decodeEntities(beforeNotes.replace(/<[^>]+>/g, ' ')).replace(/\s+/g, ' ').trim()
   // Split only where a space follows the stop, so "Spring Boot 3.2" stays whole.
   const sentences = text.split(/(?<=[.!?]["'”’)]*)\s+/).filter(Boolean)
@@ -93,9 +96,9 @@ export function episodeSummary(description: string | null | undefined): string {
 
 // "S5E27 - Title", "S5E18: Title" and "Spring Office Hours: Episode 37 - Title" all become "Title".
 export function shortTitle(title: string): string {
-  return title
-    .replace(/^spring office hours\s*[-:–]\s*/i, '')
-    .replace(/^(?:episode\s*\d+|s\d+\s*e\d+)\s*[-:–]\s*/i, '')
+  return title.trim()
+    .replace(/^spring office hours\s*(?:[-:–|]\s*|(?=episode |s\d+e\d+))/i, '')
+    .replace(/^(?:episode\s*\d+|s\d+\s*e\d+)\s*[-:–|]\s*/i, '')
     .trim()
 }
 
@@ -160,7 +163,7 @@ async function fetchEpisodePage(
 }
 
 // Transistor returns at most 100 episodes per page, so walk every page.
-export const fetchAllEpisodes = defineCachedFunction(
+const cachedEpisodes = defineCachedFunction(
   async (event: H3Event): Promise<TransistorEpisode[]> => {
     const apiKey = await getTransistorApiKey(event)
     const showId = await getTransistorShowId(event)
@@ -171,10 +174,15 @@ export const fetchAllEpisodes = defineCachedFunction(
         fetchEpisodePage(apiKey, showId, i + 2)
       )
     )
-    return [first, ...rest].flatMap((response) => response.data)
+    return [first, ...rest].flatMap(response => response.data)
   },
   { name: 'transistor-episodes', getKey: () => 'all', maxAge: 300 }
 )
+
+export async function fetchAllEpisodes(event: H3Event) {
+  const [feed, shows] = await Promise.all([cachedEpisodes(event), allScheduledShows()])
+  return feed.map(ep => addScheduledVideo(ep, shows))
+}
 
 export async function fetchEpisodeBySlug(
   event: H3Event,
@@ -185,7 +193,9 @@ export async function fetchEpisodeBySlug(
   if (!episode) return null
 
   // The list endpoint leaves out some fields, such as video_url.
-  return await fetchEpisodeById(event, episode.id)
+  const detail = await fetchEpisodeById(event, episode.id)
+  if (!detail) return episode
+  return { ...detail, attributes: { ...detail.attributes, video_url: detail.attributes.video_url || episode.attributes.video_url } }
 }
 
 export async function fetchEpisodeById(

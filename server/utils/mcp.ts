@@ -1,3 +1,4 @@
+import { episodeLabel } from '../../utils/episodeLabel'
 import type { H3Event } from 'h3'
 import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js'
 import { z } from 'zod'
@@ -25,7 +26,7 @@ export function createShowServer(event: H3Event) {
   const listing = (ep: TransistorEpisode) => {
     const item = toEpisodeListItem(ep)
     return {
-      episode: `S${item.season}E${item.number}`,
+      episode: episodeLabel(item),
       title: item.shortTitle,
       date: item.publishedAt?.slice(0, 10),
       minutes: Math.round(item.duration / 60),
@@ -83,9 +84,9 @@ export function createShowServer(event: H3Event) {
       title: 'Get an episode',
       description:
         'Get one episode with its summary, audio, YouTube link and the show notes links. ' +
-        'Pass the episode code from search_episodes, such as "S5E27".',
+        'Pass the episode code from search_episodes, such as "S05E27".',
       inputSchema: {
-        episode: z.string().describe('The episode code, such as "S5E27".'),
+        episode: z.string().describe('The episode code, such as "S05E27".'),
       },
       annotations: readOnly,
     },
@@ -119,7 +120,7 @@ export function createShowServer(event: H3Event) {
     },
     async () => {
       const shows = (await fetchSchedule()).map((show) => ({
-        episode: show.episodeCode || undefined,
+        episode: episodeLabel(show.episodeCode) || undefined,
         title: show.title,
         date: show.date,
         guests: show.guests || undefined,

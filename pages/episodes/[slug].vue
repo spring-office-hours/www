@@ -2,26 +2,28 @@
 const route = useRoute()
 const slug = route.params.slug as string
 
-const { data: episode, status, error } = await useFetch(`/api/episodes/${slug}`)
+const { data: episode, error } = await useFetch(`/api/episodes/${slug}`)
 
 if (error.value) {
   throw createError({
-    statusCode: 404,
+    statusCode: error.value.statusCode === 404 ? 404 : 503,
     statusMessage: 'Episode Not Found',
   })
 }
 
-// Transistor episodes have no artwork of their own, so share the site image.
-const shareImage = computed(() => episode.value?.imageUrl || 'https://springofficehours.io/og-image.png')
+const shareImage = useShareCard(() => episode.value ? episodeLabel(episode.value) : '', () => episode.value?.shortTitle || '')
+const pageTitle = computed(() => episode.value ? episodeLabel(episode.value) + ' | ' + episode.value.shortTitle : 'Episode')
+const summary = computed(() => {
+  const text = episode.value?.summary || episode.value?.shortTitle || 'Spring Office Hours episode'
+  return text.length > 165 ? text.slice(0, 162).replace(/\s+\S*$/, '') + '…' : text
+})
 
 useSeoMeta({
-  title: () => episode.value ? `${episode.value.title} - Spring Office Hours` : 'Episode - Spring Office Hours',
-  description: () => episode.value?.summary || '',
-  ogTitle: () => episode.value?.title || 'Spring Office Hours Episode',
-  ogDescription: () => episode.value?.summary || '',
+  title: pageTitle,
+  description: summary,
+  ogTitle: pageTitle,
+  ogDescription: summary,
   ogType: 'article',
-  ogImage: shareImage,
-  twitterImage: shareImage,
   twitterCard: 'summary_large_image',
 })
 
@@ -34,10 +36,12 @@ useHead({
         JSON.stringify({
           '@context': 'https://schema.org',
           '@type': 'PodcastEpisode',
-          name: episode.value?.title,
+          name: episode.value?.shortTitle,
+          episodeNumber: episode.value?.number,
+          associatedMedia: { '@type': 'AudioObject', contentUrl: episode.value?.mediaUrl },
           description: episode.value?.summary,
           datePublished: episode.value?.publishedAt,
-          duration: `PT${Math.floor((episode.value?.duration || 0) / 60)}M`,
+          duration: `PT${episode.value?.duration || 0}S`,
           url: `https://springofficehours.io/episodes/${slug}`,
           image: shareImage.value,
           partOfSeries: {
@@ -45,202 +49,173 @@ useHead({
             name: 'Spring Office Hours',
             url: 'https://springofficehours.io',
           },
-        })
+        }).replaceAll('<', '\\u003c')
       ),
     },
   ],
 })
 
-function shareEpisode() {
-  if (navigator.share) {
-    navigator.share({
-      title: episode.value?.title,
-      text: episode.value?.summary,
-      url: window.location.href,
-    })
-  } else {
-    navigator.clipboard.writeText(window.location.href)
-    alert('Link copied to clipboard!')
+const relatedTopics = computed(() => topics.filter(t => episode.value && topicMatches(episode.value, t)))
+const player = usePodcastPlayer()
+const video = computed(() => youtubeId(episode.value?.youtubeUrl || ''))
+const watching = ref(false)
+const thumbnailFailed = ref(false)
+const videoStart = ref(0)
+const videoFrame = ref<HTMLIFrameElement>()
+async function watchVideo(seconds = 0) {
+  videoStart.value = seconds
+  player.pause()
+  watching.value = true
+  await nextTick()
+  videoFrame.value?.focus({ preventScroll: true })
+  videoFrame.value?.scrollIntoView({ block: 'center' })
+}
+watch(() => player.state.playing, playing => {
+  if (playing) watching.value = false
+})
+
+const shareLabel = ref('Share')
+async function shareEpisode() {
+  const url = window.location.href
+  try {
+    if (navigator.share) await navigator.share({ title: episode.value?.title, url })
+    else {
+      await navigator.clipboard.writeText(url)
+      shareLabel.value = 'Link copied'
+    }
+  } catch (error) {
+    if ((error as Error).name !== 'AbortError') window.prompt('Copy episode link', url)
   }
 }
-
-const youtubeVideoId = computed(() => {
-  const url = episode.value?.youtubeUrl
-  if (!url) return null
-
-  // Handle various YouTube URL formats
-  const patterns = [
-    /(?:youtube\.com\/watch\?v=|youtu\.be\/|youtube\.com\/embed\/)([^&?/]+)/,
-  ]
-
-  for (const pattern of patterns) {
-    const match = url.match(pattern)
-    if (match) return match[1]
-  }
-  return null
-})
 </script>
 
 <template>
-  <div class="py-12 md:py-16">
-    <div class="container-narrow">
-      <!-- Loading State -->
-      <div v-if="status === 'pending'" class="animate-pulse space-y-6">
-        <div class="h-8 bg-gray-200 rounded w-1/4" />
-        <div class="h-12 bg-gray-200 rounded w-3/4" />
-        <div class="aspect-video bg-gray-200 rounded-xl" />
-        <div class="space-y-3">
-          <div class="h-4 bg-gray-200 rounded w-full" />
-          <div class="h-4 bg-gray-200 rounded w-5/6" />
-          <div class="h-4 bg-gray-200 rounded w-4/6" />
+  <article v-if="episode">
+    <header class="season-header relative isolate overflow-hidden text-white">
+      <div class="container-wide grid items-center gap-9 py-10 lg:grid-cols-[1.15fr_1fr] lg:gap-14 lg:py-14">
+        <div>
+          <NuxtLink to="/episodes" class="font-medium text-[#bcfa91] hover:underline">← All episodes</NuxtLink>
+          <div class="mt-7 flex flex-wrap items-center gap-3 text-sm text-green-50">
+            <span class="rounded-md bg-white/10 px-3 py-1 font-semibold">{{ episodeLabel(episode) }}</span>
+            <time :datetime="episode.publishedAt">{{ episode.formattedDate }}</time>
+          </div>
+          <h1 class="mt-4 [overflow-wrap:anywhere] text-3xl font-extrabold tracking-tight text-balance sm:text-4xl xl:text-5xl">{{ episode.shortTitle }}</h1>
+          <div class="mt-7 flex flex-wrap items-center gap-x-5 gap-y-3">
+            <EpisodeAudio :episode="episode" />
+            <SaveEpisode :episode="episode" dark />
+            <button class="inline-flex cursor-pointer items-center gap-2 py-2 font-semibold hover:underline" @click="shareEpisode">
+              <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M12 15V3m-5 5 5-5 5 5M5 12H3v9h18v-9h-2" />
+              </svg>
+              <span aria-live="polite">{{ shareLabel }}</span>
+            </button>
+          </div>
+        </div>
+        <div v-if="video" class="relative aspect-video overflow-hidden rounded-2xl bg-[#092e21] shadow-xl ring-1 ring-white/20">
+          <iframe v-if="watching" ref="videoFrame" :src="'https://www.youtube-nocookie.com/embed/' + video + '?autoplay=1&start=' + videoStart"
+            class="size-full" :title="episode.shortTitle" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen />
+          <button v-else type="button" class="group relative flex size-full cursor-pointer items-center justify-center" @click="watchVideo()">
+            <img v-if="!thumbnailFailed" :src="'https://i.ytimg.com/vi/' + video + '/hqdefault.jpg'"
+              alt="" class="absolute inset-0 size-full object-cover opacity-80" @error="thumbnailFailed = true" />
+            <CollectionArt v-else slug="episode" class="absolute inset-0 size-full" />
+            <span class="absolute right-3 top-3 inline-flex items-center gap-2 rounded-full bg-black/85 px-4 py-2 text-sm font-semibold group-hover:bg-black">
+              <svg viewBox="0 0 24 24" class="size-5" fill="currentColor" aria-hidden="true"><path d="M5 3v18l16-9z" /></svg>
+              Watch episode
+            </span>
+          </button>
+        </div>
+        <CollectionArt v-else slug="episode" class="hidden w-full !bg-transparent lg:block" />
+      </div>
+    </header>
+
+    <div class="container-wide grid items-start gap-10 py-10 lg:grid-cols-[minmax(0,1fr)_22rem] lg:gap-16 lg:py-14">
+      <div class="space-y-9 [overflow-wrap:anywhere]">
+        <section v-if="episode.intro.length || (!episode.notes.length && episode.summary)">
+          <h2 class="mb-4 text-2xl font-bold">About this episode</h2>
+          <p v-for="(line, i) in episode.intro" :key="i" class="mt-3 text-lg/8 text-gray-700">
+            <EpisodeNote :parts="line" />
+          </p>
+          <p v-if="!episode.intro.length" class="text-lg/8 text-gray-700">{{ episode.summary }}</p>
+        </section>
+
+        <section v-if="episode.chapters.length">
+          <h2 class="mb-3 text-2xl font-bold">Chapters</h2>
+          <button v-for="chapter in episode.chapters" :key="chapter.seconds"
+            class="flex w-full cursor-pointer items-baseline gap-4 border-b border-gray-100 py-3 text-left hover:text-spring-700"
+            @click="player.play(episode, chapter.seconds)">
+            <span class="rounded bg-spring-50 px-2 py-1 font-mono text-sm text-spring-800">{{ audioTime(chapter.seconds) }}</span>
+            {{ chapter.title }}
+          </button>
+        </section>
+
+        <EpisodeTranscript v-if="video && episode.passages?.length" :passages="episode.passages" @jump="watchVideo" />
+
+        <section v-if="episode.notes.length">
+          <h2 class="mb-3 text-2xl font-bold">Show notes &amp; resources</h2>
+          <ul class="divide-y divide-gray-100">
+            <li v-for="(line, i) in episode.notes" :key="i" class="py-3 leading-7 text-gray-700">
+              <EpisodeNote :parts="line" />
+            </li>
+          </ul>
+        </section>
+        <div class="flex flex-wrap gap-5 text-sm font-semibold text-spring-800">
+          <a v-if="episode.transcriptUrl" :href="episode.transcriptUrl" target="_blank" rel="noopener" class="hover:underline">Read transcript ↗</a>
+          <a v-if="episode.youtubeUrl" :href="episode.youtubeUrl" target="_blank" rel="noopener" class="hover:underline" @click="player.pause">Watch on YouTube ↗</a>
+          <a :href="episode.shareUrl" target="_blank" rel="noopener" class="hover:underline">Open in Transistor ↗</a>
         </div>
       </div>
 
-      <!-- Episode Content -->
-      <article v-else-if="episode">
-        <!-- Back Link -->
-        <NuxtLink
-          to="/episodes"
-          class="inline-flex items-center gap-2 text-gray-600 hover:text-spring-600 mb-8 transition-colors"
-        >
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-            <path
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              stroke-width="2"
-              d="M15 19l-7-7 7-7"
-            />
-          </svg>
-          Back to Episodes
-        </NuxtLink>
-
-        <!-- Header -->
-        <header class="mb-8">
-          <!-- Meta -->
-          <div class="flex items-center gap-3 text-sm text-gray-500 mb-4">
-            <span class="bg-spring-100 text-spring-700 px-3 py-1 rounded-full font-medium">
-              Season {{ episode.season }}, Episode {{ episode.number }}
-            </span>
-            <span>{{ episode.formattedDate }}</span>
-            <span class="flex items-center gap-1">
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                <path
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  stroke-width="2"
-                  d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"
-                />
-              </svg>
-              <span class="sr-only">Duration:</span>
-              {{ episode.durationFormatted }}
-            </span>
-          </div>
-
-          <!-- Title -->
-          <h1 class="text-3xl md:text-4xl font-display font-bold text-gray-900 mb-4">
-            {{ episode.shortTitle || episode.title }}
-          </h1>
-
-          <!-- Summary -->
-          <p class="text-lg text-gray-600 leading-relaxed">
-            {{ episode.summary }}
-          </p>
-        </header>
-
-        <!-- Audio Player -->
-        <div class="mb-8 bg-gray-50 rounded-xl p-6">
-          <h2 class="font-semibold text-gray-900 mb-4">Listen to This Episode</h2>
-          <audio
-            :src="episode.mediaUrl"
-            controls
-            class="w-full"
-            preload="metadata"
-          />
-        </div>
-
-        <!-- YouTube Video -->
-        <div v-if="youtubeVideoId" class="mb-8">
-          <h2 class="font-semibold text-gray-900 mb-4">Watch This Episode</h2>
-          <div class="aspect-video rounded-xl overflow-hidden">
-            <iframe
-              :src="`https://www.youtube.com/embed/${youtubeVideoId}`"
-              title="YouTube video player"
-              frameborder="0"
-              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-              allowfullscreen
-              class="w-full h-full"
-            />
-          </div>
-        </div>
-
-        <!-- Share Button -->
-        <div class="flex flex-wrap items-center gap-4 mb-8">
-          <button
-            class="btn btn-secondary"
-            @click="shareEpisode"
-          >
-            <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-              <path
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                stroke-width="2"
-                d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z"
-              />
-            </svg>
-            Share Episode
-          </button>
-          <NuxtLink
-            :to="{ path: '/potluck', query: { episode: episode.slug }, hash: '#ask' }"
-            class="btn btn-secondary"
-          >
-            Ask a follow-up question
+      <aside class="space-y-7">
+        <section v-if="episode.guests.length">
+          <h2 class="text-xl font-bold">{{ episode.guests.length === 1 ? 'Meet the guest' : 'Meet the guests' }}</h2>
+          <NuxtLink v-for="guest in episode.guests" :key="guest.slug" :to="'/guests/' + guest.slug"
+            class="mt-3 flex gap-4 rounded-2xl border border-gray-200 p-5 hover:border-spring-400">
+            <GuestAvatar :guest="guest" class="size-14 shrink-0 text-sm" />
+            <div>
+              <h3 class="font-bold">{{ guest.name }}</h3>
+              <p class="mt-1 text-sm/6 text-gray-600">{{ guest.bio }}</p>
+              <span class="mt-2 block text-sm font-semibold text-spring-700">View profile →</span>
+            </div>
           </NuxtLink>
-          <a
-            :href="episode.shareUrl"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="text-gray-600 hover:text-spring-600 transition-colors"
-          >
-            View on Transistor →
-          </a>
-        </div>
-
-        <!-- Description / Show Notes -->
-        <div class="prose prose-lg max-w-none">
-          <h2 class="text-xl font-semibold text-gray-900 mb-4">Show Notes</h2>
-          <div v-html="episode.description" />
-        </div>
-
-        <!-- Transcript -->
-        <div v-if="episode.transcriptUrl" class="mt-12 pt-8 border-t border-gray-200">
-          <h2 class="text-xl font-semibold text-gray-900 mb-4">Transcript</h2>
-          <a
-            :href="episode.transcriptUrl"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="text-spring-600 hover:text-spring-700 transition-colors"
-          >
-            Download Transcript →
-          </a>
-        </div>
-
-        <!-- Related Episodes -->
-        <div
-          v-if="episode.relatedEpisodes?.length"
-          class="mt-12 pt-8 border-t border-gray-200"
-        >
-          <h2 class="text-xl font-semibold text-gray-900 mb-6">
-            More from Season {{ episode.season }}
-          </h2>
-          <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-            <EpisodeCard
-              v-for="related in episode.relatedEpisodes"
-              :key="related.id"
-              :episode="related"
-            />
+        </section>
+        <section v-if="relatedTopics.length">
+          <h2 class="mb-3 text-xl font-bold">Explore by topic</h2>
+          <div class="flex flex-wrap gap-2">
+            <NuxtLink v-for="topic in relatedTopics" :key="topic.slug" :to="'/topics/' + topic.slug"
+              class="rounded-full bg-spring-50 px-4 py-2 text-sm font-semibold text-spring-800 hover:bg-spring-100">{{ topic.name }} →</NuxtLink>
           </div>
-        </div>
-      </article>
+        </section>
+        <section v-if="episode.collections.length">
+          <h2 class="mb-3 text-xl font-bold">In these collections</h2>
+          <NuxtLink v-for="item in episode.collections" :key="item.slug" :to="'/collections/' + item.slug"
+            class="mt-2 flex items-center gap-3 font-semibold hover:text-spring-700">
+            <CollectionArt :slug="item.slug" class="h-12 w-20 rounded-lg" />{{ item.title }}
+          </NuxtLink>
+        </section>
+        <NuxtLink :to="{ path: '/potluck', query: { episode: episode.slug }, hash: '#ask' }"
+          class="block rounded-2xl bg-spring-50 p-6 hover:bg-spring-100">
+          <h2 class="text-lg font-bold">Have a follow-up?</h2>
+          <p class="mt-2 text-sm/6 text-gray-700">Send Dan and DaShaun a question about this episode for the next Potluck.</p>
+          <span class="mt-4 block font-semibold text-spring-800">Ask a question →</span>
+        </NuxtLink>
+      </aside>
     </div>
-  </div>
+
+    <nav aria-label="Adjacent episodes" class="container-wide grid gap-5 border-t border-gray-100 py-7 sm:grid-cols-2">
+      <NuxtLink v-if="episode.previous" :to="'/episodes/' + episode.previous.slug" class="font-semibold hover:underline">
+        <span class="mb-1 block text-sm text-spring-700">← Previous episode</span>{{ episode.previous.title }}
+      </NuxtLink>
+      <NuxtLink v-if="episode.next" :to="'/episodes/' + episode.next.slug" class="font-semibold hover:underline sm:col-start-2 sm:text-right">
+        <span class="mb-1 block text-sm text-spring-700">Next episode →</span>{{ episode.next.title }}
+      </NuxtLink>
+    </nav>
+    <section v-if="episode.relatedEpisodes.length" class="bg-gray-50 py-12">
+      <div class="container-wide">
+        <h2 class="mb-6 text-2xl font-bold">Related episodes</h2>
+        <div class="grid gap-5 md:grid-cols-3">
+          <EpisodeCard v-for="item in episode.relatedEpisodes" :key="item.id" :episode="item" />
+        </div>
+      </div>
+    </section>
+  </article>
 </template>

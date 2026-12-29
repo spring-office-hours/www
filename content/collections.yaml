@@ -1,0 +1,36 @@
+# Use the season and number fields from /api/episodes, e.g. S5E03.
+# Episodes appear in the order below. Slugs are permanent links.
+- slug: start-here
+  title: Start Here
+  description: Build your first Spring Boot app, choose a data API and avoid common mistakes.
+  episodes: [S5E03, S4E03, S3E25, S3E03, S3E04, S3E08]
+
+- slug: host-picks
+  title: Dan & DaShaun’s Picks
+  description: Four Season 5 favorites with Phil, Josh, Billy and Daniel, plus three of our most watched episodes from the archive.
+  episodes: [S5E31, S5E25, S5E23, S5E11, S3E05, S2E16, S3E14]
+
+- slug: spring-boot
+  title: Spring Boot
+  description: Go from application structure and testing to a tour of Spring Boot 4 with Phil Webb.
+  episodes: [S2E16, S3E14, S5E11, S4E34, S5E15, S5E21, S5E17, S5E31]
+
+- slug: spring-ai
+  title: Spring AI
+  description: Run a local model, connect tools with MCP and build agents in Java.
+  episodes: [S4E14, S3E27, S4E17, S4E08, S4E28, S5E04, S5E27, S5E29, S5E32]
+
+- slug: all-things-java
+  title: All Things Java
+  description: Follow the JDK from virtual threads to Java 27 with stops along the way for Kotlin and Groovy.
+  episodes: [S2E06, S2E15, S3E11, S3E23, S3E30, S4E07, S4E26, S4E27, S5E10, S5E23]
+
+- slug: spring-team
+  title: Meet the Spring Team
+  description: Hear the people behind Spring explain the decisions that shaped the framework and its projects.
+  episodes: [S5E06, S4E23, S3E39, S3E17, S3E37, S4E11, S4E16, S3E36, S5E32]
+
+- slug: community-potluck
+  title: Community Potluck
+  description: Listen in as Dan and DaShaun take on listener questions about code, upgrades and careers.
+  episodes: [S5E28, S5E13, S5E02, S4E30, S4E20, S4E04, S3E12]
