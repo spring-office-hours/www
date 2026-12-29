@@ -45,7 +45,7 @@ onUnmounted(() => clearInterval(timer))
       <div class="container-wide" :class="upcoming ? 'grid items-center gap-6 py-7 sm:py-10 lg:grid-cols-[1.25fr_1fr] lg:gap-16 lg:py-16' : 'py-8'">
         <div class="min-w-0">
           <div class="flex flex-wrap items-center gap-3 font-mono text-sm font-semibold tracking-widest text-[#bcfa91] uppercase" aria-live="polite">
-            <span v-if="code" class="rounded-md border px-2 py-1">{{ code }}</span>
+            <SeasonBadge v-if="code" :code="code" class="rounded-md border px-2 py-1" />
             <span v-if="live && video" class="size-2.5 rounded-full bg-red-400 motion-safe:animate-pulse" />
             {{ status }}
           </div>

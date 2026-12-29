@@ -1,3 +1,4 @@
+import { archiveSeasons } from '../../utils/seasons'
 import { topics } from '../../utils/topics'
 import { fetchAllEpisodes } from '~/server/utils/transistor'
 
@@ -34,7 +35,10 @@ export default defineEventHandler(async (event) => {
   let episodeUrls: SitemapUrl[] = []
 
   try {
-    const episodes = await fetchAllEpisodes(event)
+    const [episodes, schedule] = await Promise.all([fetchAllEpisodes(event), fetchSchedule(true).catch(() => [])])
+    for (const season of archiveSeasons(episodes.map(ep => ep.attributes), schedule)) {
+      staticPages.push({ url: '/seasons/' + season, priority: 0.8, changefreq: 'weekly' })
+    }
     episodeUrls = episodes.map((ep) => ({
       url: `/episodes/${ep.attributes.slug}`,
       priority: 0.8,

@@ -41,7 +41,8 @@ const length = computed(() =>
 <template>
   <article class="group relative flex gap-x-5 py-6 sm:gap-x-8">
     <div class="w-10 shrink-0 text-right sm:w-14">
-      <p v-if="showSeason" class="text-sm/6 font-medium text-gray-500">S{{ String(episode.season).padStart(2, '0') }}</p>
+      <SeasonBadge v-if="showSeason" :code="'S' + String(episode.season).padStart(2, '0')"
+        class="relative z-10 block text-sm/6 font-medium text-gray-500" />
       <p class="font-display text-3xl tracking-tight text-spring-600 tabular-nums sm:text-4xl">
         <span v-if="showSeason" class="text-lg">E</span><span v-else class="sr-only">Episode </span>{{ String(episode.number).padStart(2, '0') }}
       </p>

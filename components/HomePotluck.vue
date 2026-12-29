@@ -33,7 +33,7 @@ const hosts = ['/images/avatars/dan_avatar.png', '/images/avatars/dashaun_avatar
             </span>
           </div>
           <p class="font-mono text-xs font-semibold tracking-widest text-[#ffc9dd] uppercase sm:text-sm">
-            Community Potluck <span v-if="show?.episodeCode" class="whitespace-nowrap">· {{ episodeLabel(show.episodeCode) }}</span>
+            Community Potluck <span v-if="show?.episodeCode" class="whitespace-nowrap">· <SeasonBadge :code="show.episodeCode" /></span>
           </p>
         </div>
         <h2 id="potluck-heading" class="mt-4 text-3xl font-extrabold tracking-tight text-balance sm:text-4xl xl:text-5xl">

@@ -32,6 +32,7 @@ const code = computed(() => {
   if (!info) return show.value?.episodeCode || 'S06'
   return episodeLabel(info)
 })
+const season = computed(() => seasonFromCode(code.value))
 const label = computed(() => {
   if (live.value) return show.value?.youtube ? 'Live now' : 'On the schedule'
   if (replay.value || published.value) return 'Latest episode'
@@ -49,10 +50,12 @@ const summary = computed(() => {
   <section class="season-header relative isolate overflow-hidden text-white" aria-labelledby="featured-title">
     <div class="container-wide grid items-center gap-8 py-12 md:grid-cols-[1.2fr_1fr] md:py-16 lg:gap-14 lg:py-20">
       <div class="min-w-0">
-        <div class="flex items-center gap-3 font-mono text-sm font-semibold uppercase tracking-widest text-[#bcfa91]" aria-live="polite">
-          <span class="rounded-md border px-2 py-1 tracking-wider">{{ code }}</span>
+        <div class="flex flex-wrap items-center gap-3 font-mono text-sm font-semibold uppercase tracking-widest text-[#bcfa91]" aria-live="polite">
+          <SeasonBadge :code="code" class="rounded-md border px-2 py-1 tracking-wider" />
           <span v-if="live && watch" class="h-2.5 w-2.5 rounded-full bg-red-400 motion-safe:animate-pulse" />
           {{ label }}
+          <NuxtLink v-if="season" :to="'/seasons/' + season"
+            class="font-sans tracking-normal normal-case hover:underline">View Season {{ season }} →</NuxtLink>
         </div>
 
         <h1 id="featured-title" class="mt-6 [overflow-wrap:anywhere] text-4xl leading-[1.04] font-extrabold tracking-tight text-balance sm:text-5xl lg:text-6xl xl:text-7xl">

@@ -96,7 +96,7 @@ async function shareEpisode() {
         <div>
           <NuxtLink to="/episodes" class="font-medium text-[#bcfa91] hover:underline">← All episodes</NuxtLink>
           <div class="mt-7 flex flex-wrap items-center gap-3 text-sm text-green-50">
-            <span class="rounded-md bg-white/10 px-3 py-1 font-semibold">{{ episodeLabel(episode) }}</span>
+            <SeasonBadge :code="episodeLabel(episode)" class="rounded-md bg-white/10 px-3 py-1 font-semibold" />
             <time :datetime="episode.publishedAt">{{ episode.formattedDate }}</time>
           </div>
           <h1 class="mt-4 [overflow-wrap:anywhere] text-3xl font-extrabold tracking-tight text-balance sm:text-4xl xl:text-5xl">{{ episode.shortTitle }}</h1>
@@ -211,7 +211,12 @@ async function shareEpisode() {
     </nav>
     <section v-if="episode.relatedEpisodes.length" class="bg-gray-50 py-12">
       <div class="container-wide">
-        <h2 class="mb-6 text-2xl font-bold">Related episodes</h2>
+        <div class="mb-6 flex flex-wrap items-center justify-between gap-3">
+          <h2 class="text-2xl font-bold">Related episodes</h2>
+          <NuxtLink :to="'/seasons/' + episode.season" class="font-semibold text-spring-800 hover:underline">
+            More from Season {{ episode.season }} →
+          </NuxtLink>
+        </div>
         <div class="grid gap-5 md:grid-cols-3">
           <EpisodeCard v-for="item in episode.relatedEpisodes" :key="item.id" :episode="item" />
         </div>

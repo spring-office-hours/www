@@ -39,7 +39,7 @@ async function copyFeed() {
       <div class="container-wide grid items-center gap-9 py-10 md:py-12 lg:grid-cols-[1.5fr_1fr] lg:gap-16">
         <div>
           <div class="flex flex-wrap items-center gap-3 font-mono text-sm font-semibold tracking-widest text-[#bcfa91] uppercase">
-            <span v-if="next.episodeCode" class="rounded-md border px-2 py-1">{{ episodeLabel(next.episodeCode) }}</span>
+            <SeasonBadge v-if="next.episodeCode" :code="next.episodeCode" class="rounded-md border px-2 py-1" />
             {{ next.phase === 'live' ? 'On now' : next.phase === 'replay' ? 'Today’s replay' : 'Up next' }}
           </div>
           <h1 class="mt-5 text-4xl leading-tight font-extrabold tracking-tight text-balance sm:text-5xl">
@@ -105,7 +105,7 @@ async function copyFeed() {
             <span class="absolute top-1.5 -left-2 size-4 rounded-full border-4 border-spring-100 bg-spring-700" />
             <p class="font-semibold text-spring-800">{{ showDate(show.date) }}</p>
             <div>
-              <h3 class="text-xl font-semibold"><span class="text-gray-500">{{ episodeLabel(show.episodeCode) }}</span> {{ show.title }}</h3>
+              <h3 class="text-xl font-semibold"><SeasonBadge :code="show.episodeCode" class="text-gray-500" /> {{ show.title }}</h3>
               <p v-if="show.guests && !show.title.includes(show.guests)" class="mt-1">With {{ show.guests }}</p>
               <details v-if="show.teaser && show.abstract" class="group mt-2 max-w-3xl leading-relaxed text-gray-600">
                 <summary class="cursor-pointer list-none">

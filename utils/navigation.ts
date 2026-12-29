@@ -15,5 +15,6 @@ export const moreLinks = [
 ]
 
 export function inSection(path: string, section: string) {
+  if (section === '/episodes' && path.startsWith('/seasons/')) return true
   return path === section || path.startsWith(section + '/')
 }

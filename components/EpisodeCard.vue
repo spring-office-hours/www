@@ -46,7 +46,7 @@ const length = computed(() =>
       <!-- Meta -->
       <div class="flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-gray-500 mb-3">
         <span class="bg-spring-100 text-spring-700 px-2 py-0.5 rounded font-medium">
-          {{ episodeLabel(episode) }}
+          <SeasonBadge :code="episodeLabel(episode)" />
         </span>
         <time :datetime="episode.publishedAt" class="whitespace-nowrap">{{ shortDate }}</time>
         <span class="whitespace-nowrap">

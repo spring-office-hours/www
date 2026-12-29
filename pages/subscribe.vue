@@ -72,7 +72,7 @@ const mcpDetails = [
         <div v-if="feature" class="mt-6 border-t border-spring-200 pt-5">
           <p class="font-mono text-xs font-semibold tracking-widest text-spring-800 uppercase">
             {{ feature.phase === 'live' ? 'Live now' : feature.phase === 'replay' ? 'Today’s replay' : 'Up next' }}
-            <span v-if="feature.show.episodeCode"> · {{ episodeLabel(feature.show.episodeCode) }}</span>
+            <span v-if="feature.show.episodeCode"> · <SeasonBadge :code="feature.show.episodeCode" /></span>
           </p>
           <h3 class="mt-2 text-xl font-bold tracking-tight">{{ feature.show.title }}</h3>
           <time v-if="feature.show.date" :datetime="feature.show.date" class="mt-1 block text-sm text-gray-700">

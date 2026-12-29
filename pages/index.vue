@@ -77,7 +77,7 @@ const latestDate = computed(() =>
                 New episode
               </p>
               <p class="text-base/7 text-gray-500 sm:text-sm/6">
-                {{ episodeLabel(latest) }}
+                <SeasonBadge :code="episodeLabel(latest)" />
               </p>
             </div>
 

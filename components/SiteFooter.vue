@@ -4,6 +4,7 @@ const rss = platforms.find(platform => platform.icon === 'rss')
 const sections = [
   { name: 'Explore', links: [
     { name: 'Episodes', to: '/episodes' },
+    { name: 'Browse by season', to: '/episodes#seasons' },
     { name: 'Collections', to: '/collections' },
     { name: 'Guests', to: '/guests' },
     { name: 'Hosts’ picks', to: '/collections/host-picks' },
