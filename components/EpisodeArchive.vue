@@ -100,7 +100,7 @@ function reset() {
       :guests="guests.length" :scheduled="lineup.length" />
     <header v-else class="season-header relative isolate overflow-hidden text-white">
       <div class="container-wide grid items-center gap-6 py-7 sm:py-10 lg:grid-cols-[1fr_1.3fr] lg:gap-16 lg:py-14">
-        <div>
+        <div class="hero-copy">
           <h1 class="text-4xl font-extrabold tracking-tight sm:text-5xl">All episodes</h1>
           <p class="mt-4 max-w-[42ch] text-lg leading-relaxed text-pretty text-green-50">
             Explore {{ episodes.length }} conversations about Spring, Java and the people who build with them.

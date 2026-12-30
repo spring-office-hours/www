@@ -93,7 +93,7 @@ async function shareEpisode() {
   <article v-if="episode">
     <header class="season-header relative isolate overflow-hidden text-white">
       <div class="container-wide grid items-center gap-9 py-10 lg:grid-cols-[1.15fr_1fr] lg:gap-14 lg:py-14">
-        <div>
+        <div class="hero-copy">
           <NuxtLink to="/episodes" class="font-medium text-[#bcfa91] hover:underline">← All episodes</NuxtLink>
           <div class="mt-7 flex flex-wrap items-center gap-3 text-sm text-green-50">
             <SeasonBadge :code="episodeLabel(episode)" class="rounded-md bg-white/10 px-3 py-1 font-semibold" />

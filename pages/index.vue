@@ -66,11 +66,11 @@ const latestDate = computed(() =>
         </div>
 
         <div v-if="status === 'pending'" class="mt-10 grid gap-12 lg:grid-cols-12">
-          <div class="h-96 animate-pulse rounded-2xl bg-gray-100 lg:col-span-7" />
-          <div class="h-96 animate-pulse rounded-2xl bg-gray-100 lg:col-span-5" />
+          <div class="h-96 motion-safe:animate-pulse rounded-2xl bg-gray-100 lg:col-span-7" />
+          <div class="h-96 motion-safe:animate-pulse rounded-2xl bg-gray-100 lg:col-span-5" />
         </div>
 
-        <div v-else-if="latest" class="mt-10 grid items-start gap-12 lg:grid-cols-12">
+        <div v-else-if="latest" class="enter-grid mt-10 grid items-start gap-12 lg:grid-cols-12">
           <article class="rounded-2xl border border-gray-950/10 p-6 sm:p-8 lg:col-span-7">
             <div class="flex flex-wrap items-center gap-x-3 gap-y-2">
               <p class="rounded-full bg-spring-100 px-2.5 py-0.5 text-sm/6 font-medium text-spring-800">

@@ -29,7 +29,7 @@ const filtered = computed(() => {
     <LibraryHeader title="Guest directory">
       Meet the people behind the projects, books and ideas we talk about on Spring Office Hours.
       <template #art>
-        <div class="flex -space-x-3">
+        <div class="enter-grid flex -space-x-3">
           <NuxtLink v-for="guest in featured" :key="guest.slug" :to="`/guests/${guest.slug}`"
             :aria-label="guest.name" class="rounded-full hover:z-10">
             <GuestAvatar :guest="guest" class="size-20 border-4 border-[#103e2c] text-xl" />

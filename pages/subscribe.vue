@@ -30,7 +30,7 @@ const mcpDetails = [
     <div class="container-wide grid gap-9 py-10 lg:grid-cols-[minmax(0,1.7fr)_minmax(20rem,1fr)] lg:gap-12 lg:py-14">
       <section class="min-w-0">
         <h2 class="text-2xl font-bold tracking-tight">Listen to the podcast</h2>
-        <div class="mt-5 grid gap-3 sm:grid-cols-2">
+        <div class="enter-grid mt-5 grid gap-3 sm:grid-cols-2">
           <a v-for="app in apps" :key="app.icon" :href="app.href" target="_blank" rel="noopener noreferrer"
             class="group flex items-center gap-4 rounded-2xl border border-gray-200 p-4 transition hover:border-spring-400 hover:shadow-sm xl:p-5">
             <span :class="app.color" class="grid size-12 shrink-0 place-items-center rounded-xl text-white">

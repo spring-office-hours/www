@@ -21,7 +21,7 @@ const wave = [8, 19, 13, 27, 41, 18, 54, 76, 42, 22, 37, 85, 57, 26, 40, 17, 10]
 <template>
   <header class="season-header relative isolate overflow-hidden text-white">
     <div class="container-wide grid items-center gap-8 py-9 sm:py-12 md:grid-cols-[1.35fr_1fr]">
-      <div>
+      <div class="hero-copy">
         <div class="flex items-center gap-2 font-mono text-xs font-semibold uppercase tracking-widest text-[#bcfa91] sm:text-sm">
           Spring Office Hours <span v-if="year">/ {{ year }}</span>
         </div>
@@ -37,8 +37,8 @@ const wave = [8, 19, 13, 27, 41, 18, 54, 76, 42, 22, 37, 85, 57, 26, 40, 17, 10]
       <svg viewBox="0 0 480 245" aria-hidden="true" class="hidden w-full max-w-lg justify-self-end overflow-visible md:block">
         <g fill="none" stroke="#bcfa91">
           <circle v-for="n in 10" :key="n" cx="240" cy="122" :r="96 + n * 12" :opacity="(12 - n) / 36" />
-          <g v-for="side in [1, -1]" :key="side" :transform="side === 1 ? '' : 'translate(480 0) scale(-1 1)'">
-            <line v-for="(height, i) in wave" :key="i" :x1="i * 8" :x2="i * 8" :y1="122 - height / 2" :y2="122 + height / 2"
+          <g class="hero-wave" v-for="side in [1, -1]" :key="side" :transform="side === 1 ? '' : 'translate(480 0) scale(-1 1)'">
+            <line v-for="(height, i) in wave" :key="i" :style="{ '--bar': (wave.length - 1 - i) * 2 }" :x1="i * 8" :x2="i * 8" :y1="122 - height / 2" :y2="122 + height / 2"
               stroke-width="4" stroke-linecap="round" />
           </g>
         </g>

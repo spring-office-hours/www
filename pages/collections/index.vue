@@ -19,7 +19,7 @@ function duration(codes: string[]) {
         <NuxtLink to="/episodes" class="font-semibold text-[#bcfa91] hover:underline">Browse all episodes →</NuxtLink>
       </template>
     </LibraryHeader>
-    <div class="container-wide grid gap-6 py-10 sm:grid-cols-2 lg:grid-cols-3 lg:py-14">
+    <div class="enter-grid container-wide grid gap-6 py-10 sm:grid-cols-2 lg:grid-cols-3 lg:py-14">
       <NuxtLink
         v-for="item in collections" :key="item.slug" :to="`/collections/${item.slug}`"
         class="group flex flex-col overflow-hidden rounded-2xl border border-gray-200 transition hover:border-spring-400 hover:shadow-md"

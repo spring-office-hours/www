@@ -5,7 +5,7 @@ defineProps<{ title: string; back?: 'collections' | 'guests' | 'topics' }>()
 <template>
   <header class="season-header relative isolate overflow-hidden text-white">
     <div class="container-wide flex items-center justify-between gap-6 py-12 md:py-16">
-      <div class="max-w-3xl">
+      <div class="hero-copy max-w-3xl">
         <NuxtLink v-if="back" :to="`/${back}`" class="mb-5 inline-block font-medium text-[#bcfa91] hover:underline">
           ← All {{ back }}
         </NuxtLink>

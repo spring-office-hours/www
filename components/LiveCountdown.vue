@@ -5,9 +5,9 @@ defineProps<{ remaining?: ReturnType<typeof liveCountdown> }>()
 <template>
   <div class="overflow-hidden rounded-3xl border border-white/20 bg-[#07291f] shadow-xl">
     <div class="relative isolate flex h-40 items-center justify-center overflow-hidden sm:h-48">
-      <div aria-hidden="true" class="absolute inset-0 -z-10 flex items-center justify-center gap-1 opacity-50">
+      <div aria-hidden="true" class="hero-wave absolute inset-0 -z-10 flex items-center justify-center gap-1 opacity-50">
         <span v-for="i in 83" :key="i" class="h-full w-1 shrink-0 rounded-full bg-[#bcfa91]"
-          :style="{ height: Math.round(5 + Math.abs(Math.sin(i * 1.7) * Math.cos(i * 0.28)) * 51) + '%' }" />
+          :style="{ '--bar': Math.abs(i - 42), height: Math.round(5 + Math.abs(Math.sin(i * 1.7) * Math.cos(i * 0.28)) * 51) + '%' }" />
       </div>
       <div class="relative flex h-48 w-64 scale-[.82] sm:scale-100 items-center justify-center">
         <div class="absolute size-48 rounded-full bg-[#bcfa91] ring-8 ring-white/10" />

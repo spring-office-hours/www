@@ -31,7 +31,7 @@ useShareCard(() => recap ? episodeLabel(recap) : '', () => recap?.shortTitle ?? 
   <div>
     <header class="season-header relative isolate overflow-hidden text-white">
       <div class="container-wide grid items-center gap-10 py-12 lg:grid-cols-2 lg:py-20">
-        <div>
+        <div class="hero-copy">
           <h1 class="text-5xl font-extrabold tracking-tight sm:text-6xl"><span class="text-[#bcfa91]">{{ year }}</span> in review</h1>
           <p class="mt-5 max-w-lg text-lg/8 text-green-50">A year of Spring and Java with Dan, DaShaun and the people who joined us at the mic.</p>
           <div v-if="recap" class="mt-6 flex flex-wrap items-center gap-5">

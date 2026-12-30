@@ -37,7 +37,7 @@ async function copyFeed() {
   <div>
     <header v-if="next" class="season-header relative isolate overflow-hidden text-white">
       <div class="container-wide grid items-center gap-9 py-10 md:py-12 lg:grid-cols-[1.5fr_1fr] lg:gap-16">
-        <div>
+        <div class="hero-copy">
           <div class="flex flex-wrap items-center gap-3 font-mono text-sm font-semibold tracking-widest text-[#bcfa91] uppercase">
             <SeasonBadge v-if="next.episodeCode" :code="next.episodeCode" class="rounded-md border px-2 py-1" />
             {{ next.phase === 'live' ? 'On now' : next.phase === 'replay' ? 'Today’s replay' : 'Up next' }}

@@ -11,7 +11,7 @@ const cards = topics.map(topic => ({ ...topic, count: data.value!.episodes.filte
       Start with a subject you’re working on. Each topic brings together episodes from across the archive.
       <template #art><NuxtLink to="/collections" class="font-semibold text-[#bcfa91] hover:underline">Explore curated collections →</NuxtLink></template>
     </LibraryHeader>
-    <div class="container-wide grid gap-6 py-12 sm:grid-cols-2 lg:grid-cols-3">
+    <div class="enter-grid container-wide grid gap-6 py-12 sm:grid-cols-2 lg:grid-cols-3">
       <NuxtLink v-for="topic in cards" :key="topic.slug" :to="'/topics/' + topic.slug" class="group overflow-hidden rounded-2xl border border-gray-200 hover:border-spring-500 hover:shadow-md">
         <CollectionArt :slug="topic.art" class="h-32 w-full" />
         <div class="p-6">

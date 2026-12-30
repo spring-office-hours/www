@@ -49,7 +49,7 @@ const summary = computed(() => {
 <template>
   <section class="season-header relative isolate overflow-hidden text-white" aria-labelledby="featured-title">
     <div class="container-wide grid items-center gap-8 py-12 md:grid-cols-[1.2fr_1fr] md:py-16 lg:gap-14 lg:py-20">
-      <div class="min-w-0">
+      <div class="hero-copy min-w-0">
         <div class="flex flex-wrap items-center gap-3 font-mono text-sm font-semibold uppercase tracking-widest text-[#bcfa91]" aria-live="polite">
           <SeasonBadge :code="code" class="rounded-md border px-2 py-1 tracking-wider" />
           <span v-if="live && watch" class="h-2.5 w-2.5 rounded-full bg-red-400 motion-safe:animate-pulse" />
@@ -103,8 +103,8 @@ const summary = computed(() => {
         allowfullscreen
       />
       <div v-else class="hosts relative isolate mx-auto aspect-square w-56 sm:w-72 md:w-full md:max-w-[27rem]">
-        <div class="wave" aria-hidden="true">
-          <i v-for="n in 65" :key="n" :style="{ height: (5 + Math.abs(Math.cos(n * 1.3)) * (30 + 22 * Math.sin(n * 0.65))) + '%' }" />
+        <div class="wave hero-wave" aria-hidden="true">
+          <i v-for="n in 65" :key="n" :style="{ '--bar': Math.abs(n - 33), height: (5 + Math.abs(Math.cos(n * 1.3)) * (30 + 22 * Math.sin(n * 0.65))) + '%' }" />
         </div>
         <img src="/images/avatars/dan_avatar.png" alt="" class="absolute top-[22%] left-[3%] w-[46%] -rotate-6" />
         <img src="/images/avatars/dashaun_avatar.png" alt="" class="absolute top-[11%] left-[34%] w-[72%] rotate-6" />
